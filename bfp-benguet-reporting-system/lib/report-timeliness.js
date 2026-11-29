@@ -100,17 +100,31 @@ export function getSubmissionTimeliness(report, { incident, caseReports = [] } =
 }
 
 // For a finally-approved Spot/Progress report: where the case's next report stands right now.
-//   { level: 'delayed', label: 'Progress report delayed · 3 days', detail, daysLate }
-//   { level: 'due',     label: 'Progress report due in 5 days', detail }   (inside its 7-15 / 30-45 day period)
-// or null (not due yet, or already filed).
+// Once a report is approved, the row tracks the next report instead of its own On time / Delayed:
+//   { level: 'waiting',   label: 'Waiting for Progress report', detail }        (before its period opens)
+//   { level: 'due',       label: 'Progress report due in 5 days', detail }      (inside its 7-15 / 30-45 day period)
+//   { level: 'delayed',   label: 'Progress report delayed · 3 days', detail, daysLate }
+//   { level: 'submitted', label: 'Progress report submitted', detail }          (tracked on that report now)
+// or null (not finally approved, or a Final report: nothing comes after it).
 export function getFollowUpDelay(report, caseReports = [], now = new Date()) {
   if (!isFinallyApprovedReport(report)) return null;
   const filed = (type) => caseReports.some((r) => r.reportType === type && r.status !== 'DRAFT');
-  if (filed('FINAL_INVESTIGATION')) return null;
+  const submitted = (name) => ({
+    level: 'submitted',
+    label: `${name} submitted`,
+    detail: `This case's ${name} has been submitted; its timeliness is tracked on that report.`,
+  });
 
   let next = null;
-  if (report.reportType === 'SPOT_INVESTIGATION' && !filed('PROGRESS_INVESTIGATION')) next = ['PROGRESS_INVESTIGATION', 'Progress report'];
-  if (report.reportType === 'PROGRESS_INVESTIGATION') next = ['FINAL_INVESTIGATION', 'Final report'];
+  if (report.reportType === 'SPOT_INVESTIGATION') {
+    if (filed('PROGRESS_INVESTIGATION')) return submitted('Progress report');
+    if (filed('FINAL_INVESTIGATION')) return submitted('Final report');
+    next = ['PROGRESS_INVESTIGATION', 'Progress report'];
+  }
+  if (report.reportType === 'PROGRESS_INVESTIGATION') {
+    if (filed('FINAL_INVESTIGATION')) return submitted('Final report');
+    next = ['FINAL_INVESTIGATION', 'Final report'];
+  }
   if (!next) return null;
 
   const [type, name] = next;
@@ -136,7 +150,13 @@ export function getFollowUpDelay(report, caseReports = [], now = new Date()) {
       detail: `${name} must be submitted by ${shortDate(due)}`,
     };
   }
-  return null;
+  return {
+    level: 'waiting',
+    label: `Waiting for ${name}`,
+    detail: opens
+      ? `${name} is due between ${shortDate(opens)} and ${shortDate(due)}`
+      : `${name} must be submitted by ${shortDate(due)}`,
+  };
 }
 
 export const LATE_EXPLANATION_MIN_LENGTH = 10;

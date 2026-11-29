@@ -5,8 +5,17 @@ import { Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 // submitted, and for a finalized Spot/Progress report, an amber flag while its next report is due
 // (7-15 / 30-45 day period) and a red one, with the days, once that report is delayed.
 // Shown as plain colored text (no box/background).
-// Only the report currently being tracked is shown: once a finished report's next report is due
-// or delayed, that replaces the finished report's own "On time" / "Delayed" — otherwise a row read
+// Gray while waiting for the next report's period to open (or once it's submitted), amber while
+// it's due, red once it's delayed.
+const FOLLOW_UP_COLOR = {
+  waiting: 'text-gray-500 dark:text-gray-400',
+  submitted: 'text-gray-500 dark:text-gray-400',
+  due: 'text-amber-700 dark:text-amber-300',
+  delayed: 'text-red-700 dark:text-red-300',
+};
+
+// Only the report currently being tracked is shown: once a report is finally approved, its next
+// report's status (waiting / due / delayed / submitted) replaces the finished report's own "On time" / "Delayed" — otherwise a row read
 // "On time" and "Progress report delayed" at once.
 export default function TimelinessBadge({ report, className = '' }) {
   const followUp = report?.followUpDelay;
@@ -27,12 +36,10 @@ export default function TimelinessBadge({ report, className = '' }) {
       )}
       {followUp && (
         <span
-          className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
-            followUp.level === 'due' ? 'text-amber-700 dark:text-amber-300' : 'text-red-700 dark:text-red-300'
-          }`}
+          className={`inline-flex items-center gap-1 text-[11px] font-semibold ${FOLLOW_UP_COLOR[followUp.level] || FOLLOW_UP_COLOR.waiting}`}
           title={followUp.detail}
         >
-          <Clock className="h-3 w-3" /> {followUp.label}
+          {followUp.level === 'submitted' ? <CheckCircle2 className="h-3 w-3" /> : <Clock className="h-3 w-3" />} {followUp.label}
         </span>
       )}
     </div>
