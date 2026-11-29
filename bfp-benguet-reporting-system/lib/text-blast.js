@@ -108,3 +108,15 @@ export function textBlastLinesFromPayload(payload) {
   }
   return lines;
 }
+
+// Where each text-blast recipient role reads the blasts it has received (the bell only keeps the
+// latest 50 notifications, so older blasts were otherwise impossible to find). Every path is under
+// a prefix isRouteAllowedForRole (lib/constants.js) already allows for that role.
+export const TEXT_BLAST_INBOX_PATHS = {
+  MUNICIPAL_FIRE_MARSHAL: '/municipal/marshal/text-blasts',
+  MUNICIPAL_CHIEF_IIS: '/municipal/chief/text-blasts',
+  PROVINCIAL_CHIEF_IIS: '/provincial/text-blasts',
+};
+
+// The investigator's own sent text blasts are listed under the editor on this page.
+export const TEXT_BLAST_SENT_PATH = '/municipal/reports/text-blast#sent';

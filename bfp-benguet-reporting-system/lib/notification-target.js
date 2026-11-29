@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { NOTIFICATION_TYPES, ROLES } from './constants';
+import { TEXT_BLAST_INBOX_PATHS, TEXT_BLAST_SENT_PATH } from './text-blast';
 
 // Where clicking a notification takes the user. Returns one of:
 //   { href }      navigate there (pages read `?open=<reportId>` and open that report)
@@ -33,12 +34,19 @@ export function getNotificationTarget(notification, role) {
     case NOTIFICATION_TYPES.REPORT_REQUEST:
       if (role === ROLES.MUNICIPAL_CHIEF_IIS) return { href: '/municipal/chief#report-requests' };
       break;
+    // A text blast an investigator sent this user: their Text Blasts page lists it in full.
+    case NOTIFICATION_TYPES.REPORT_TEXT_BLAST:
+      if (!reportId && TEXT_BLAST_INBOX_PATHS[role]) return { href: TEXT_BLAST_INBOX_PATHS[role] };
+      break;
+    // "Your text blast was sent" — to the sender's list of sent blasts.
+    case NOTIFICATION_TYPES.TEXT_BLAST_STATUS:
+      return role === ROLES.INVESTIGATOR ? { href: TEXT_BLAST_SENT_PATH } : null;
     default:
       break;
   }
 
   if (!reportId) {
-    // e.g. "your text blast was sent" — the sender's own reports are the closest thing.
+    // Nothing more specific — the investigator's own reports are the closest thing.
     return role === ROLES.INVESTIGATOR ? { href: '/municipal/reports' } : null;
   }
 

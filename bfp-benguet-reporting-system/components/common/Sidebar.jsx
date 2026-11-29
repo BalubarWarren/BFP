@@ -11,6 +11,7 @@ import MenuButton from './MenuButton';
 import UserAvatar from './UserAvatar';
 import { displayName } from '../../lib/user-display';
 import { ARCHIVE_PATH, canViewArchive } from '../../lib/constants';
+import { TEXT_BLAST_INBOX_PATHS } from '../../lib/text-blast';
 import { clearSession } from '../../lib/session';
 
 // Every role whose ROLE_HOME_PATH/isRouteAllowedForRole (lib/constants.js) points at /provincial —
@@ -86,6 +87,14 @@ function getNavSections(role) {
         ],
       }
     );
+  }
+
+  // Text blasts investigators sent this role (the bell only keeps the latest 50 notifications).
+  if (TEXT_BLAST_INBOX_PATHS[role]) {
+    sections.push({
+      title: 'Communication',
+      items: [{ href: TEXT_BLAST_INBOX_PATHS[role], label: 'Text Blasts', icon: MessageSquare }],
+    });
   }
 
   const records = [];

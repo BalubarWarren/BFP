@@ -2,10 +2,11 @@
 
 import { useRef, useState } from 'react';
 import axios from 'axios';
-import { MessageSquare, Users, Save, RotateCcw } from 'lucide-react';
+import { MessageSquare, Users, Save, RotateCcw, History } from 'lucide-react';
 import BackButton from '../../../../../components/common/BackButton';
 import PageHeader from '../../../../../components/common/PageHeader';
 import TextBlastEditor from '../../../../../components/reports/TextBlastEditor';
+import TextBlastHistory from '../../../../../components/reports/TextBlastHistory';
 import { useToast } from '../../../../../components/common/ToastProvider';
 import { NOTIFICATIONS_CHANGED_EVENT } from '../../../../../lib/constants';
 import {
@@ -202,6 +203,14 @@ export default function TextBlastPage() {
           {sending ? 'Sending…' : 'Send Text Blast'}
         </button>
       </form>
+
+      {/* Everything this investigator has sent — before this, a sent blast couldn't be found again. */}
+      <section id="sent" className="mt-8 bg-white rounded-lg shadow-md p-4 sm:p-6 scroll-mt-20">
+        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 mb-4">
+          <History className="w-5 h-5" /> Sent Text Blasts
+        </h2>
+        <TextBlastHistory mode="sent" />
+      </section>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import prisma from '../../../../lib/prisma';
 import { getUserFromRequest } from '../../../../lib/auth';
 import { NOTIFICATION_TYPES, ROLES } from '../../../../lib/constants';
-import { cleanTextBlastLines, TEXT_BLAST_MAX_CHARACTERS } from '../../../../lib/text-blast';
+import { cleanTextBlastLines, textBlastLinesFromPayload, TEXT_BLAST_MAX_CHARACTERS } from '../../../../lib/text-blast';
 
 // The investigator picks any combination of these. The two municipal roles are scoped to the
 // investigator's own municipality; the Provincial Chief IIS covers the whole province.
@@ -38,6 +38,99 @@ async function notifySender(userId, message) {
     });
   } catch (error) {
     console.error('Error saving text blast status notification:', error);
+  }
+}
+
+const parseJson = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
+
+const HISTORY_LIMIT = 200;
+
+// GET — the text blasts this user can look back on:
+//   investigators: the ones they sent   { sent: [{ id, createdAt, recipientRoles, recipientCount, lines }] }
+//   recipients:    the ones they received { received: [{ id, createdAt, isRead, from, lines, reportId }] }
+export async function GET(request) {
+  try {
+    const user = await getUserFromRequest(request);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    if (user.role === ROLES.INVESTIGATOR) {
+      const logs = await prisma.auditLog.findMany({
+        where: { userId: user.id, action: 'TEXT_BLAST_REPORT' },
+        orderBy: { createdAt: 'desc' },
+        take: HISTORY_LIMIT,
+      });
+      const sent = logs.map((log) => {
+        const changes = parseJson(log.changes) || {};
+        return {
+          id: log.id,
+          createdAt: log.createdAt,
+          recipientRoles: Array.isArray(changes.recipientRoles) ? changes.recipientRoles : [],
+          recipientCount: changes.recipientCount ?? null,
+          lines: Array.isArray(changes.lines) ? changes.lines : null,
+        };
+      });
+
+      // Blasts sent before their content was kept in the log: read it back from a copy one of the
+      // recipients received (created moments before the log entry).
+      const missing = sent.filter((blast) => !blast.lines);
+      if (missing.length) {
+        const sender = await prisma.user.findUnique({ where: { id: user.id }, select: { name: true } });
+        const times = missing.map((blast) => new Date(blast.createdAt).getTime());
+        const copies = sender?.name
+          ? await prisma.notification.findMany({
+              where: {
+                type: NOTIFICATION_TYPES.REPORT_TEXT_BLAST,
+                message: { contains: `Text blast from ${sender.name}` },
+                createdAt: { gte: new Date(Math.min(...times) - 5 * 60 * 1000), lte: new Date(Math.max(...times) + 1000) },
+              },
+              select: { createdAt: true, message: true },
+              orderBy: { createdAt: 'desc' },
+            })
+          : [];
+        for (const blast of missing) {
+          const at = new Date(blast.createdAt).getTime();
+          const copy = copies.find((n) => {
+            const t = new Date(n.createdAt).getTime();
+            return t <= at + 1000 && t >= at - 5 * 60 * 1000;
+          });
+          const lines = copy ? textBlastLinesFromPayload(parseJson(copy.message)) : [];
+          blast.lines = lines.length ? lines : null;
+        }
+      }
+
+      return NextResponse.json({ sent });
+    }
+
+    const notifications = await prisma.notification.findMany({
+      where: { userId: user.id, type: NOTIFICATION_TYPES.REPORT_TEXT_BLAST },
+      orderBy: { createdAt: 'desc' },
+      take: HISTORY_LIMIT,
+      select: { id: true, createdAt: true, isRead: true, message: true, reportId: true },
+    });
+    const received = notifications.map((notification) => {
+      const payload = parseJson(notification.message);
+      return {
+        id: notification.id,
+        createdAt: notification.createdAt,
+        isRead: notification.isRead,
+        from: payload?.message || (payload ? 'Text blast' : notification.message),
+        lines: payload ? textBlastLinesFromPayload(payload) : [],
+        reportId: notification.reportId,
+      };
+    });
+
+    return NextResponse.json({ received });
+  } catch (error) {
+    console.error('Error loading text blasts:', error);
+    return NextResponse.json({ error: 'Failed to load text blasts' }, { status: 500 });
   }
 }
 
@@ -143,6 +236,8 @@ export async function POST(request) {
           source: 'TEXT_BLAST_PAGE',
           recipientCount: recipientIds.length,
           recipientRoles,
+          // Kept so the sender can read their sent blasts later (GET below).
+          lines,
         }),
       },
     });
