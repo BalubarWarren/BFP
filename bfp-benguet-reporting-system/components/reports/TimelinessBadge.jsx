@@ -5,9 +5,12 @@ import { Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 // submitted, and for a finalized Spot/Progress report, an amber flag while its next report is due
 // (7-15 / 30-45 day period) and a red one, with the days, once that report is delayed.
 // Shown as plain colored text (no box/background).
+// Only the report currently being tracked is shown: once a finished report's next report is due
+// or delayed, that replaces the finished report's own "On time" / "Delayed" — otherwise a row read
+// "On time" and "Progress report delayed" at once.
 export default function TimelinessBadge({ report, className = '' }) {
-  const timeliness = report?.timeliness;
   const followUp = report?.followUpDelay;
+  const timeliness = followUp ? null : report?.timeliness;
   if (!timeliness && !followUp) return null;
 
   return (
