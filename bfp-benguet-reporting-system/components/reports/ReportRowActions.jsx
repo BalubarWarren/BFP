@@ -53,8 +53,12 @@ function getNextStepHint(report, allReports) {
   if (needsForwarding(report)) return { label: 'Ready for next level', tone: 'text-bfp-navy dark:text-blue-400' };
   if (['SPOT_INVESTIGATION', 'PROGRESS_INVESTIGATION'].includes(report.reportType) && isFinallyApproved(report)) {
     const { showProgressCta, showFinalCta } = getCaseFollowUp(report, allReports);
-    if (showProgressCta) return { label: 'Next: Progress report', tone: 'text-bfp-navy dark:text-blue-400' };
-    if (showFinalCta) return { label: 'Next: Final report', tone: 'text-bfp-navy dark:text-blue-400' };
+    // Past its deadline: the next report's form will require an Explanation Report.
+    const late = report.followUpDelay?.level === 'delayed';
+    const tone = late ? 'text-bfp-red' : 'text-bfp-navy dark:text-blue-400';
+    const suffix = late ? ' · Explanation Report needed' : '';
+    if (showProgressCta) return { label: `Next: Progress report${suffix}`, tone };
+    if (showFinalCta) return { label: `Next: Final report${suffix}`, tone };
   }
   return null;
 }

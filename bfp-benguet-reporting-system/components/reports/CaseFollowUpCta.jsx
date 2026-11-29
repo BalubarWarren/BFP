@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, AlertTriangle } from 'lucide-react';
 import { getCaseFollowUp, getCaseProgressReport } from '../../lib/report-workflow';
+import { getFollowUpDelay } from '../../lib/report-timeliness';
 
 // The only way into the Progress and Final Investigation forms: they continue a case that an
 // approved Spot (or Progress) report already opened, so instead of standalone menu entries the
@@ -31,6 +32,12 @@ export default function CaseFollowUpCta({ report, allReports }) {
   const linkedIncidentId = report.incidentId > 0 ? report.incidentId : null;
   const incidentQuery = linkedIncidentId ? `?incidentId=${linkedIncidentId}` : '';
 
+  // The next report is already past its deadline: say up front that the form will ask for an
+  // Explanation Report, so the investigator knows where it goes.
+  const followUp = report.followUpDelay
+    || getFollowUpDelay(report, (allReports || []).filter((r) => r.incidentId === report.incidentId && r.id !== report.id));
+  const isLate = followUp?.level === 'delayed';
+
   const primaryHref = showProgressCta ? `/municipal/reports/progress${incidentQuery}` : `/municipal/reports/final${incidentQuery}`;
   const primaryLabel = showProgressCta ? 'Start Progress Report' : 'Start Final Report';
 
@@ -42,6 +49,12 @@ export default function CaseFollowUpCta({ report, allReports }) {
       >
         {primaryLabel} <ArrowRight className="h-3.5 w-3.5" />
       </Link>
+      {isLate && (
+        <p className="flex max-w-[16rem] items-start gap-1 text-xs font-medium text-red-700 dark:text-red-300">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+          <span>Late: write your Explanation Report at the top of the form.</span>
+        </p>
+      )}
       {showProgressCta && showFinalCta && (
         <Link
           href={`/municipal/reports/final${incidentQuery}`}

@@ -139,6 +139,10 @@ export default function ProgressInvestigationForm() {
       {success && <div className="alert alert-success mb-4">{success}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-6">
+        {/* At the top, not at the bottom of the form: a late report needs this Explanation Report
+            before it can be submitted, and investigators missed it down by the Submit button. */}
+        {isLate && <LateExplanationField deadline={deadline} value={lateExplanation} onChange={setLateExplanation} />}
+
         {/* Report Info */}
         <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 mb-4">
@@ -188,8 +192,6 @@ export default function ProgressInvestigationForm() {
         />
 
         <SupportingDocsInput docs={supportingDocs} onChange={setSupportingDocs} />
-
-        {isLate && <LateExplanationField deadline={deadline} value={lateExplanation} onChange={setLateExplanation} />}
 
         <div className="flex gap-3 flex-wrap">
           <button type="submit" disabled={loading} className="btn btn-primary px-8">
