@@ -260,7 +260,7 @@ export default function ReviseReturnedReportPage() {
                         'Will be removed'
                       ) : (
                         [
-                          original.kind === 'EMS' ? 'EMS report' : original.kind === 'SUPPORTING' ? original.docType || 'Supporting document' : 'Report file',
+                          original.kind === 'EMS' ? 'EMS report' : original.kind === 'EXPLANATION' ? 'Explanation Report (PDF)' : original.kind === 'SUPPORTING' ? original.docType || 'Supporting document' : 'Report file',
                           comments.length ? `${comments.length} comment${comments.length === 1 ? '' : 's'}` : null,
                         ].filter(Boolean).join(' · ')
                       )}

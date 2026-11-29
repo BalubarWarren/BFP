@@ -535,6 +535,8 @@ export const MAX_REPORT_ATTACHMENTS = 20;
 // Reduces a client-supplied attachment's kind/docType to the known values.
 export const attachmentKindFields = (attachment) => {
   if (attachment?.kind === 'EMS') return { kind: 'EMS' };
+  // The signed Explanation Report (PDF) for a late submission.
+  if (attachment?.kind === 'EXPLANATION') return { kind: 'EXPLANATION' };
   if (attachment?.kind === 'SUPPORTING') {
     return {
       kind: 'SUPPORTING',

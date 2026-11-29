@@ -16,6 +16,15 @@ const putToSignedUrl = async (signedUrl, file) => {
   if (!res.ok) throw new Error(`Upload of "${file.name}" failed (${res.status})`);
 };
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // matches lib/storage.js
+
+// The Explanation Report for a late submission must be a PDF (see LateExplanationField).
+export const isPdfFile = (file) =>
+  !!file
+  && (file.type === 'application/pdf' || String(file.name || '').toLowerCase().endsWith('.pdf'))
+  && file.size > 0
+  && file.size <= MAX_FILE_SIZE;
+
 export async function uploadDirect(files, headers) {
   const { data } = await axios.post(
     '/api/uploads',
@@ -29,17 +38,25 @@ export async function uploadDirect(files, headers) {
 // `fields` holds every non-file form field (strings); `files` the File objects to attach;
 // `emsFiles` the optional EMS report files, stored with the other attachments but tagged
 // kind: 'EMS' so every attachment list can show them under their own heading; `supportingDocs`
-// [{ file, docType }] the supporting documents (kind: 'SUPPORTING').
-export async function submitReport({ fields, files, emsFiles = [], supportingDocs = [] }) {
+// [{ file, docType }] the supporting documents (kind: 'SUPPORTING'); `explanationFiles` the PDF
+// Explanation Report for a late submission (kind: 'EXPLANATION').
+export async function submitReport({ fields, files, emsFiles = [], supportingDocs = [], explanationFiles = [] }) {
   const headers = { Authorization: `Bearer ${sessionStorage.getItem('token')}` };
 
   let attachments = null;
   try {
-    const uploaded = await uploadDirect([...files, ...emsFiles, ...supportingDocs.map((doc) => doc.file)], headers);
+    const uploaded = await uploadDirect(
+      [...files, ...emsFiles, ...supportingDocs.map((doc) => doc.file), ...explanationFiles],
+      headers
+    );
+    const supportingEnd = files.length + emsFiles.length + supportingDocs.length;
     attachments = uploaded.map((attachment, index) => {
       if (index < files.length) return attachment;
       if (index < files.length + emsFiles.length) return { ...attachment, kind: 'EMS' };
-      return { ...attachment, kind: 'SUPPORTING', docType: supportingDocs[index - files.length - emsFiles.length].docType };
+      if (index < supportingEnd) {
+        return { ...attachment, kind: 'SUPPORTING', docType: supportingDocs[index - files.length - emsFiles.length].docType };
+      }
+      return { ...attachment, kind: 'EXPLANATION' };
     });
   } catch (error) {
     // A 4xx from /api/uploads is a real validation error (bad type, too large, too many files) —
@@ -63,6 +80,7 @@ export async function submitReport({ fields, files, emsFiles = [], supportingDoc
     payload.append('supportingAttachments', doc.file);
     payload.append('supportingDocTypes', doc.docType);
   });
+  explanationFiles.forEach((file) => payload.append('explanationAttachments', file));
   try {
     return await axios.post('/api/reports', payload, { headers });
   } catch (error) {

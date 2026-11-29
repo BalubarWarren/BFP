@@ -11,7 +11,7 @@ import { useEffectiveUser } from '../../../../../hooks/useEffectiveUser';
 import BackButton from '../../../../../components/common/BackButton';
 import PageHeader from '../../../../../components/common/PageHeader';
 import RankSelect from '../../../../../components/common/RankSelect';
-import { submitReport } from '../../../../../lib/submit-report';
+import { submitReport, isPdfFile } from '../../../../../lib/submit-report';
 import CaseSelect from '../../../../../components/reports/CaseSelect';
 import SupportingDocsInput from '../../../../../components/reports/SupportingDocsInput';
 import LateExplanationField from '../../../../../components/reports/LateExplanationField';
@@ -38,7 +38,10 @@ export default function FinalInvestigationForm() {
   const attachmentInputRef = useRef(null);
   const [recipientRole, setRecipientRole] = useState('MUNICIPAL_CHIEF_IIS');
   const [supportingDocs, setSupportingDocs] = useState([]);
-  const [lateExplanation, setLateExplanation] = useState('');
+  // The signed Explanation Report (PDF), required when this report is past its deadline.
+  const [explanationFile, setExplanationFile] = useState(null);
+  const [explanationHighlight, setExplanationHighlight] = useState(false);
+  const explanationRef = useRef(null);
   // The chosen case (its Spot/Progress reports), which sets this report's deadline.
   const [selectedCase, setSelectedCase] = useState(null);
   const deadline = selectedCase
@@ -116,6 +119,13 @@ export default function FinalInvestigationForm() {
       return;
     }
 
+    if (isLate && !isPdfFile(explanationFile)) {
+      setError('This report is late. Attach your Explanation Report as a PDF file (up to 10 MB) before submitting.');
+      setExplanationHighlight(true);
+      explanationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     setLoading(true);
     setError('');
     try {
@@ -137,13 +147,13 @@ export default function FinalInvestigationForm() {
             ...(formData.casualtiesFatalities !== '' && { casualtiesFatalities: Number(formData.casualtiesFatalities) || 0 }),
             ...(formData.rescueOperations !== '' && { rescueOperations: Number(formData.rescueOperations) || 0 }),
             causeOfFire: formData.causeOfFire === 'Other' ? formData.causeOfFireOther.trim() : formData.causeOfFire,
-            ...(isLate && { lateExplanation: lateExplanation.trim() }),
           }),
           passedToRole: recipientRole,
         },
         files: attachments,
         emsFiles,
         supportingDocs,
+        explanationFiles: isLate && explanationFile ? [explanationFile] : [],
       });
       setSubmittedReport(response.data.report);
       setSuccess('Final Investigation Report submitted successfully.');
@@ -168,7 +178,15 @@ export default function FinalInvestigationForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* At the top, not at the bottom of the form: a late report needs this Explanation Report
             before it can be submitted, and investigators missed it down by the Submit button. */}
-        {isLate && <LateExplanationField deadline={deadline} value={lateExplanation} onChange={setLateExplanation} />}
+        {isLate && (
+          <LateExplanationField
+            ref={explanationRef}
+            deadline={deadline}
+            file={explanationFile}
+            highlight={explanationHighlight}
+            onChange={(file) => { setExplanationFile(file); setExplanationHighlight(false); }}
+          />
+        )}
 
         {/* Report Info */}
         <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">

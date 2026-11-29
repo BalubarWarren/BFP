@@ -13,7 +13,7 @@ import AttachmentWarningModal from '../../../../../components/reports/Attachment
 import { useEffectiveUser } from '../../../../../hooks/useEffectiveUser';
 import BackButton from '../../../../../components/common/BackButton';
 import PageHeader from '../../../../../components/common/PageHeader';
-import { submitReport } from '../../../../../lib/submit-report';
+import { submitReport, isPdfFile } from '../../../../../lib/submit-report';
 import { getBarangays } from '../../../../../lib/barangays';
 import SupportingDocsInput from '../../../../../components/reports/SupportingDocsInput';
 import LateExplanationField from '../../../../../components/reports/LateExplanationField';
@@ -68,9 +68,13 @@ export default function SpotInvestigationForm() {
     casualtiesInjured: '0',
     casualtiesFatalities: '0',
     rescueOperations: '0',
-    lateExplanation: '',
     description: '',
   });
+
+  // The signed Explanation Report (PDF), required when this report is past its deadline.
+  const [explanationFile, setExplanationFile] = useState(null);
+  const [explanationHighlight, setExplanationHighlight] = useState(false);
+  const explanationRef = useRef(null);
 
   // The Spot report is due within 24 hours of the fire (lib/report-timeliness.js); past that, an
   // explanation for the late submission is required.
@@ -129,6 +133,13 @@ export default function SpotInvestigationForm() {
       return;
     }
 
+    if (isLate && !isPdfFile(explanationFile)) {
+      setError('This report is late. Attach your Explanation Report as a PDF file (up to 10 MB) before submitting.');
+      setExplanationHighlight(true);
+      explanationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     setLoading(true);
     setError('');
     try {
@@ -150,13 +161,13 @@ export default function SpotInvestigationForm() {
             casualtiesInjured: Number(formData.casualtiesInjured) || 0,
             casualtiesFatalities: Number(formData.casualtiesFatalities) || 0,
             rescueOperations: Number(formData.rescueOperations) || 0,
-            ...(isLate && { lateExplanation: formData.lateExplanation.trim() }),
           }),
           passedToRole: recipientRole,
         },
         files: attachments,
         emsFiles,
         supportingDocs,
+        explanationFiles: isLate && explanationFile ? [explanationFile] : [],
       });
       setSubmittedReport(response.data.report);
       setSuccess('Spot Investigation Report submitted successfully.');
@@ -317,9 +328,11 @@ export default function SpotInvestigationForm() {
 
         {isLate && (
           <LateExplanationField
+            ref={explanationRef}
             deadline={deadline}
-            value={formData.lateExplanation}
-            onChange={(value) => setFormData((prev) => ({ ...prev, lateExplanation: value }))}
+            file={explanationFile}
+            highlight={explanationHighlight}
+            onChange={(file) => { setExplanationFile(file); setExplanationHighlight(false); }}
           />
         )}
 

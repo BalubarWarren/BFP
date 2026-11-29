@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '../../../lib/prisma';
-import { getSubmissionTimeliness, getFollowUpDelay, getSubmissionDeadline, LATE_EXPLANATION_MIN_LENGTH } from '../../../lib/report-timeliness';
+import { getSubmissionTimeliness, getFollowUpDelay, getSubmissionDeadline } from '../../../lib/report-timeliness';
 import { getCollaboratingReportIds } from '../../../lib/report-requests';
 import { getUserFromRequest, PUBLIC_USER_SELECT } from '../../../lib/auth';
 import { ROLES, REPORT_STATUS, REPORT_TYPES, NOTIFICATION_TYPES, MAX_REPORT_ATTACHMENTS, attachmentKindFields, canViewArchive, isMainAttachment, ASSIGNABLE_REPORT_TYPES, DIRECTIVE_KINDS, DIRECTIVE_STATUS } from '../../../lib/constants';
@@ -427,6 +427,8 @@ export async function POST(request) {
     // Supporting documents (lab results, certificates...), each with its docType in the same order.
     const uploadedSupportingFiles = isMultipart ? realFiles(formData.getAll('supportingAttachments')) : [];
     const supportingDocTypes = isMultipart ? formData.getAll('supportingDocTypes').map(String) : [];
+    // The signed Explanation Report (PDF) for a late submission.
+    const uploadedExplanationFiles = isMultipart ? realFiles(formData.getAll('explanationAttachments')) : [];
     let attachments = [];
     if (!isMultipart) {
       attachments = parseJsonField(body.attachments, []);
@@ -538,9 +540,9 @@ export async function POST(request) {
       }
     }
 
-    // Submitted after its deadline (lib/report-timeliness.js): the investigator must explain the
-    // delay — the Explanation Report the BFP requires — which travels with the report to every
-    // reviewer (content.lateExplanation).
+    // Submitted after its deadline (lib/report-timeliness.js): the investigator must attach the
+    // Explanation Report the BFP requires — a signed letter, as a PDF — which travels with the
+    // report's attachments (kind: 'EXPLANATION') to every reviewer.
     if (['SPOT_INVESTIGATION', 'PROGRESS_INVESTIGATION', 'FINAL_INVESTIGATION'].includes(reportType)) {
       const deadline = getSubmissionDeadline(reportType, {
         incident: {
@@ -554,22 +556,24 @@ export async function POST(request) {
             })
           : [],
       });
-      const explanation = typeof parsedContent.lateExplanation === 'string' ? parsedContent.lateExplanation.trim().slice(0, 4000) : '';
+      const isPdf = (file) => file?.type === 'application/pdf' || String(file?.name || '').toLowerCase().endsWith('.pdf');
+      const hasExplanationPdf =
+        attachments.some((attachment) => attachment.kind === 'EXPLANATION' && isPdf(attachment))
+        || uploadedExplanationFiles.some(isPdf);
+      // Typed explanations are no longer accepted: the Explanation Report is the PDF letter.
+      delete parsedContent.lateExplanation;
       if (deadline && new Date() > deadline) {
-        if (explanation.length < LATE_EXPLANATION_MIN_LENGTH) {
+        if (!hasExplanationPdf) {
           return NextResponse.json(
             {
-              error: `This report is past its deadline (${deadline.toLocaleString('en-PH', { timeZone: 'Asia/Manila' })}). Write an explanation for the late submission before submitting.`,
+              error: `This report is past its deadline (${deadline.toLocaleString('en-PH', { timeZone: 'Asia/Manila' })}). Attach your Explanation Report (PDF) for the late submission before submitting.`,
               code: 'LATE_EXPLANATION_REQUIRED',
               deadline,
             },
             { status: 400 }
           );
         }
-        parsedContent.lateExplanation = explanation;
         parsedContent.submittedLate = true;
-      } else {
-        delete parsedContent.lateExplanation;
       }
     }
 
@@ -618,13 +622,14 @@ export async function POST(request) {
 
     if (isMultipart) {
       try {
-        if (uploadedFiles.length + uploadedEmsFiles.length + uploadedSupportingFiles.length > MAX_ATTACHMENTS) {
+        if (uploadedFiles.length + uploadedEmsFiles.length + uploadedSupportingFiles.length + uploadedExplanationFiles.length > MAX_ATTACHMENTS) {
           return NextResponse.json({ error: `You can attach at most ${MAX_ATTACHMENTS} files.` }, { status: 400 });
         }
-        const [mainSaved, emsSaved, supportingSaved] = await Promise.all([
+        const [mainSaved, emsSaved, supportingSaved, explanationSaved] = await Promise.all([
           saveAttachments(uploadedFiles, 'reports'),
           saveAttachments(uploadedEmsFiles, 'reports'),
           saveAttachments(uploadedSupportingFiles, 'reports'),
+          saveAttachments(uploadedExplanationFiles, 'reports'),
         ]);
         attachments = [
           ...mainSaved,
@@ -633,6 +638,7 @@ export async function POST(request) {
             ...attachment,
             ...attachmentKindFields({ kind: 'SUPPORTING', docType: supportingDocTypes[index] }),
           })),
+          ...explanationSaved.map((attachment) => ({ ...attachment, kind: 'EXPLANATION' })),
         ];
       } catch (uploadError) {
         return NextResponse.json({ error: uploadError.message }, { status: 400 });

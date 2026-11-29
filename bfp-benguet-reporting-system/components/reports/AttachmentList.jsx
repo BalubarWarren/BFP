@@ -24,6 +24,8 @@ const isPdf = (attachment) =>
 const isEmsAttachment = (attachment) => attachment?.kind === 'EMS';
 // Supporting documents (lab results, certificates, sketches...) carry their type as docType.
 const isSupportingAttachment = (attachment) => attachment?.kind === 'SUPPORTING';
+// The signed Explanation Report (PDF) for a late submission.
+const isExplanationAttachment = (attachment) => attachment?.kind === 'EXPLANATION';
 
 export default function AttachmentList({ attachments, reportId, canAnnotate = false, className = '' }) {
   const [openAttachment, setOpenAttachment] = useState(null);
@@ -31,7 +33,10 @@ export default function AttachmentList({ attachments, reportId, canAnnotate = fa
 
   if (!files.length) return null;
 
-  const mainFiles = files.filter((attachment) => !isEmsAttachment(attachment) && !isSupportingAttachment(attachment));
+  const mainFiles = files.filter(
+    (attachment) => !isEmsAttachment(attachment) && !isSupportingAttachment(attachment) && !isExplanationAttachment(attachment)
+  );
+  const explanationFiles = files.filter(isExplanationAttachment);
   const emsFiles = files.filter(isEmsAttachment);
   const supportingFiles = files.filter(isSupportingAttachment);
 
@@ -39,6 +44,12 @@ export default function AttachmentList({ attachments, reportId, canAnnotate = fa
     <>
       <div className={`space-y-3 ${className}`}>
         {mainFiles.length > 0 && renderFiles(mainFiles)}
+        {explanationFiles.length > 0 && (
+          <div>
+            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-red-700 dark:text-red-300">Explanation Report (late submission)</p>
+            {renderFiles(explanationFiles)}
+          </div>
+        )}
         {emsFiles.length > 0 && (
           <div>
             <p className="mb-1 text-xs font-bold uppercase tracking-wide text-bfp-red">EMS Report</p>

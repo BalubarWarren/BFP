@@ -10,16 +10,24 @@ export default function ReportExtras({ report }) {
   const rows = getIncidentDetailRows(content);
   const cause = report.incident?.causeOfFire || content.causeOfFire;
 
-  if (!content.lateExplanation && !rows.length && !cause) return null;
+  const late = content.submittedLate || content.lateExplanation;
+  if (!late && !rows.length && !cause) return null;
 
   return (
     <div className="space-y-3">
-      {content.lateExplanation && (
+      {late && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-500/30 dark:bg-red-500/10">
           <p className="flex items-center gap-2 text-sm font-semibold text-red-800 dark:text-red-200">
             <AlertTriangle className="h-4 w-4" /> Submitted late · Explanation Report
           </p>
-          <p className="mt-1 whitespace-pre-line text-sm text-red-700 dark:text-red-300">{content.lateExplanation}</p>
+          {/* Older reports carried a typed explanation; new ones attach the signed PDF letter. */}
+          {content.lateExplanation ? (
+            <p className="mt-1 whitespace-pre-line text-sm text-red-700 dark:text-red-300">{content.lateExplanation}</p>
+          ) : (
+            <p className="mt-1 text-sm text-red-700 dark:text-red-300">
+              The Explanation Report (PDF) is under Attachments.
+            </p>
+          )}
         </div>
       )}
 
