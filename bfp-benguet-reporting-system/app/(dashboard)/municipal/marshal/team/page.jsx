@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import { Users, MessageSquare, ClipboardList, CalendarDays, AlertTriangle } from 'lucide-react';
+import { Users, MessageSquare, ClipboardList, CalendarDays, AlertTriangle, Eye } from 'lucide-react';
 import PageHeader from '../../../../../components/common/PageHeader';
 import SessionExpiredBanner from '../../../../../components/common/SessionExpiredBanner';
 import TableSkeleton from '../../../../../components/common/TableSkeleton';
@@ -58,6 +58,9 @@ export default function MarshalTeamPage() {
   const [sending, setSending] = useState(false);
   const [filterRecipient, setFilterRecipient] = useState('');
   const [scheduleTarget, setScheduleTarget] = useState(null);
+  // The sent message/assignment open in the View pop-up (the table only lists them; the full
+  // message and reply are read here so long texts don't stretch the table).
+  const [viewing, setViewing] = useState(null);
   // Set when sending an assignment to someone not on duty — the marshal must tick "assign anyway".
   const [dutyWarning, setDutyWarning] = useState(null);
   const [confirmNotOnDuty, setConfirmNotOnDuty] = useState(false);
@@ -116,6 +119,7 @@ export default function MarshalTeamPage() {
   };
 
   useEscapeKey(closeCompose, !!target && !sending);
+  useEscapeKey(() => setViewing(null), !!viewing);
 
   const handleSend = async () => {
     if (!form.message.trim()) {
@@ -317,11 +321,9 @@ export default function MarshalTeamPage() {
                       <th>Sent</th>
                       <th>To</th>
                       <th>Type</th>
-                      <th>Message</th>
                       <th>Due</th>
                       <th>Status</th>
-                      <th>Reply</th>
-                      <th></th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -330,17 +332,23 @@ export default function MarshalTeamPage() {
                         <td className="text-sm whitespace-nowrap">{formatDateTime(directive.createdAt)}</td>
                         <td>{directive.recipient?.name}</td>
                         <td className="font-semibold whitespace-nowrap">{directiveTitle(directive)}</td>
-                        <td className="text-sm text-gray-700 whitespace-pre-line">{directive.message}</td>
                         <td className={`text-sm whitespace-nowrap ${isOverdue(directive) ? 'text-bfp-red font-semibold' : ''}`}>
                           {directive.dueAt ? formatDateTime(directive.dueAt) : '-'}
                           {isOverdue(directive) && <span className="block text-xs">Overdue</span>}
                         </td>
-                        <td><DirectiveStatusBadge status={directive.status} /></td>
-                        <td className="whitespace-pre-line text-sm text-gray-600">{directive.response || '-'}</td>
                         <td>
-                          {['PENDING', 'ACKNOWLEDGED'].includes(directive.status) && (
-                            <button onClick={() => handleCancel(directive)} className="text-sm text-bfp-red hover:underline">Cancel</button>
-                          )}
+                          <DirectiveStatusBadge status={directive.status} />
+                          {directive.response && <span className="block text-xs text-gray-500 mt-1">Replied</span>}
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-3">
+                            <button onClick={() => setViewing(directive)} className="btn btn-secondary flex items-center gap-1">
+                              <Eye className="w-4 h-4" /> View
+                            </button>
+                            {['PENDING', 'ACKNOWLEDGED'].includes(directive.status) && (
+                              <button onClick={() => handleCancel(directive)} className="text-sm text-bfp-red hover:underline">Cancel</button>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -350,6 +358,46 @@ export default function MarshalTeamPage() {
             )}
           </section>
         </>
+      )}
+
+      {viewing && (
+        <Portal>
+          <div className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4" onClick={() => setViewing(null)}>
+            <div className="modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+              <div className="flex justify-between items-center p-4 sm:p-6 border-b">
+                <h2 className="text-2xl font-semibold tracking-tight text-gray-900">{directiveTitle(viewing)}</h2>
+                <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+              </div>
+              <div className="p-4 sm:p-6 space-y-4 text-sm">
+                <div className="grid grid-cols-2 gap-4">
+                  <div><p className="text-gray-500">To</p><p className="font-semibold">{viewing.recipient?.name || '-'}</p></div>
+                  <div><p className="text-gray-500">Status</p><DirectiveStatusBadge status={viewing.status} /></div>
+                  <div><p className="text-gray-500">Sent</p><p>{formatDateTime(viewing.createdAt)}</p></div>
+                  <div>
+                    <p className="text-gray-500">Due</p>
+                    <p className={isOverdue(viewing) ? 'text-bfp-red font-semibold' : ''}>
+                      {viewing.dueAt ? formatDateTime(viewing.dueAt) : '-'}{isOverdue(viewing) ? ' (Overdue)' : ''}
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-gray-500 mb-1">{viewing.kind === 'ASSIGNMENT' ? 'Instructions' : 'Message'}</p>
+                  <p className="whitespace-pre-line rounded-md bg-gray-50 p-3 text-gray-800">{viewing.message || '-'}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 mb-1">Reply</p>
+                  <p className="whitespace-pre-line rounded-md bg-gray-50 p-3 text-gray-800">{viewing.response || 'No reply yet.'}</p>
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 p-4 sm:p-6 border-t">
+                {['PENDING', 'ACKNOWLEDGED'].includes(viewing.status) && (
+                  <button onClick={() => { handleCancel(viewing); setViewing(null); }} className="btn btn-secondary text-bfp-red">Cancel {viewing.kind === 'ASSIGNMENT' ? 'Assignment' : 'Message'}</button>
+                )}
+                <button onClick={() => setViewing(null)} className="btn btn-primary">Close</button>
+              </div>
+            </div>
+          </div>
+        </Portal>
       )}
 
       {target && (
