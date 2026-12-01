@@ -13,7 +13,6 @@ import AttachmentList from '../../../../components/reports/AttachmentList';
 import CaseChain from '../../../../components/reports/CaseChain';
 import { getReportTitle, getReportSubtitle } from '../../../../lib/report-title';
 import CaseLinks from '../../../../components/reports/CaseLinks';
-import ReportRequestsPanel from '../../../../components/reports/ReportRequestsPanel';
 import SharedReportBadge from '../../../../components/reports/SharedReportBadge';
 import RevisionHistory from '../../../../components/reports/RevisionHistory';
 import ReportRowActions, { ReportNextStep, isFiledToArchive } from '../../../../components/reports/ReportRowActions';
@@ -169,8 +168,6 @@ export default function MunicipalReportsPage() {
                   referenceNumber={(reportDetail?.incident || selectedReport.incident)?.referenceNumber}
                 />
 
-                <ReportRequestsPanel key={selectedReport.id} report={reportDetail || selectedReport} />
-  
                 <ReportExtras report={reportDetail || selectedReport} />
   
                 <div className="rounded-lg bg-gray-50 p-4">
