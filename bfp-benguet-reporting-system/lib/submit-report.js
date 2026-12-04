@@ -10,7 +10,7 @@ import axios from 'axios';
 const UPLOAD_TRIES = 4;
 
 // fetch() only throws when the connection itself failed, so that is all that gets retried.
-const putToSignedUrl = async (signedUrl, file, attempt = 1) => {
+const putToSignedUrl = async (signedUrl, file, tries, attempt = 1) => {
   // Mirrors @supabase/storage-js uploadToSignedUrl for a browser Blob.
   const body = new FormData();
   body.append('cacheControl', '3600');
@@ -19,11 +19,11 @@ const putToSignedUrl = async (signedUrl, file, attempt = 1) => {
   try {
     res = await fetch(signedUrl, { method: 'PUT', body, headers: { 'x-upsert': 'false' } });
   } catch {
-    if (attempt >= UPLOAD_TRIES) {
+    if (attempt >= tries) {
       throw new Error(`Could not upload "${file.name}". Check your internet connection and try again.`);
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    return putToSignedUrl(signedUrl, file, attempt + 1);
+    return putToSignedUrl(signedUrl, file, tries, attempt + 1);
   }
   if (res.ok) return;
   // The earlier try did arrive and only its answer was lost: the file is already stored.
@@ -40,13 +40,13 @@ export const isPdfFile = (file) =>
   && file.size > 0
   && file.size <= MAX_FILE_SIZE;
 
-export async function uploadDirect(files, headers) {
+export async function uploadDirect(files, headers, tries = UPLOAD_TRIES) {
   const { data } = await axios.post(
     '/api/uploads',
     { files: files.map((file) => ({ name: file.name, type: file.type, size: file.size })) },
     { headers }
   );
-  await Promise.all(data.uploads.map((upload, index) => putToSignedUrl(upload.signedUrl, files[index])));
+  await Promise.all(data.uploads.map((upload, index) => putToSignedUrl(upload.signedUrl, files[index], tries)));
   return data.uploads.map((upload) => upload.attachment);
 }
 
@@ -58,12 +58,14 @@ export async function uploadDirect(files, headers) {
 export async function submitReport({ fields, files, emsFiles = [], supportingDocs = [], explanationFiles = [] }) {
   const headers = { Authorization: `Bearer ${sessionStorage.getItem('token')}` };
 
+  const allFiles = [...files, ...emsFiles, ...supportingDocs.map((doc) => doc.file), ...explanationFiles];
+  // A dropped connection can take 20 seconds to notice, so files small enough for the fallback
+  // go there at once instead of being retried.
+  const fitsFallback = allFiles.reduce((sum, file) => sum + file.size, 0) < 4 * 1024 * 1024;
+
   let attachments = null;
   try {
-    const uploaded = await uploadDirect(
-      [...files, ...emsFiles, ...supportingDocs.map((doc) => doc.file), ...explanationFiles],
-      headers
-    );
+    const uploaded = await uploadDirect(allFiles, headers, fitsFallback ? 1 : UPLOAD_TRIES);
     const supportingEnd = files.length + emsFiles.length + supportingDocs.length;
     attachments = uploaded.map((attachment, index) => {
       if (index < files.length) return attachment;
