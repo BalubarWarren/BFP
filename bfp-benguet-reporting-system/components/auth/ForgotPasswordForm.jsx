@@ -56,7 +56,7 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
     e.preventDefault();
     setError('');
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
-      setError(`New password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
       return;
     }
     if (newPassword !== confirmPassword) {

@@ -71,7 +71,6 @@ export default function TextBlastPage() {
 
   // Only what will be sent counts — unfilled template lines don't (see lib/text-blast.js).
   const characters = sentCharacterCount(lines);
-  const hasContent = lines.some((line) => lineText(line).trim() && !isUnfilledTemplateLine(line));
 
   const toggleRole = (role) => {
     setSelectedRoles((current) =>
@@ -103,7 +102,7 @@ export default function TextBlastPage() {
     setError('');
     const content = editorRef.current.getLines();
     if (!content.some((line) => lineText(line).trim() && !isUnfilledTemplateLine(line))) {
-      setError('Fill in the template or type a message before sending.');
+      setError('Fill in the template or type a message before sending the text blast.');
       return;
     }
     if (characters > TEXT_BLAST_MAX_CHARACTERS) {
@@ -199,7 +198,7 @@ export default function TextBlastPage() {
           </p>
         </div>
 
-        <button type="submit" disabled={sending || !hasContent} className="btn btn-success px-8">
+        <button type="submit" disabled={sending} className="btn btn-success px-8">
           {sending ? 'Sending…' : 'Send Text Blast'}
         </button>
       </form>

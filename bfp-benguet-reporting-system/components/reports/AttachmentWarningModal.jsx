@@ -7,7 +7,7 @@ import Portal from '../common/Portal';
 export default function AttachmentWarningModal({
   onConfirm,
   title = 'No File Attached',
-  message = 'Please attach at least one file (image or PDF) before submitting this report.',
+  message = 'At least one attachment is required. Attach an image or PDF before submitting this report.',
 }) {
   useEscapeKey(onConfirm);
 

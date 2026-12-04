@@ -42,22 +42,16 @@ export async function GET(request) {
     const endDate = searchParams.get('endDate');
 
     const now = new Date();
-    let dateFilter = {};
-    if (startDate && endDate) {
-      dateFilter = {
-        reportDate: {
-          gte: new Date(startDate),
-          lte: new Date(endDate),
-        },
-      };
-    } else {
-      // Default: current calendar month only
-      dateFilter = {
-        reportDate: {
+    // Default: current calendar month only
+    const period = startDate && endDate
+      ? { gte: new Date(startDate), lte: new Date(`${endDate}T23:59:59.999Z`) } // through the end of the last day
+      : {
           gte: new Date(now.getFullYear(), now.getMonth(), 1),
           lte: new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59),
-        },
-      };
+        };
+    // Also refuses dates that can't be read.
+    if (!(period.gte <= period.lte)) {
+      return NextResponse.json({ error: 'Invalid date range' }, { status: 400 });
     }
 
     // Get all daily report entries (which contain the incident counts), plus categorized
@@ -65,7 +59,7 @@ export async function GET(request) {
     const [dailyEntries, spotReports, allMunicipalities] = await Promise.all([
       prisma.dailyReportEntry.findMany({
         // Seed tallies replaced by sample reports (lib/sample-data.js) would be counted twice.
-        where: { ...dateFilter, ...ACTIVE_DAILY_ENTRY_WHERE },
+        where: { reportDate: period, ...ACTIVE_DAILY_ENTRY_WHERE },
         select: {
           reportDate: true,
           residentialCount: true,
@@ -84,7 +78,8 @@ export async function GET(request) {
       // getReportSubCategory, and attachments/qrToken for the drill-down modals.
       prisma.report.findMany({
         where: {
-          ...dateFilter,
+          // Counted by the date of the fire; an MDFIR has no linked incident, so by its report date.
+          AND: [{ OR: [{ incident: { dateOfIncident: period } }, { incidentId: null, reportDate: period }] }],
           reportType: { in: ['SPOT_INVESTIGATION', 'MDFIR'] },
           category: { not: null },
           // Reports at the provincial level: still with a provincial reviewer, or already given

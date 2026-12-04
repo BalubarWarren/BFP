@@ -829,7 +829,7 @@ export default function ProvincialDashboard() {
                   value={histYearNum}
                   onChange={(e) => setHistYearNum(Number(e.target.value))}
                 >
-                  {[currentYear - 1, currentYear - 2, currentYear - 3, currentYear - 4].map((yr) => (
+                  {[currentYear, currentYear - 1, currentYear - 2, currentYear - 3, currentYear - 4].map((yr) => (
                     <option key={yr} value={yr}>{yr}</option>
                   ))}
                 </select>

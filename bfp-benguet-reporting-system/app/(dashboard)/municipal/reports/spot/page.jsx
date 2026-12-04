@@ -113,6 +113,12 @@ export default function SpotInvestigationForm() {
       setError('One or more supporting documents are too large or an unsupported type. Remove or replace them before submitting.');
       return;
     }
+    // Blank counts as 0 (Final report: keeps the Spot report's count).
+    if (![formData.casualtiesInjured, formData.casualtiesFatalities].every((count) => Number.isInteger(Number(count)))) {
+      setError('Casualty counts must be whole numbers');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (!attachments.length) {
       setAttachmentWarningKind('missing');
       setShowAttachmentWarning(true);
@@ -270,11 +276,11 @@ export default function SpotInvestigationForm() {
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="form-label">Casualties: Injured <span className="text-bfp-red">*</span></label>
-              <input type="number" name="casualtiesInjured" value={formData.casualtiesInjured} onChange={handleChange} className="form-input" min="0" max="9999" step="1" inputMode="numeric" placeholder="0" required />
+              <input type="number" name="casualtiesInjured" value={formData.casualtiesInjured} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="0" required />
             </div>
             <div>
               <label className="form-label">Casualties: Fatalities <span className="text-bfp-red">*</span></label>
-              <input type="number" name="casualtiesFatalities" value={formData.casualtiesFatalities} onChange={handleChange} className="form-input" min="0" max="9999" step="1" inputMode="numeric" placeholder="0" required />
+              <input type="number" name="casualtiesFatalities" value={formData.casualtiesFatalities} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="0" required />
             </div>
             <div>
               <label className="form-label">Rescue Operations</label>

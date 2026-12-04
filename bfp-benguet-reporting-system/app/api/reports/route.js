@@ -464,6 +464,12 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Invalid report type' }, { status: 400 });
     }
 
+    // Refused rather than saved as 0.
+    const casualtyCounts = [parsedContent.casualtiesInjured, parsedContent.casualtiesFatalities];
+    if (casualtyCounts.some((count) => ![undefined, null, ''].includes(count) && toCasualtyCount(count) === null)) {
+      return NextResponse.json({ error: 'Casualty counts must be whole numbers' }, { status: 400 });
+    }
+
     if (Number.isNaN(parsedMunicipalityId) || Number.isNaN(new Date(reportDate).getTime())) {
       return NextResponse.json({ error: 'Invalid municipality or report date' }, { status: 400 });
     }

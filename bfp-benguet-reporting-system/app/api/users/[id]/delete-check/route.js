@@ -20,12 +20,22 @@ export async function POST(request, { params }) {
     if (passwordError) return passwordError;
 
     const targetId = parseInt(params.id);
+    const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true, role: true } });
+    if (!target) return NextResponse.json({ error: 'User not found' }, { status: 404 });
+    if (target.role === ROLES.SUPER_ADMIN) {
+      const activeSuperAdmins = await prisma.user.count({
+        where: { role: ROLES.SUPER_ADMIN, isActive: true },
+      });
+      if (activeSuperAdmins <= 1) {
+        return NextResponse.json(
+          { error: 'Cannot delete the last active Super Admin account' },
+          { status: 400 }
+        );
+      }
+    }
     if (targetId === user.id) {
       return NextResponse.json({ error: 'You cannot delete your own account' }, { status: 400 });
     }
-
-    const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true, role: true } });
-    if (!target) return NextResponse.json({ error: 'User not found' }, { status: 404 });
     if (ADMIN_ROLES.includes(target.role) && user.role !== ROLES.SUPER_ADMIN) {
       return NextResponse.json({ error: 'Only a Super Admin can delete Admin or Super Admin accounts' }, { status: 403 });
     }

@@ -94,7 +94,6 @@ export default function CaseSelect({ value, onChange, reportType, locked = false
         value={selected ? value : ''}
         onChange={onChange}
         className="form-input"
-        required
       >
         <option value="" className="text-gray-400">Select the Spot report this continues</option>
         {cases.map((c) => (

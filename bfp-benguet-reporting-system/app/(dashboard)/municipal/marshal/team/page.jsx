@@ -123,7 +123,7 @@ export default function MarshalTeamPage() {
 
   const handleSend = async () => {
     if (!form.message.trim()) {
-      toast.error(form.kind === 'ASSIGNMENT' ? 'Please enter instructions for this assignment.' : 'Please enter a message.');
+      toast.error(form.kind === 'ASSIGNMENT' ? 'Please enter instructions for this assignment.' : 'Message is required');
       return;
     }
     if (form.kind === 'ASSIGNMENT' && dutyWarning && !confirmNotOnDuty) {

@@ -69,7 +69,10 @@ export default function DirectivesMenu() {
 
   const sendReply = async (directive) => {
     const response = (replies[directive.id] || '').trim();
-    if (!response) return;
+    if (!response) {
+      toast.error('Type a reply first.');
+      return;
+    }
     setBusyId(directive.id);
     try {
       await patch(directive, { action: 'REPLY', response });
@@ -205,7 +208,7 @@ export default function DirectivesMenu() {
                           value={draft}
                           onChange={(e) => setReplies((prev) => ({ ...prev, [directive.id]: e.target.value }))}
                         />
-                        <button type="submit" disabled={busy || !draft.trim()} className="btn btn-secondary px-3" aria-label="Send reply">
+                        <button type="submit" disabled={busy} className="btn btn-secondary px-3" aria-label="Send reply">
                           <Send className="h-4 w-4" /> <span className="hidden sm:inline">Send</span>
                         </button>
                       </form>

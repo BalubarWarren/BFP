@@ -101,7 +101,7 @@ export default function UserManagementPage() {
     setCreateError('');
 
     if (MUNICIPAL_ROLES.includes(formData.role) && !formData.municipalityId) {
-      setCreateError('Please select a municipality for this role.');
+      setCreateError('Municipality is required for this role');
       return;
     }
 
@@ -156,7 +156,7 @@ export default function UserManagementPage() {
     setEditError('');
 
     if (MUNICIPAL_ROLES.includes(editForm.role) && !editForm.municipalityId) {
-      setEditError('Please select a municipality for this role.');
+      setEditError('Municipality is required for this role');
       return;
     }
 
@@ -255,7 +255,7 @@ export default function UserManagementPage() {
           </div>
           <div>
             <label className="form-label">Temporary Password <span className="text-bfp-red">*</span></label>
-            <input type="text" name="password" value={formData.password} onChange={handleCreateChange} className="form-input" placeholder="Min. 8 characters" required minLength={8} />
+            <input type="text" name="password" value={formData.password} onChange={handleCreateChange} className="form-input" placeholder="Min. 8 characters" required />
           </div>
           <div>
             <label className="form-label">Role <span className="text-bfp-red">*</span></label>
@@ -268,7 +268,7 @@ export default function UserManagementPage() {
           {MUNICIPAL_ROLES.includes(formData.role) && (
             <div>
               <label className="form-label">Municipality <span className="text-bfp-red">*</span></label>
-              <select name="municipalityId" value={formData.municipalityId} onChange={handleCreateChange} className="form-input" required>
+              <select name="municipalityId" value={formData.municipalityId} onChange={handleCreateChange} className="form-input">
                 <option value="">— Select —</option>
                 {municipalities.map((m) => (
                   <option key={m.id} value={m.id}>{m.name}</option>

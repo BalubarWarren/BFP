@@ -110,7 +110,7 @@ export async function GET(request) {
           ],
         },
         // content only for MDFIR reports' sub-category (they have no linked Incident).
-        select: { reportDate: true, category: true, content: true, incident: { select: { subCategory: true } } },
+        select: { reportDate: true, category: true, content: true, incident: { select: { subCategory: true, dateOfIncident: true } } },
       }),
       prisma.dailyReportEntry.findMany({
         // Seed tallies replaced by sample reports (lib/sample-data.js) would be counted twice.
@@ -129,7 +129,8 @@ export async function GET(request) {
     // Sub-categories resolved once here (JSON parsing) rather than in every period bucket below,
     // and report content dropped right away so it isn't held for the rest of the request.
     const categorizedReports = categorizedReportRows.map((report) => ({
-      reportDate: report.reportDate,
+      // The date of the fire, like the monitoring board.
+      reportDate: report.incident?.dateOfIncident || report.reportDate,
       category: report.category,
       subCategory: getReportSubCategory(report),
     }));

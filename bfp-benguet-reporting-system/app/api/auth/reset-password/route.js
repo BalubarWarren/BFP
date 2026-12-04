@@ -22,7 +22,7 @@ export async function POST(request) {
     }
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
       return NextResponse.json(
-        { error: `New password must be at least ${MIN_PASSWORD_LENGTH} characters` },
+        { error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters` },
         { status: 400 }
       );
     }

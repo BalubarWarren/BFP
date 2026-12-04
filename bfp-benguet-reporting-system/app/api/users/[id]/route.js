@@ -145,20 +145,9 @@ export async function DELETE(request, { params }) {
 
     const targetId = parseInt(params.id);
 
-    if (targetId === user.id) {
-      return NextResponse.json({ error: 'You cannot delete your own account' }, { status: 400 });
-    }
-
     const existingUser = await prisma.user.findUnique({ where: { id: targetId } });
     if (!existingUser) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
-    if (ADMIN_ROLES.includes(existingUser.role) && user.role !== ROLES.SUPER_ADMIN) {
-      return NextResponse.json(
-        { error: 'Only a Super Admin can delete Admin or Super Admin accounts' },
-        { status: 403 }
-      );
     }
 
     if (existingUser.role === ROLES.SUPER_ADMIN) {
@@ -171,6 +160,17 @@ export async function DELETE(request, { params }) {
           { status: 400 }
         );
       }
+    }
+
+    if (targetId === user.id) {
+      return NextResponse.json({ error: 'You cannot delete your own account' }, { status: 400 });
+    }
+
+    if (ADMIN_ROLES.includes(existingUser.role) && user.role !== ROLES.SUPER_ADMIN) {
+      return NextResponse.json(
+        { error: 'Only a Super Admin can delete Admin or Super Admin accounts' },
+        { status: 403 }
+      );
     }
 
     const MAX_DELETE_ATTEMPTS = 3;

@@ -85,13 +85,19 @@ export default function FinalInvestigationForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.incidentId) {
-      setError('Select the Spot report this report continues.');
+      setError('Select the case (from its Spot report) this report continues.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     if (!formData.respondingOfficer) { setError('Please enter the reporting officer name.'); return; }
     if (!formData.causeOfFire || (formData.causeOfFire === 'Other' && !formData.causeOfFireOther.trim())) {
       setError('Please state the cause of fire.');
+      return;
+    }
+    // Blank counts as 0 (Final report: keeps the Spot report's count).
+    if (![formData.casualtiesInjured, formData.casualtiesFatalities].every((count) => Number.isInteger(Number(count)))) {
+      setError('Casualty counts must be whole numbers');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     if (!attachments.length) {
@@ -224,11 +230,11 @@ export default function FinalInvestigationForm() {
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="form-label">Final count: Injured</label>
-              <input type="number" name="casualtiesInjured" value={formData.casualtiesInjured} onChange={handleChange} className="form-input" min="0" max="9999" step="1" inputMode="numeric" placeholder="Leave blank to keep the Spot report count" />
+              <input type="number" name="casualtiesInjured" value={formData.casualtiesInjured} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="Leave blank to keep the Spot report count" />
             </div>
             <div>
               <label className="form-label">Final count: Fatalities</label>
-              <input type="number" name="casualtiesFatalities" value={formData.casualtiesFatalities} onChange={handleChange} className="form-input" min="0" max="9999" step="1" inputMode="numeric" placeholder="Leave blank to keep the Spot report count" />
+              <input type="number" name="casualtiesFatalities" value={formData.casualtiesFatalities} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="Leave blank to keep the Spot report count" />
             </div>
             <div>
               <label className="form-label">Final count: Rescue Operations</label>

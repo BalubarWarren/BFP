@@ -74,7 +74,7 @@ export default function ProgressInvestigationForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.incidentId) {
-      setError('Select the Spot report this report continues.');
+      setError('Select the case (from its Spot report) this report continues.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }

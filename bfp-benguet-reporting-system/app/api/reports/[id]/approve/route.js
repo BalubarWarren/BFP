@@ -102,6 +102,19 @@ export async function POST(request, { params }) {
     }
 
     if (!isReportRecipient(report, user)) {
+      // Another reviewer with the same role acted while this one had the report open.
+      const reviewer = report.reviewedBy;
+      if (
+        report.status !== REPORT_STATUS.SUBMITTED &&
+        reviewer?.role === user.role &&
+        reviewer.id !== user.id &&
+        (PROVINCIAL_REVIEWER_ROLES.includes(user.role) || report.municipalityId === user.municipalityId)
+      ) {
+        return NextResponse.json(
+          { error: 'This report was already acted on by another reviewer. Refresh to see its current status.' },
+          { status: 409 }
+        );
+      }
       return NextResponse.json(
         { error: 'This report is not currently assigned to your account or role' },
         { status: 403 }
