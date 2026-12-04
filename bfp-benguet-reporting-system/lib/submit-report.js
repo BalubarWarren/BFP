@@ -7,13 +7,28 @@ import axios from 'axios';
 // If the direct upload can't be used (signing fails, or the storage PUT is refused), this falls
 // back to the original multipart submission so small reports still go through exactly as before.
 
-const putToSignedUrl = async (signedUrl, file) => {
+const UPLOAD_TRIES = 4;
+
+// fetch() only throws when the connection itself failed, so that is all that gets retried.
+const putToSignedUrl = async (signedUrl, file, attempt = 1) => {
   // Mirrors @supabase/storage-js uploadToSignedUrl for a browser Blob.
   const body = new FormData();
   body.append('cacheControl', '3600');
   body.append('', file);
-  const res = await fetch(signedUrl, { method: 'PUT', body, headers: { 'x-upsert': 'false' } });
-  if (!res.ok) throw new Error(`Upload of "${file.name}" failed (${res.status})`);
+  let res;
+  try {
+    res = await fetch(signedUrl, { method: 'PUT', body, headers: { 'x-upsert': 'false' } });
+  } catch {
+    if (attempt >= UPLOAD_TRIES) {
+      throw new Error(`Could not upload "${file.name}". Check your internet connection and try again.`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return putToSignedUrl(signedUrl, file, attempt + 1);
+  }
+  if (res.ok) return;
+  // The earlier try did arrive and only its answer was lost: the file is already stored.
+  if (attempt > 1 && (await res.text()).includes('Duplicate')) return;
+  throw new Error(`Upload of "${file.name}" failed (${res.status})`);
 };
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // matches lib/storage.js
