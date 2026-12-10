@@ -14,7 +14,7 @@ export function middleware(request) {
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set('Content-Security-Policy', csp);
   // Pages carry a one-time nonce and often signed-in data, so nothing should store them.
-  response.headers.set('Cache-Control', 'no-store, max-age=0');
+  response.headers.set('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate');
   return response;
 }
 
