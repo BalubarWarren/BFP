@@ -4,6 +4,11 @@ const fs = require('fs');
 const path = require('path');
 
 const [resultsPath, envLabel, outPath] = process.argv.slice(2);
+// Login responses carry live session tokens: mask every JWT in the raw reports before they are shared or committed.
+const JWT = /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*\.?[A-Za-z0-9_-]*/g;
+for (const file of [resultsPath, resultsPath.replace(/-results\.json$/, '-report.html')]) {
+  if (fs.existsSync(file)) fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(JWT, '[REDACTED-JWT]'));
+}
 const results = JSON.parse(fs.readFileSync(resultsPath, 'utf8'))[0].results;
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'reports', 'test-catalog.json'), 'utf8'));
 const byId = new Map(catalog.map((c) => [c.id, c]));

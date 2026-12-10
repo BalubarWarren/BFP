@@ -57,7 +57,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODksImVtYWlsIjoiaW52ZXN0aWdhdG9yLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgSW52ZXN0aWdhdG9yIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoyNiwiaWF0IjoxNzk2OTIwNDgwLCJleHAiOjE3OTcwMDY4ODB9.VZioe17_h99egaWQrg-MTdTrjIzNirB2jssdnVEsusI"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 300,
@@ -163,7 +163,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTAsImVtYWlsIjoiY2hpZWYuaWlzLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgQ2hpZWYgSUlTIiwicm9sZSI6Ik1VTklDSVBBTF9DSElFRl9JSVMiLCJtdW5pY2lwYWxpdHlJZCI6MjYsImlhdCI6MTc5NjkyMDQ4MSwiZXhwIjoxNzk3MDA2ODgxfQ.dwoB-1k5cdt7QoIi5v71HfHYv2tixxwjGrY_kc8PN20"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 150,
@@ -269,7 +269,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTIsImVtYWlsIjoibWFyc2hhbC5sdEBiZnAtYmVuZ3VldC5nb3YucGgiLCJuYW1lIjoiTGEgVHJpbmlkYWQgTXVuaWNpcGFsIEZpcmUgTWFyc2hhbCIsInJvbGUiOiJNVU5JQ0lQQUxfRklSRV9NQVJTSEFMIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5MjA0ODIsImV4cCI6MTc5NzAwNjg4Mn0.J_7JYGVgRNuxTJgAjzwlmhg3uys4XM1-KgZ2ky5lcN4"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 156,
@@ -375,7 +375,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTYsImVtYWlsIjoicHJvdmluY2lhbC5jaGllZi5paXNAYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IlByb3ZpbmNpYWwgQ2hpZWYgSUlTIiwicm9sZSI6IlBST1ZJTkNJQUxfQ0hJRUZfSUlTIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5MjA0ODIsImV4cCI6MTc5NzAwNjg4Mn0.xY1jzyZvOh9kbos-Sda-8drt2aB_jTRIWtxTwm1HAYA"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 144,
@@ -481,7 +481,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTUsImVtYWlsIjoiYWRtaW5AYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IlN5c3RlbSBBZG1pbmlzdHJhdG9yIiwicm9sZSI6IlNVUEVSX0FETUlOIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5MjA0ODMsImV4cCI6MTc5NzAwNjg4M30.cAzul1v70FRosW5YfSd_m7LUSCFRYS1OG0PXWX1kZEw"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 126,
@@ -839,7 +839,7 @@
               "googleName": null,
               "avatarUrl": null
             },
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTE0LCJlbWFpbCI6ImJydW5vLXRlc3QtMTc5NjkyMDQ4NDA4NUBleGFtcGxlLmludmFsaWQiLCJuYW1lIjoiW1RFU1RdIEJydW5vIEludmVzdGlnYXRvciAxNzk2OTIwNDg0MDg1Iiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoyNiwiaWF0IjoxNzk2OTIwNDg0LCJleHAiOjE3OTcwMDY4ODR9.h9lBKt5u6lSgzFIla1sutVsn60jpVkTx1kAt9USiuDM"
+            "token": "[REDACTED-JWT]"
           },
           "url": "http://localhost/api/auth/login",
           "responseTime": 92,
@@ -1401,7 +1401,7 @@
             "transfer-encoding": "chunked"
           },
           "data": {
-            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODksImVtYWlsIjoiaW52ZXN0aWdhdG9yLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgSW52ZXN0aWdhdG9yIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoyNiwiaWF0IjoxNzk2OTIwNDg1LCJleHAiOjE3OTcwMDY4ODV9.BpUQgHmGpoSL4fB3Ynl162Ujg4A87RCx_4c-xkNIilU",
+            "token": "[REDACTED-JWT]",
             "user": {
               "id": 89,
               "name": "La Trinidad Municipal Investigator",
