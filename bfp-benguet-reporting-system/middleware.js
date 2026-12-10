@@ -1,0 +1,22 @@
+import { NextResponse } from 'next/server';
+import { buildCsp } from './lib/csp';
+
+// Gives every request its own CSP nonce (see lib/csp.js). The policy goes on the request so
+// Next.js and app/layout.jsx can read the nonce, and on the response so the browser enforces it.
+export function middleware(request) {
+  const nonce = btoa(crypto.randomUUID());
+  const csp = buildCsp(nonce);
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', csp);
+
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.headers.set('Content-Security-Policy', csp);
+  return response;
+}
+
+export const config = {
+  // Everything except built assets and public files, which carry no inline scripts.
+  matcher: ['/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|ico|webp|woff2?|css|js|map|txt|xml|pdf)$).*)'],
+};
