@@ -1,0 +1,1249 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-01 Login as Fire Investigator.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "90",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MGZhYTU0ODUtYjY0NS00MDJhLWEzYjctZDRkMTIwYzM2OTM4' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MGZhYTU0ODUtYjY0NS00MDJhLWEzYjctZDRkMTIwYzM2OTM4' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:30 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/auth/login",
+            "x-vercel-cache": "MISS",
+            "x-vercel-id": "sin1::hnd1::wftpg-1796925450782-6b206e2fceaf",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 13,
+              "name": "warren",
+              "email": "********",
+              "role": "INVESTIGATOR",
+              "rank": null,
+              "municipalityId": 10,
+              "municipality": {
+                "id": 10,
+                "name": "Mankayan",
+                "code": "MANKAYAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "responseTime": 503,
+          "duration": 503,
+          "size": 564
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "mH3FENDjg882CYNJXPfy1"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "avGfdBOcDq_4EMrmulgxF"
+          },
+          {
+            "description": "user role is INVESTIGATOR",
+            "status": "pass",
+            "uid": "HncqzP_5tJrk6TPoFhQtN"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "B_lBBy-x4YkacdxkZ2h7t"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "EFojOyL3lLmQvd3mtnOHS"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "Eg6CSvu0KMsyXKg7RmW_o"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.5887847000000002,
+        "name": "TC-AUTH-01 Login as Fire Investigator",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-01 Login as Fire Investigator",
+        "path": "00 Setup\\TC-AUTH-01 Login as Fire Investigator",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "65",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZWRhMTg0MzMtZTQwMC00NmRhLTllNjktNzYyYjk0NzJiZjEz' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-ZWRhMTg0MzMtZTQwMC00NmRhLTllNjktNzYyYjk0NzJiZjEz' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:32 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/auth/login",
+            "x-vercel-cache": "MISS",
+            "x-vercel-id": "sin1::hnd1::gqnbf-1796925452189-5e7c3b3d17e6",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 20,
+              "name": "bryan Sarino",
+              "email": "********",
+              "role": "MUNICIPAL_CHIEF_IIS",
+              "rank": null,
+              "municipalityId": 10,
+              "municipality": {
+                "id": 10,
+                "name": "Mankayan",
+                "code": "MANKAYAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "responseTime": 427,
+          "duration": 427,
+          "size": 557
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "rCxHqJP4np9jLfaG5O6Di"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "nJswmBDP9vz4N8RoeVNSK"
+          },
+          {
+            "description": "user role is MUNICIPAL_CHIEF_IIS",
+            "status": "pass",
+            "uid": "ItRGekH62L-fqUdKimqGN"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "nalRPIH0dBfEAyA_h-jab"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "Ff_Ucgt2ssPx98rmIFDu7"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "I1iBG4A9ZWgjIeCyvQ7vL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.1336314,
+        "name": "TC-AUTH-02 Login as Municipal Chief IIS",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS",
+        "path": "00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "81",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MzE4ZWFiYzgtMGI3Yy00ZDBmLWFiNmYtMDEyOTVmM2ViNTUw' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MzE4ZWFiYzgtMGI3Yy00ZDBmLWFiNmYtMDEyOTVmM2ViNTUw' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:33 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/auth/login",
+            "x-vercel-cache": "MISS",
+            "x-vercel-id": "sin1::hnd1::zqpxd-1796925453308-6f32fefea26e",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 21,
+              "name": "Warren",
+              "email": "********",
+              "role": "MUNICIPAL_FIRE_MARSHAL",
+              "rank": null,
+              "municipalityId": 10,
+              "municipality": {
+                "id": 10,
+                "name": "Mankayan",
+                "code": "MANKAYAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "responseTime": 422,
+          "duration": 422,
+          "size": 569
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "M9k6o6bj2rmjmsVuQQu33"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "GkCdtUQAmRhPji1Q32iT-"
+          },
+          {
+            "description": "user role is MUNICIPAL_FIRE_MARSHAL",
+            "status": "pass",
+            "uid": "pub2LwWEhs-0e6_Stxj6y"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "23r_Uq_L5VPLBznSmC7tZ"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "GU2be_h-wvWQay4P9WZeh"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "UCeivGw9RfMWBiXRty-lj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.0466714,
+        "name": "TC-AUTH-03 Login as Municipal Fire Marshal",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal",
+        "path": "00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "77",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ODMzZGZhNjgtZDhlNS00NGVmLTg2Y2QtZjg4OWYxOWViMTFm' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-ODMzZGZhNjgtZDhlNS00NGVmLTg2Y2QtZjg4OWYxOWViMTFm' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:34 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/auth/login",
+            "x-vercel-cache": "MISS",
+            "x-vercel-id": "sin1::hnd1::tgxwb-1796925454360-0720fb109d96",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 18,
+              "name": "Warren",
+              "email": "********",
+              "role": "PROVINCIAL_CHIEF_IIS",
+              "rank": null,
+              "municipalityId": null,
+              "municipality": null,
+              "googleName": "Warren",
+              "avatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLO8d0JtnLk4OlouMcJF0cMwf4INes49a4xot-7A8Cgxv-npQ=s96-c"
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "responseTime": 400,
+          "duration": 400,
+          "size": 580
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "2crpogNtaHRv5emTBIa3R"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "_r_R02pV5IVRFTZXz9L-z"
+          },
+          {
+            "description": "user role is PROVINCIAL_CHIEF_IIS",
+            "status": "pass",
+            "uid": "jmUfdvyDnE_qcvMOvLa_2"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "9Xr-h0h0XCcedjme4I_pv"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "pqgEBTHUkjR_duDw5bFRb"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "D3gOsH_HC4ewzoWhO709k"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.1374372,
+        "name": "TC-AUTH-04 Login as Provincial Chief IIS",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS",
+        "path": "00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only).bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "75",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NzNlMTQwMDYtZDMzZC00NzAyLTg3MjMtMWEzMDhkNzYyMzQ2' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-NzNlMTQwMDYtZDMzZC00NzAyLTg3MjMtMWEzMDhkNzYyMzQ2' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:35 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/auth/login",
+            "x-vercel-cache": "MISS",
+            "x-vercel-id": "sin1::hnd1::pvzmm-1796925455697-0a0169427f96",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 1,
+              "name": "System Administrator",
+              "email": "********",
+              "role": "SUPER_ADMIN",
+              "rank": "Administrator",
+              "municipalityId": null,
+              "municipality": null,
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "https://bfp-gamma.vercel.app/api/auth/login",
+          "responseTime": 411,
+          "duration": 411,
+          "size": 495
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "BYwSCgi8BgV5jqTzjj2Tj"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "ooq8abXJocSPO-NLEuaw8"
+          },
+          {
+            "description": "user role is SUPER_ADMIN",
+            "status": "pass",
+            "uid": "LYk2fYNZ2TrCSU7bewDhA"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "Z-kDvYiT6_9gkgk578-v3"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "NzNl9C1z-W-lzuOIm7zYS"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "Htz-1kKWozv7hXCIqdE7-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.3337093,
+        "name": "TC-AUTH-05 Login as Super Admin (Users/Audit tests only)",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only)",
+        "path": "00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only)",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://bfp-gamma.vercel.app/api/municipalities",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MTAzZGNiNDctM2M2MS00NGNjLWE0NTAtMWYwNjVjZjM5MGY4' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MTAzZGNiNDctM2M2MS00NGNjLWE0NTAtMWYwNjVjZjM5MGY4' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:37 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/municipalities",
+            "x-vercel-cache": "BYPASS",
+            "x-vercel-id": "sfo1::hnd1::glws5-1796925457226-70f3d25d7037",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "municipalities": [
+              {
+                "id": 1,
+                "name": "Atok",
+                "code": "ATOK",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 2,
+                "name": "Bakun",
+                "code": "BAKUN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 3,
+                "name": "Bokod",
+                "code": "BOKOD",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 4,
+                "name": "Buguias",
+                "code": "BUGUIAS",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 5,
+                "name": "Itogon",
+                "code": "ITOGON",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 6,
+                "name": "Kabayan",
+                "code": "KABAYAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 7,
+                "name": "Kapangan",
+                "code": "KAPANGAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 8,
+                "name": "Kibungan",
+                "code": "KIBUNGAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 9,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 10,
+                "name": "Mankayan",
+                "code": "MANKAYAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 11,
+                "name": "Sablan",
+                "code": "SABLAN",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 12,
+                "name": "Tuba",
+                "code": "TUBA",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              },
+              {
+                "id": 13,
+                "name": "Tublay",
+                "code": "TUBLAY",
+                "createdAt": "2026-09-01T04:12:06.008Z"
+              }
+            ]
+          },
+          "url": "https://bfp-gamma.vercel.app/api/municipalities",
+          "responseTime": 868,
+          "duration": 868,
+          "size": 1069
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "zQ0jHYhf2xfo9JDTDEZs-"
+          },
+          {
+            "description": "lists the 13 Benguet municipalities",
+            "status": "pass",
+            "uid": "5-mZnQQ7u1gL6HnHRpjhb"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "bUaTrAHUTgibLbTcMNAT_"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "WseQ6nZjogD8Jp9UCyDYw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.5871159000000001,
+        "name": "TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "path": "00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Users-Admin\\TC-USR-06 Admin reads the audit log.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://bfp-gamma.vercel.app/api/audit-log",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "bfp-gamma.vercel.app",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "access-control-allow-origin": "https://firetrack-blk58i434-bugs13.vercel.app",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OGRiMjBhOWYtMGZiNC00MzI2LTkxNmUtNmU1MjIyYmQ5MWY3' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-OGRiMjBhOWYtMGZiNC00MzI2LTkxNmUtNmU1MjIyYmQ5MWY3' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "content-type": "application/json",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "date": "Thu, 10 Dec 2026 17:57:38 GMT",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "server": "Vercel",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY",
+            "x-matched-path": "/api/audit-log",
+            "x-vercel-cache": "BYPASS",
+            "x-vercel-id": "sin1::hnd1::sdjkb-1796925458715-907a7c97536f",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "entries": [
+              {
+                "id": 864,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T10:01:07.007Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": {
+                  "id": 10523,
+                  "reportType": "MDFIR",
+                  "municipality": {
+                    "name": "Bakun"
+                  },
+                  "incident": null
+                }
+              },
+              {
+                "id": 863,
+                "action": "TEXT_BLAST_REPORT",
+                "createdAt": "2026-12-05T05:04:48.400Z",
+                "changes": "{\"source\":\"TEXT_BLAST_PAGE\",\"recipientCount\":1,\"recipientRoles\":[\"MUNICIPAL_FIRE_MARSHAL\"],\"lines\":[[{\"t\":\"TEST- blast\"}]]}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 862,
+                "action": "SET_DUTY_SCHEDULE",
+                "createdAt": "2026-12-05T05:04:45.082Z",
+                "changes": "{\"investigatorId\":189,\"investigatorName\":\"TEST-Investigator\",\"schedule\":\"No schedule set\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 861,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T05:04:42.577Z",
+                "changes": "{\"directiveId\":51,\"kind\":\"MESSAGE\",\"reportType\":null,\"recipientId\":189,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 860,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T05:04:38.077Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- return\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 859,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T05:04:34.219Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 858,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T05:03:30.068Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 857,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T05:03:14.148Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- notify 10733\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 856,
+                "action": "TEXT_BLAST_REPORT",
+                "createdAt": "2026-12-05T05:02:52.912Z",
+                "changes": "{\"source\":\"TEXT_BLAST_PAGE\",\"recipientCount\":3,\"recipientRoles\":[\"MUNICIPAL_FIRE_MARSHAL\",\"MUNICIPAL_CHIEF_IIS\"],\"lines\":[[{\"t\":\"Fire Station: TEST- Station mx9y52svbzs\"}]]}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 855,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T05:02:43.725Z",
+                "changes": "{\"directiveId\":50,\"kind\":\"MESSAGE\",\"reportType\":null,\"recipientId\":189,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 854,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T05:02:23.351Z",
+                "changes": "{\"directiveId\":49,\"kind\":\"ASSIGNMENT\",\"reportType\":\"SPOT_INVESTIGATION\",\"recipientId\":189,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 853,
+                "action": "ARCHIVE_REPORT_VERSION",
+                "createdAt": "2026-12-05T05:02:02.993Z",
+                "changes": "{\"reportType\":\"SPOT_INVESTIGATION\",\"version\":1,\"remarks\":\"TEST- revise\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 852,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T05:01:54.365Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- revise\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 851,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T05:01:13.700Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 850,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T05:00:46.365Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- remarks 10728\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 849,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T05:00:26.879Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 848,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T05:00:04.967Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_FIRE_MARSHAL\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 847,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:59:40.150Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 846,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:59:08.633Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 845,
+                "action": "ARCHIVE_REPORT_VERSION",
+                "createdAt": "2026-12-05T04:58:42.705Z",
+                "changes": "{\"reportType\":\"SPOT_INVESTIGATION\",\"version\":1,\"remarks\":\"TEST- please correct the file\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 844,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:58:32.859Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- please correct the file\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 843,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:56:46.129Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 842,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:56:22.044Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 841,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:56:09.784Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 840,
+                "action": "TEXT_BLAST_REPORT",
+                "createdAt": "2026-12-05T04:48:08.492Z",
+                "changes": "{\"source\":\"TEXT_BLAST_PAGE\",\"recipientCount\":1,\"recipientRoles\":[\"MUNICIPAL_FIRE_MARSHAL\"],\"lines\":[[{\"t\":\"TEST- blast\"}]]}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 839,
+                "action": "SET_DUTY_SCHEDULE",
+                "createdAt": "2026-12-05T04:48:05.047Z",
+                "changes": "{\"investigatorId\":171,\"investigatorName\":\"TEST-Investigator\",\"schedule\":\"No schedule set\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 838,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T04:48:02.417Z",
+                "changes": "{\"directiveId\":48,\"kind\":\"MESSAGE\",\"reportType\":null,\"recipientId\":171,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 837,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:47:57.339Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- return\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 836,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:47:53.921Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 835,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:46:52.044Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 834,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:46:31.067Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- notify 10708\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 833,
+                "action": "TEXT_BLAST_REPORT",
+                "createdAt": "2026-12-05T04:46:07.800Z",
+                "changes": "{\"source\":\"TEXT_BLAST_PAGE\",\"recipientCount\":3,\"recipientRoles\":[\"MUNICIPAL_FIRE_MARSHAL\",\"MUNICIPAL_CHIEF_IIS\"],\"lines\":[[{\"t\":\"Fire Station: TEST- Station mx9xjio6zv3\"}]]}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 832,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T04:45:58.103Z",
+                "changes": "{\"directiveId\":47,\"kind\":\"MESSAGE\",\"reportType\":null,\"recipientId\":171,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 831,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T04:45:37.088Z",
+                "changes": "{\"directiveId\":46,\"kind\":\"ASSIGNMENT\",\"reportType\":\"SPOT_INVESTIGATION\",\"recipientId\":171,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 830,
+                "action": "ARCHIVE_REPORT_VERSION",
+                "createdAt": "2026-12-05T04:45:14.654Z",
+                "changes": "{\"reportType\":\"SPOT_INVESTIGATION\",\"version\":1,\"remarks\":\"TEST- revise\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 829,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:45:04.330Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- revise\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 828,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:43:44.982Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 827,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:43:16.256Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- remarks 10703\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 826,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:42:54.270Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 825,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:42:28.522Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_FIRE_MARSHAL\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 824,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:42:02.050Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 823,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:41:28.661Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":null}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 822,
+                "action": "ARCHIVE_REPORT_VERSION",
+                "createdAt": "2026-12-05T04:41:02.718Z",
+                "changes": "{\"reportType\":\"SPOT_INVESTIGATION\",\"version\":1,\"remarks\":\"TEST- please correct the file\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 821,
+                "action": "RETURN_REPORT",
+                "createdAt": "2026-12-05T04:40:33.273Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"TEST- please correct the file\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 820,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:39:50.433Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 819,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:39:26.073Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 818,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-05T04:39:11.339Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"TEST- final approval\"}",
+                "actor": {
+                  "id": 18,
+                  "name": "Warren",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 817,
+                "action": "TEXT_BLAST_REPORT",
+                "createdAt": "2026-12-05T04:33:46.100Z",
+                "changes": "{\"source\":\"TEXT_BLAST_PAGE\",\"recipientCount\":1,\"recipientRoles\":[\"MUNICIPAL_FIRE_MARSHAL\"],\"lines\":[[{\"t\":\"TEST- blast\"}]]}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 816,
+                "action": "SET_DUTY_SCHEDULE",
+                "createdAt": "2026-12-05T04:33:42.241Z",
+                "changes": "{\"investigatorId\":158,\"investigatorName\":\"TEST-Investigator\",\"schedule\":\"No schedule set\"}",
+                "actor": null,
+                "report": null
+              },
+              {
+                "id": 815,
+                "action": "SEND_DIRECTIVE",
+                "createdAt": "2026-12-05T04:33:39.667Z",
+                "changes": "{\"directiveId\":45,\"kind\":\"MESSAGE\",\"reportType\":null,\"recipientId\":158,\"recipientName\":\"TEST-Investigator\"}",
+                "actor": null,
+                "report": null
+              }
+            ],
+            "nextCursor": 815
+          },
+          "url": "https://bfp-gamma.vercel.app/api/audit-log",
+          "responseTime": 386,
+          "duration": 386,
+          "size": 11050
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "3Kgw2n68J9VorhpTdDC4M"
+          },
+          {
+            "description": "returns audit entries",
+            "status": "pass",
+            "uid": "prWsntz37fD2Y8UEaOvS1"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "I3kLxim4Kle4xwwpSkual"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "scwsH767V6N7JEdUOptuM"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.8625769,
+        "name": "TC-USR-06 Admin reads the audit log",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\06 Users-Admin\\TC-USR-06 Admin reads the audit log",
+        "path": "06 Users-Admin\\TC-USR-06 Admin reads the audit log",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 7,
+      "passedRequests": 7,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 38,
+      "passedTests": 38,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

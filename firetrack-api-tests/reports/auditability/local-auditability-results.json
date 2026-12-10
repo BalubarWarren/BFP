@@ -1,0 +1,2243 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-01 Login as Fire Investigator.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "85",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MDM5MTY2MzgtYzMzMi00OWMyLTg2NDQtN2M5MWY2N2IxYTM2' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MDM5MTY2MzgtYzMzMi00OWMyLTg2NDQtN2M5MWY2N2IxYTM2' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:21 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 89,
+              "name": "La Trinidad Municipal Investigator",
+              "email": "********",
+              "role": "INVESTIGATOR",
+              "rank": "Fire Officer III",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 185,
+          "duration": 185,
+          "size": 631
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "jET8Mkp2iAwOfPpMgQoVC"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "ZAuL8fqj5DMbYPzwfTEaU"
+          },
+          {
+            "description": "user role is INVESTIGATOR",
+            "status": "pass",
+            "uid": "3Mnl0UwbLxLaNGPm5A-Zr"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "YQ7qD70FBSxE2FeK7Owl-"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "gEb_qXJsfpv-UJRk4vQR4"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "X0MZ8GB0_yVOVL8hiT3eZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.6832789,
+        "name": "TC-AUTH-01 Login as Fire Investigator",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-01 Login as Fire Investigator",
+        "path": "00 Setup\\TC-AUTH-01 Login as Fire Investigator",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "78",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NmI5Njc5MGQtMzc4Mi00NjRhLTgxYzQtZjZjZGJjMDI4Mzg1' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-NmI5Njc5MGQtMzc4Mi00NjRhLTgxYzQtZjZjZGJjMDI4Mzg1' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:21 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 90,
+              "name": "La Trinidad Municipal Chief IIS",
+              "email": "********",
+              "role": "MUNICIPAL_CHIEF_IIS",
+              "rank": "Senior Fire Officer",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 105,
+          "duration": 105,
+          "size": 637
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "BjNVIW7xhVjdEKEYY-nzx"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "SocQ_HKguJcr2CLE6smu_"
+          },
+          {
+            "description": "user role is MUNICIPAL_CHIEF_IIS",
+            "status": "pass",
+            "uid": "UVaOQVzoW-IMo2yZU2cWW"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "xq9I9mRfB9oWONQHerS_J"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "0KM61jO9WnnMgw4mOGrIU"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "lg8WBygla3qL2LS-tAqC-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3851734,
+        "name": "TC-AUTH-02 Login as Municipal Chief IIS",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS",
+        "path": "00 Setup\\TC-AUTH-02 Login as Municipal Chief IIS",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "75",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OGQ4MDFhZDEtYWVjMi00NWI4LThkMjgtZTg0N2Q3ODZhZGUy' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-OGQ4MDFhZDEtYWVjMi00NWI4LThkMjgtZTg0N2Q3ODZhZGUy' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 92,
+              "name": "La Trinidad Municipal Fire Marshal",
+              "email": "********",
+              "role": "MUNICIPAL_FIRE_MARSHAL",
+              "rank": "Fire Marshal",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 110,
+          "duration": 110,
+          "size": 639
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "6xjBcWNXg1UA41511ex3K"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "Auy27F3nUbhOvB1-Df-AV"
+          },
+          {
+            "description": "user role is MUNICIPAL_FIRE_MARSHAL",
+            "status": "pass",
+            "uid": "rL5g4_fpPIVJmbdReab3L"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "G9BQC1ny_SMZaDmpW7qF1"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "V72-7Fbm_PXNzHp8UyQkC"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "3Y0a-KlK3kj13fOzFrGBN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3730896,
+        "name": "TC-AUTH-03 Login as Municipal Fire Marshal",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal",
+        "path": "00 Setup\\TC-AUTH-03 Login as Municipal Fire Marshal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "90",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OWM3ZmEzNWEtMDQyMC00YjE2LWFjODMtMzFhODA4MTlhNzEz' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-OWM3ZmEzNWEtMDQyMC00YjE2LWFjODMtMzFhODA4MTlhNzEz' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 56,
+              "name": "Provincial Chief IIS",
+              "email": "********",
+              "role": "PROVINCIAL_CHIEF_IIS",
+              "rank": "Chief Fire Officer",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 93,
+          "duration": 93,
+          "size": 631
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "VeBiqdvMPaPk99Oq22C2s"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "RyISUugzSl8j3vXOQSGl9"
+          },
+          {
+            "description": "user role is PROVINCIAL_CHIEF_IIS",
+            "status": "pass",
+            "uid": "4SmD-zUjuA2BQUR3-iiAb"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "VECAzfssaZE2T3Kkxs2Ca"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "fg-FyCEZYO2hKqdBY-3Im"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "iwQr3j6JaZ-Rhgp2XlX8g"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3528139,
+        "name": "TC-AUTH-04 Login as Provincial Chief IIS",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS",
+        "path": "00 Setup\\TC-AUTH-04 Login as Provincial Chief IIS",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only).bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "68",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"********\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YTA5MjBlZDQtNTk0ZS00NWFkLWFlYzMtNmMyM2ZiMDAyZTU1' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-YTA5MjBlZDQtNTk0ZS00NWFkLWFlYzMtNmMyM2ZiMDAyZTU1' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 55,
+              "name": "System Administrator",
+              "email": "********",
+              "role": "SUPER_ADMIN",
+              "rank": "Administrator",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 111,
+          "duration": 111,
+          "size": 570
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "HSpCDgIApjmxKUfO61h2K"
+          },
+          {
+            "description": "returns a JWT token",
+            "status": "pass",
+            "uid": "crGVHotO00O70D3GzKbvF"
+          },
+          {
+            "description": "user role is SUPER_ADMIN",
+            "status": "pass",
+            "uid": "0ii6NrNAc3FBgqAAXuLNo"
+          },
+          {
+            "description": "password hash is never returned",
+            "status": "pass",
+            "uid": "ZVo7FSM2RmvRkA3ufT5qv"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "hokY4pHLJEuB8QurEViyA"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "0AF16PDhheMJrPFOVdDgC"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.5042048,
+        "name": "TC-AUTH-05 Login as Super Admin (Users/Audit tests only)",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only)",
+        "path": "00 Setup\\TC-AUTH-05 Login as Super Admin (UsersAudit tests only)",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/municipalities",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-Y2M5OWMwYmYtZTA4NS00ODRhLWI5M2EtMDA5ZDUzNzU2NmY4' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-Y2M5OWMwYmYtZTA4NS00ODRhLWI5M2EtMDA5ZDUzNzU2NmY4' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "municipalities": [
+              {
+                "id": 14,
+                "name": "Atok",
+                "code": "ATOK",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 15,
+                "name": "Bakun",
+                "code": "BAKUN",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 22,
+                "name": "Bokod",
+                "code": "BOKOD",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 24,
+                "name": "Buguias",
+                "code": "BUGUIAS",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 21,
+                "name": "Itogon",
+                "code": "ITOGON",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 16,
+                "name": "Kabayan",
+                "code": "KABAYAN",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 20,
+                "name": "Kapangan",
+                "code": "KAPANGAN",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 17,
+                "name": "Kibungan",
+                "code": "KIBUNGAN",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              {
+                "id": 18,
+                "name": "Mankayan",
+                "code": "MANKAYAN",
+                "createdAt": "2026-09-01T03:19:40.417Z"
+              },
+              {
+                "id": 25,
+                "name": "Sablan",
+                "code": "SABLAN",
+                "createdAt": "2026-09-01T03:19:40.417Z"
+              },
+              {
+                "id": 19,
+                "name": "Tuba",
+                "code": "TUBA",
+                "createdAt": "2026-09-01T03:19:40.417Z"
+              },
+              {
+                "id": 23,
+                "name": "Tublay",
+                "code": "TUBLAY",
+                "createdAt": "2026-09-01T03:19:40.417Z"
+              }
+            ]
+          },
+          "url": "http://localhost/api/municipalities",
+          "responseTime": 17,
+          "duration": 17,
+          "size": 1078
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "lGcDWUs53aonwjNv2rARQ"
+          },
+          {
+            "description": "lists the 13 Benguet municipalities",
+            "status": "pass",
+            "uid": "daCFLpVCHSuSniirbZRyW"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "ZG6uhR18xJ-04sFWCcZUA"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "J2gthVVXcGzEnZOTGkPSP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.2536348,
+        "name": "TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "path": "00 Setup\\TC-SETUP-01 Pick another municipality and a report not owned by the Investigator",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-SETUP-02 Super Admin creates a TEST Fire Investigator for the workflow.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/users",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "203",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\"name\":\"[TEST] Bruno Investigator 1796925383650\",\"email\":\"bruno-test-1796925383650@example.invalid\",\"password\":\"********\",\"role\":\"INVESTIGATOR\",\"rank\":\"Fire Officer I\",\"municipalityId\":26}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YTIxZjllMGMtYmIyZC00YTEwLWFhMDUtYzA1MjljYjA0ODI0' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-YTIxZjllMGMtYmIyZC00YTEwLWFhMDUtYzA1MjljYjA0ODI0' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 116,
+              "name": "[TEST] Bruno Investigator 1796925383650",
+              "email": "bruno-test-1796925383650@example.invalid",
+              "role": "INVESTIGATOR",
+              "rank": "Fire Officer I",
+              "isActive": true,
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT"
+              },
+              "createdAt": "2026-12-10T17:56:23.817Z"
+            },
+            "message": "User created successfully"
+          },
+          "url": "http://localhost/api/users",
+          "responseTime": 265,
+          "duration": 265,
+          "size": 336
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 201",
+            "status": "pass",
+            "uid": "ng1XkvibA0oTKAA4_54y-"
+          },
+          {
+            "description": "new user is an active Investigator",
+            "status": "pass",
+            "uid": "12oi5i96Uus6eE4V_lANX"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "bDPOfHq9GABY9_i6tkWqn"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "tzKFqFpMSnLSZ6KteRkMU"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.67693,
+        "name": "TC-SETUP-02 Super Admin creates a [TEST] Fire Investigator for the workflow",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-SETUP-02 Super Admin creates a TEST Fire Investigator for the workflow",
+        "path": "00 Setup\\TC-SETUP-02 Super Admin creates a TEST Fire Investigator for the workflow",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Setup\\TC-SETUP-03 Login as the TEST Fire Investigator.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "97",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"bruno-test-1796925383650@example.invalid\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MjVjNDk4NjgtZDMzYy00YTA1LTgwYmMtZjM1ZTY1NzdiYzli' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MjVjNDk4NjgtZDMzYy00YTA1LTgwYmMtZjM1ZTY1NzdiYzli' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "user": {
+              "id": 116,
+              "name": "[TEST] Bruno Investigator 1796925383650",
+              "email": "bruno-test-1796925383650@example.invalid",
+              "role": "INVESTIGATOR",
+              "rank": "Fire Officer I",
+              "municipalityId": 26,
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "googleName": null,
+              "avatarUrl": null
+            },
+            "token": "[REDACTED-JWT]"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 91,
+          "duration": 91,
+          "size": 657
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "67ECeSdjGK3k0lS0hHIgr"
+          },
+          {
+            "description": "returns a token",
+            "status": "pass",
+            "uid": "HM0DDeo7uOEYIfL7u50uI"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "5uNitLLzY4JuUY-8UyAUz"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "IBrV-63zUcVzmxNKYVcB3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3462218,
+        "name": "TC-SETUP-03 Login as the [TEST] Fire Investigator",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\00 Setup\\TC-SETUP-03 Login as the TEST Fire Investigator",
+        "path": "00 Setup\\TC-SETUP-03 Login as the TEST Fire Investigator",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-01 Investigator submits a TEST Spot report.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/reports",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "526",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\"reportType\":\"SPOT_INVESTIGATION\",\"municipalityId\":26,\"reportDate\":\"2026-12-10T17:56:24.660Z\",\"category\":\"RESIDENTIAL\",\"content\":{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0},\"attachments\":[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZTcxYWY1YTEtZGQ3Ny00NTdmLWJjM2MtNDI3OGI0MjQxY2Q2' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-ZTcxYWY1YTEtZGQ3Ny00NTdmLWJjM2MtNDI3OGI0MjQxY2Q2' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "SUBMITTED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": null,
+              "passedToRole": "MUNICIPAL_CHIEF_IIS",
+              "passedToId": 90,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": null,
+              "reviewedById": null,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:24.728Z",
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "incident": {
+                "id": 28,
+                "referenceNumber": "BFP-BEN-2026-001",
+                "municipalityId": 26,
+                "dateOfIncident": "2026-12-11T00:00:00.000Z",
+                "timeOfIncident": "01:56",
+                "barangay": "[TEST]",
+                "address": null,
+                "generalCategory": "RESIDENTIAL",
+                "subCategory": null,
+                "description": "[TEST] Bruno end-to-end workflow report - safe to delete",
+                "estimatedAffectedArea": null,
+                "status": "ONGOING",
+                "casualtiesInjured": 0,
+                "casualtiesFatalities": 0,
+                "estimatedDamage": null,
+                "causeOfFire": null,
+                "fireInvestigationFindings": null,
+                "createdById": 116,
+                "createdAt": "2026-12-10T17:56:24.690Z",
+                "updatedAt": "2026-12-10T17:56:24.690Z"
+              },
+              "passedTo": {
+                "id": 90,
+                "name": "La Trinidad Municipal Chief IIS",
+                "email": "********",
+                "role": "MUNICIPAL_CHIEF_IIS",
+                "rank": "Senior Fire Officer",
+                "municipalityId": 26
+              }
+            },
+            "message": "Report created successfully"
+          },
+          "url": "http://localhost/api/reports",
+          "responseTime": 117,
+          "duration": 117,
+          "size": 2107
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 201",
+            "status": "pass",
+            "uid": "xiJ7K0TePAwY4eNChbP0k"
+          },
+          {
+            "description": "status SUBMITTED, routed to Municipal Chief IIS",
+            "status": "pass",
+            "uid": "Zo4lJiN6udcvE_PRUi2Mi"
+          },
+          {
+            "description": "a verification QR token is issued",
+            "status": "pass",
+            "uid": "3A9vDBrWCydy0nOZ6Bq6B"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "zIqzjTwvM3shBCFieJcvo"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "CQ1Auxd5P0LhuBJ1c8nr3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.552644,
+        "name": "TC-WF-01 Investigator submits a [TEST] Spot report",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-01 Investigator submits a TEST Spot report",
+        "path": "03 Review Workflow\\TC-WF-01 Investigator submits a TEST Spot report",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-05 Municipal Chief IIS approves.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/reports/47/approve",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "63",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"action\": \"approve\",\n  \"remarks\": \"[TEST] Bruno workflow\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NGFmYzY5MWYtNTM4YS00MmRkLWIxZWMtM2Q5OWNhZDhhOThm' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-NGFmYzY5MWYtNTM4YS00MmRkLWIxZWMtM2Q5OWNhZDhhOThm' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "APPROVED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": "[TEST] Bruno workflow",
+              "passedToRole": "INVESTIGATOR",
+              "passedToId": 116,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": "2026-12-10T17:56:25.144Z",
+              "reviewedById": 90,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:25.147Z",
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              }
+            },
+            "message": "Report approved — returned to investigator to forward to the Municipal Fire Marshal"
+          },
+          "url": "http://localhost/api/reports/47/approve",
+          "responseTime": 116,
+          "duration": 116,
+          "size": 1443
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "24DbCsEtxWAivQaY1PHNq"
+          },
+          {
+            "description": "APPROVED and handed back to the investigator",
+            "status": "pass",
+            "uid": "505lIU8ApnWTwkpvoQ9yF"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "2IpjSlWE6gvk_TuhLp38D"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "LR2fiXipAoIX2lUmtr34l"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3072634,
+        "name": "TC-WF-05 Municipal Chief IIS approves",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-05 Municipal Chief IIS approves",
+        "path": "03 Review Workflow\\TC-WF-05 Municipal Chief IIS approves",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-06 Investigator forwards to the Municipal Fire Marshal.bru"
+        },
+        "request": {
+          "method": "PATCH",
+          "url": "http://localhost:3000/api/reports/47",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "27",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"status\": \"SUBMITTED\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MzYxYjNkZmMtODMxYy00NjY4LTk0NmQtMjZjZThjZmQyNDRl' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MzYxYjNkZmMtODMxYy00NjY4LTk0NmQtMjZjZThjZmQyNDRl' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "SUBMITTED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": "[TEST] Bruno workflow",
+              "passedToRole": "MUNICIPAL_FIRE_MARSHAL",
+              "passedToId": 92,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": "2026-12-10T17:56:25.144Z",
+              "reviewedById": 90,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:25.442Z",
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "incident": {
+                "id": 28,
+                "referenceNumber": "BFP-BEN-2026-001",
+                "municipalityId": 26,
+                "dateOfIncident": "2026-12-11T00:00:00.000Z",
+                "timeOfIncident": "01:56",
+                "barangay": "[TEST]",
+                "address": null,
+                "generalCategory": "RESIDENTIAL",
+                "subCategory": null,
+                "description": "[TEST] Bruno end-to-end workflow report - safe to delete",
+                "estimatedAffectedArea": null,
+                "status": "ONGOING",
+                "casualtiesInjured": 0,
+                "casualtiesFatalities": 0,
+                "estimatedDamage": null,
+                "causeOfFire": null,
+                "fireInvestigationFindings": null,
+                "createdById": 116,
+                "createdAt": "2026-12-10T17:56:24.690Z",
+                "updatedAt": "2026-12-10T17:56:24.690Z"
+              }
+            },
+            "message": "Report updated successfully"
+          },
+          "url": "http://localhost/api/reports/47",
+          "responseTime": 67,
+          "duration": 67,
+          "size": 1967
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "ZcYdM56Yonze6p5xe7wCr"
+          },
+          {
+            "description": "routed to MUNICIPAL_FIRE_MARSHAL",
+            "status": "pass",
+            "uid": "ZhiuVeZOZlxcosfIz-R8E"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "LmaAQ0d3PSE13TL-AZjnR"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "slux2LB_W1KJq2s1q9Miw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.2128535,
+        "name": "TC-WF-06 Investigator forwards to the Municipal Fire Marshal",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-06 Investigator forwards to the Municipal Fire Marshal",
+        "path": "03 Review Workflow\\TC-WF-06 Investigator forwards to the Municipal Fire Marshal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-08 Municipal Fire Marshal approves.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/reports/47/approve",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "63",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"action\": \"approve\",\n  \"remarks\": \"[TEST] Bruno workflow\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OWExZjQyYzEtNWViZC00NTM4LTg4YjEtYjI1YzE4MzhiNjY2' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-OWExZjQyYzEtNWViZC00NTM4LTg4YjEtYjI1YzE4MzhiNjY2' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "APPROVED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": "[TEST] Bruno workflow",
+              "passedToRole": "INVESTIGATOR",
+              "passedToId": 116,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": "2026-12-10T17:56:25.644Z",
+              "reviewedById": 92,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:25.646Z",
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              }
+            },
+            "message": "Report approved — returned to investigator to forward to the Provincial Chief IIS"
+          },
+          "url": "http://localhost/api/reports/47/approve",
+          "responseTime": 59,
+          "duration": 59,
+          "size": 1441
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "ulVkkW95IX5Y1EcAurepO"
+          },
+          {
+            "description": "APPROVED and handed back to the investigator",
+            "status": "pass",
+            "uid": "mrxHB4hRc4bQWymeBtZ9U"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "HLjUk0h7oiWdlgx-NMbLy"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "LIFyIzScuQlOBwVE5fZK4"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.1949244,
+        "name": "TC-WF-08 Municipal Fire Marshal approves",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-08 Municipal Fire Marshal approves",
+        "path": "03 Review Workflow\\TC-WF-08 Municipal Fire Marshal approves",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-09 Investigator forwards to the Provincial Chief IIS.bru"
+        },
+        "request": {
+          "method": "PATCH",
+          "url": "http://localhost:3000/api/reports/47",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "27",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"status\": \"SUBMITTED\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OTAyYmZmNTItZTlkYS00Yjg3LWE1NWYtNmNiMDQ4N2UzNjIx' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-OTAyYmZmNTItZTlkYS00Yjg3LWE1NWYtNmNiMDQ4N2UzNjIx' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "SUBMITTED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": "[TEST] Bruno workflow",
+              "passedToRole": "PROVINCIAL_CHIEF_IIS",
+              "passedToId": 56,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": "2026-12-10T17:56:25.644Z",
+              "reviewedById": 92,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:25.842Z",
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              },
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "incident": {
+                "id": 28,
+                "referenceNumber": "BFP-BEN-2026-001",
+                "municipalityId": 26,
+                "dateOfIncident": "2026-12-11T00:00:00.000Z",
+                "timeOfIncident": "01:56",
+                "barangay": "[TEST]",
+                "address": null,
+                "generalCategory": "RESIDENTIAL",
+                "subCategory": null,
+                "description": "[TEST] Bruno end-to-end workflow report - safe to delete",
+                "estimatedAffectedArea": null,
+                "status": "ONGOING",
+                "casualtiesInjured": 0,
+                "casualtiesFatalities": 0,
+                "estimatedDamage": null,
+                "causeOfFire": null,
+                "fireInvestigationFindings": null,
+                "createdById": 116,
+                "createdAt": "2026-12-10T17:56:24.690Z",
+                "updatedAt": "2026-12-10T17:56:24.690Z"
+              }
+            },
+            "message": "Report updated successfully"
+          },
+          "url": "http://localhost/api/reports/47",
+          "responseTime": 59,
+          "duration": 59,
+          "size": 1965
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "SWIUlC_oyt5O65mjGDR5f"
+          },
+          {
+            "description": "routed to PROVINCIAL_CHIEF_IIS",
+            "status": "pass",
+            "uid": "HpbPEfLG4kb0QcpLhNiSH"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "8_rIILfo-5GOyb3jVDkuv"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "o9WqI6Eo45TBCZAqiIjHZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.2145405,
+        "name": "TC-WF-09 Investigator forwards to the Provincial Chief IIS",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-09 Investigator forwards to the Provincial Chief IIS",
+        "path": "03 Review Workflow\\TC-WF-09 Investigator forwards to the Provincial Chief IIS",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-10 Provincial Chief IIS gives final approval.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/reports/47/approve",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "63",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"action\": \"approve\",\n  \"remarks\": \"[TEST] Bruno workflow\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NjU2OWI1YjgtYzYwMS00Y2NlLTg3NWMtNzMzZmQyODU0NjAw' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-NjU2OWI1YjgtYzYwMS00Y2NlLTg3NWMtNzMzZmQyODU0NjAw' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "report": {
+              "id": 47,
+              "reportType": "SPOT_INVESTIGATION",
+              "status": "APPROVED",
+              "municipalityId": 26,
+              "incidentId": 28,
+              "reportDate": "2026-12-10T17:56:24.660Z",
+              "content": "{\"dateOfIncident\":\"2026-12-11\",\"timeOfIncident\":\"01:56\",\"description\":\"[TEST] Bruno end-to-end workflow report - safe to delete\",\"barangay\":\"[TEST]\",\"casualtiesInjured\":0,\"casualtiesFatalities\":0}",
+              "category": "RESIDENTIAL",
+              "respondingUnits": null,
+              "respondingOfficer": null,
+              "reportingOfficerRank": null,
+              "stationCommanderName": null,
+              "remarks": "[TEST] Bruno workflow",
+              "passedToRole": null,
+              "passedToId": null,
+              "submittedAt": "2026-12-10T17:56:24.728Z",
+              "reviewedAt": "2026-12-10T17:56:26.065Z",
+              "reviewedById": 56,
+              "submittedById": 116,
+              "attachments": "[{\"name\":\"[TEST]-spot.pdf\",\"type\":\"application/pdf\",\"size\":1024,\"url\":\"https://pidaenvoudytfivoxnct.supabase.co/storage/v1/object/public/report-attachments/bruno-tests/test-spot.pdf\"}]",
+              "qrToken": "jZjS6eoV3hd7xYGdOZMBX_TmgWxe-6OjinVrwbPDSqE",
+              "createdAt": "2026-12-10T17:56:24.728Z",
+              "updatedAt": "2026-12-10T17:56:26.068Z",
+              "submittedBy": {
+                "id": 116,
+                "name": "[TEST] Bruno Investigator 1796925383650",
+                "email": "bruno-test-1796925383650@example.invalid",
+                "role": "INVESTIGATOR",
+                "rank": "Fire Officer I",
+                "municipalityId": 26
+              },
+              "municipality": {
+                "id": 26,
+                "name": "La Trinidad",
+                "code": "LT",
+                "createdAt": "2026-09-01T03:19:40.416Z"
+              }
+            },
+            "message": "Report approved successfully"
+          },
+          "url": "http://localhost/api/reports/47/approve",
+          "responseTime": 78,
+          "duration": 78,
+          "size": 1377
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "37QJwoQsZasz92BzVkM9Y"
+          },
+          {
+            "description": "finally APPROVED with no next recipient",
+            "status": "pass",
+            "uid": "B4qNfLjlKYlojZAGIZ4H-"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "9ZMiKhlRXIn9WFmK6z8uE"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "P9HfazH6DBqEl3ciPXxco"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.2244475,
+        "name": "TC-WF-10 Provincial Chief IIS gives final approval",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-10 Provincial Chief IIS gives final approval",
+        "path": "03 Review Workflow\\TC-WF-10 Provincial Chief IIS gives final approval",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Review Workflow\\TC-WF-13 Audit log records every approval of the report.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/audit-log?reportId=47",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YzhjZDUzOWQtZGJjNC00MzAxLWFhODYtMjFiZWE0M2M4YmEy' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-YzhjZDUzOWQtZGJjNC00MzAxLWFhODYtMjFiZWE0M2M4YmEy' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "entries": [
+              {
+                "id": 30,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:26.087Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 56,
+                  "name": "Provincial Chief IIS",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              },
+              {
+                "id": 29,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:25.664Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_FIRE_MARSHAL\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 92,
+                  "name": "La Trinidad Municipal Fire Marshal",
+                  "role": "MUNICIPAL_FIRE_MARSHAL"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              },
+              {
+                "id": 28,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:25.179Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 90,
+                  "name": "La Trinidad Municipal Chief IIS",
+                  "role": "MUNICIPAL_CHIEF_IIS"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          },
+          "url": "http://localhost/api/audit-log?reportId=47",
+          "responseTime": 332,
+          "duration": 332,
+          "size": 1222
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "qD_DLPEYKz7d8p2e4cEvW"
+          },
+          {
+            "description": "three APPROVE_REPORT entries for this report",
+            "status": "pass",
+            "uid": "9rSij4Yhyx1quNwCBU8zT"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "2GEThGwdrPo4BLmJGfOYi"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "g2_da6JdfhhoBBmWVjAVM"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.6288266,
+        "name": "TC-WF-13 Audit log records every approval of the report",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\03 Review Workflow\\TC-WF-13 Audit log records every approval of the report",
+        "path": "03 Review Workflow\\TC-WF-13 Audit log records every approval of the report",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Users-Admin\\TC-USR-06 Admin reads the audit log.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/audit-log",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-Yzc2ZmY3YzEtZmE0Yi00N2E2LWFmZTktZmU0ODQ0NmJlMjdj' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-Yzc2ZmY3YzEtZmE0Yi00N2E2LWFmZTktZmU0ODQ0NmJlMjdj' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:27 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "entries": [
+              {
+                "id": 30,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:26.087Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 56,
+                  "name": "Provincial Chief IIS",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              },
+              {
+                "id": 29,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:25.664Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_FIRE_MARSHAL\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 92,
+                  "name": "La Trinidad Municipal Fire Marshal",
+                  "role": "MUNICIPAL_FIRE_MARSHAL"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              },
+              {
+                "id": 28,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:56:25.179Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 90,
+                  "name": "La Trinidad Municipal Chief IIS",
+                  "role": "MUNICIPAL_CHIEF_IIS"
+                },
+                "report": {
+                  "id": 47,
+                  "reportType": "SPOT_INVESTIGATION",
+                  "municipality": {
+                    "name": "La Trinidad"
+                  },
+                  "incident": {
+                    "referenceNumber": "BFP-BEN-2026-001"
+                  }
+                }
+              },
+              {
+                "id": 27,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:55:57.571Z",
+                "changes": "{\"reviewerRole\":\"PROVINCIAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 56,
+                  "name": "Provincial Chief IIS",
+                  "role": "PROVINCIAL_CHIEF_IIS"
+                },
+                "report": null
+              },
+              {
+                "id": 26,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:55:56.956Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_FIRE_MARSHAL\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 92,
+                  "name": "La Trinidad Municipal Fire Marshal",
+                  "role": "MUNICIPAL_FIRE_MARSHAL"
+                },
+                "report": null
+              },
+              {
+                "id": 25,
+                "action": "APPROVE_REPORT",
+                "createdAt": "2026-12-10T17:55:56.118Z",
+                "changes": "{\"reviewerRole\":\"MUNICIPAL_CHIEF_IIS\",\"remarks\":\"[TEST] Bruno workflow\"}",
+                "actor": {
+                  "id": 90,
+                  "name": "La Trinidad Municipal Chief IIS",
+                  "role": "MUNICIPAL_CHIEF_IIS"
+                },
+                "report": null
+              }
+            ],
+            "nextCursor": null
+          },
+          "url": "http://localhost/api/audit-log",
+          "responseTime": 668,
+          "duration": 668,
+          "size": 2032
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "rm3q9h0_e-Gh5A8JwT0TM"
+          },
+          {
+            "description": "returns audit entries",
+            "status": "pass",
+            "uid": "jyd1viU_jh7ENJrWgOLyy"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "-3fBE_E3IrKZk60ahiySd"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "-Fpex43sTZmbye_K_m51D"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.9883532,
+        "name": "TC-USR-06 Admin reads the audit log",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\06 Users-Admin\\TC-USR-06 Admin reads the audit log",
+        "path": "06 Users-Admin\\TC-USR-06 Admin reads the audit log",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "99 Cleanup\\TC-CLN-01 Delete the TEST investigator and all its test reports.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://localhost:3000/api/users/116",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "29",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YWNjZmE2OWEtMGNkMy00OWM0LTk0MzQtZjg5ZDhlN2M3MGE1' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-YWNjZmE2OWEtMGNkMy00OWM0LTk0MzQtZjg5ZDhlN2M3MGE1' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "message": "Account deleted successfully"
+          },
+          "url": "http://localhost/api/users/116",
+          "responseTime": 390,
+          "duration": 390,
+          "size": 42
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 200",
+            "status": "pass",
+            "uid": "T8pKeuTrrg68tyKKLNo2i"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "9Xt2n9wqupZkWNDSAFTyH"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "OHs-qliC3GmgjNyUNJISp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.7371811,
+        "name": "TC-CLN-01 Delete the [TEST] investigator and all its test reports",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\99 Cleanup\\TC-CLN-01 Delete the TEST investigator and all its test reports",
+        "path": "99 Cleanup\\TC-CLN-01 Delete the TEST investigator and all its test reports",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "99 Cleanup\\TC-CLN-02 The TEST workflow report is gone.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/reports/47",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NmM3MTdjMDktM2JkOC00ZTQ2LTk1YTEtZjAwMzc5ZGVlZjMx' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-NmM3MTdjMDktM2JkOC00ZTQ2LTk1YTEtZjAwMzc5ZGVlZjMx' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Report not found"
+          },
+          "url": "http://localhost/api/reports/47",
+          "responseTime": 12,
+          "duration": 12,
+          "size": 28
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 404",
+            "status": "pass",
+            "uid": "rnyMxejbr76gAaWgFfPAb"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "H6UO2_B93W8XDBDT839p3"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "JbajFPuWx-kG0MRlh7YkJ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.2351562,
+        "name": "TC-CLN-02 The [TEST] workflow report is gone",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\99 Cleanup\\TC-CLN-02 The TEST workflow report is gone",
+        "path": "99 Cleanup\\TC-CLN-02 The TEST workflow report is gone",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "99 Cleanup\\TC-CLN-03 The deleted TEST account can no longer log in.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/login",
+          "headers": {
+            "Accept": "application/json, text/plain, */*",
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "97",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3000",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json"
+          },
+          "data": "{\n  \"email\": \"bruno-test-1796925383650@example.invalid\",\n  \"password\": \"********\"\n}"
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "x-frame-options": "DENY",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "permissions-policy": "camera=(), microphone=(), geolocation=()",
+            "cross-origin-opener-policy": "same-origin-allow-popups",
+            "access-control-allow-origin": "http://localhost:3000",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MDJjMDA2ZmQtNWI2NC00ODA1LWJkMGQtOWMwNjRjZTZlYjVj' https://unpkg.com https://accounts.google.com; style-src 'self' 'nonce-MDJjMDA2ZmQtNWI2NC00ODA1LWJkMGQtOWMwNjRjZTZlYjVj' 'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc=' https://accounts.google.com/gsi/style; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://pidaenvoudytfivoxnct.supabase.co; font-src 'self'; connect-src 'self' https://unpkg.com https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; frame-src 'self' https://accounts.google.com https://pidaenvoudytfivoxnct.supabase.co; worker-src 'self' blob: https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url",
+            "content-type": "application/json",
+            "date": "Thu, 10 Dec 2026 17:56:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Invalid email or password"
+          },
+          "url": "http://localhost/api/auth/login",
+          "responseTime": 18,
+          "duration": 18,
+          "size": 37
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns HTTP 401",
+            "status": "pass",
+            "uid": "uwB5uZGrAWJ28EXZ6-zjJ"
+          },
+          {
+            "description": "PERF: response time under 2000 ms",
+            "status": "pass",
+            "uid": "UvXfzQKiF9LWXXImUw0Kv"
+          },
+          {
+            "description": "ROBUSTNESS: no 5xx server error",
+            "status": "pass",
+            "uid": "O8BluwEy9F6uinfl0O0sT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.1410727,
+        "name": "TC-CLN-03 The deleted [TEST] account can no longer log in",
+        "suitename": "C:\\Users\\balub\\OneDrive\\Documents\\BFP\\firetrack-api-tests\\99 Cleanup\\TC-CLN-03 The deleted TEST account can no longer log in",
+        "path": "99 Cleanup\\TC-CLN-03 The deleted TEST account can no longer log in",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 19,
+      "passedRequests": 19,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 84,
+      "passedTests": 84,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]
