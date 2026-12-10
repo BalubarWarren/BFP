@@ -29,7 +29,7 @@ script:pre-request {
     municipalityId: bru.getVar("invMuniId"),
     reportDate: now.toISOString(),
     category: "RESIDENTIAL",
-    content: { dateOfIncident: now.toISOString().slice(0, 10), timeOfIncident: now.toTimeString().slice(0, 5),
+    content: { dateOfIncident: [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-"), timeOfIncident: now.toTimeString().slice(0, 5),
       description: "[TEST] Bruno end-to-end workflow report - safe to delete", barangay: "[TEST]",
       casualtiesInjured: 0, casualtiesFatalities: 0 },
     attachments: [{ name: "[TEST]-spot.pdf", type: "application/pdf", size: 1024,

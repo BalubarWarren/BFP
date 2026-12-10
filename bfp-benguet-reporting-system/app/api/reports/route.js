@@ -16,6 +16,7 @@ import {
   approvedArchiveWhere,
   FINALLY_APPROVED_WHERE,
 } from '../../../lib/report-access';
+import { readJsonBody, checkReportContent, checkReportFields } from '../../../lib/validation';
 
 // Safety cap on list results — orderBy is already createdAt desc, so this returns the most
 // recent reports rather than silently truncating in an unpredictable order.
@@ -394,9 +395,14 @@ export async function POST(request) {
     const contentType = request.headers.get('content-type') || '';
     const isMultipart = contentType.includes('multipart/form-data');
     const formData = isMultipart ? await request.formData() : null;
-    const body = isMultipart
-      ? Object.fromEntries(formData.entries())
-      : await request.json();
+    let body;
+    if (isMultipart) {
+      body = Object.fromEntries(formData.entries());
+    } else {
+      const parsed = await readJsonBody(request);
+      if (parsed.response) return parsed.response;
+      body = parsed.body || {};
+    }
 
     const {
       reportType,
@@ -462,6 +468,15 @@ export async function POST(request) {
 
     if (!Object.values(REPORT_TYPES).includes(reportType)) {
       return NextResponse.json({ error: 'Invalid report type' }, { status: 400 });
+    }
+
+    // Report text is plain text: no markup, script or SQL-injection strings, and a length cap
+    // (lib/validation.js). Refused here, before anything is stored or uploaded.
+    const textError =
+      checkReportContent(parsedContent) ||
+      checkReportFields({ category, subCategory, respondingUnits, respondingOfficer, reportingOfficerRank, stationCommanderName });
+    if (textError) {
+      return NextResponse.json({ error: textError }, { status: 400 });
     }
 
     // Refused rather than saved as 0.

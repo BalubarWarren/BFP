@@ -4,6 +4,7 @@ import { getUserFromRequest } from '../../../../../lib/auth';
 import { REPORT_STATUS } from '../../../../../lib/constants';
 import { generateQrToken } from '../../../../../lib/qr-token';
 import { canUserViewReport } from '../../../../../lib/report-view-access';
+import { parseIdParam, invalidIdResponse } from '../../../../../lib/validation';
 
 // Returns a report's QR token, minting one for a report passed before QR codes were issued at
 // submission (POST /api/reports sets one going forward) — the QR Code button calls this the first
@@ -17,7 +18,9 @@ export async function POST(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const report = await prisma.report.findUnique({ where: { id: parseInt(params.id) } });
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+    const report = await prisma.report.findUnique({ where: { id: reportId } });
 
     if (!report) {
       return NextResponse.json({ error: 'Report not found' }, { status: 404 });

@@ -116,7 +116,7 @@
   "method": "GET",
   "path": "/api/users",
   "iso": "Security – Authenticity",
-  "expected": "401 Unauthorized",
+  "expected": "Rejected: 401 (app) or 403 (Vercel firewall)",
   "write": false
  },
  {

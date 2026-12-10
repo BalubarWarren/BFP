@@ -17,6 +17,7 @@ import { generateQrToken } from '../../../../lib/qr-token';
 import { isStoredAttachmentUrl } from '../../../../lib/storage';
 import { parseJsonField } from '../../../../lib/utils';
 import { canEditAsInvestigator, listRequestsForReport } from '../../../../lib/report-requests';
+import { parseIdParam, invalidIdResponse, readJsonBody, checkReportContent, checkReportFields } from '../../../../lib/validation';
 
 // Same cap as POST /api/reports.
 const MAX_ATTACHMENTS = MAX_REPORT_ATTACHMENTS;
@@ -63,8 +64,11 @@ export async function GET(request, { params }) {
       return NextResponse.json({ report: demoReport });
     }
 
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+
     const report = await prisma.report.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: reportId },
       include: {
         municipality: true,
         submittedBy: { select: PUBLIC_USER_SELECT },
@@ -125,8 +129,11 @@ export async function PATCH(request, { params }) {
       );
     }
 
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+
     const report = await prisma.report.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: reportId },
     });
 
     if (!report) {
@@ -156,8 +163,18 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const body = await request.json();
+    const parsed = await readJsonBody(request);
+    if (parsed.response) return parsed.response;
+    const body = parsed.body || {};
     const { content, category, respondingUnits, respondingOfficer, reportingOfficerRank, stationCommanderName, status, passedToRole: requestedPassedToRole, attachments: requestedAttachments } = body;
+
+    // Same text rules as a new report (lib/validation.js).
+    const textError =
+      checkReportContent(parseJsonField(content, {})) ||
+      checkReportFields({ category, respondingUnits, respondingOfficer, reportingOfficerRank, stationCommanderName });
+    if (textError) {
+      return NextResponse.json({ error: textError }, { status: 400 });
+    }
 
     // The only status transition this endpoint may perform is re-submitting; approvals/returns
     // must go through /approve so reviewedById/reviewedAt/remarks stay accurate.

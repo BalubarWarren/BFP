@@ -5,6 +5,7 @@ import { ROLES, REPORT_STATUS, NOTIFICATION_TYPES } from '../../../../../lib/con
 import { getDemoReportById, isDemoReportId } from '../../../../../lib/demo-reports';
 import { generateQrToken } from '../../../../../lib/qr-token';
 import { MUNICIPAL_REVIEWER_ROLES, PROVINCIAL_REVIEWER_ROLES, isReportRecipient } from '../../../../../lib/report-access';
+import { parseIdParam, invalidIdResponse, readJsonBody, checkText } from '../../../../../lib/validation';
 
 export async function POST(request, { params }) {
   try {
@@ -75,8 +76,11 @@ export async function POST(request, { params }) {
       });
     }
 
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+
     const report = await prisma.report.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: reportId },
       include: {
         submittedBy: { select: PUBLIC_USER_SELECT },
         reviewedBy: { select: PUBLIC_USER_SELECT },
@@ -91,8 +95,15 @@ export async function POST(request, { params }) {
       );
     }
 
-    const body = await request.json();
-    const { action, remarks } = body; // action: 'approve', 'reject'
+    const parsed = await readJsonBody(request);
+    if (parsed.response) return parsed.response;
+    const { action, remarks } = parsed.body || {}; // action: 'approve', 'reject'
+
+    // Remarks are shown to the investigator and kept on the report — same text rules as reports.
+    const remarksError = checkText(remarks, 'Remarks');
+    if (remarksError) {
+      return NextResponse.json({ error: remarksError }, { status: 400 });
+    }
 
     if (!['approve', 'reject'].includes(action)) {
       return NextResponse.json(

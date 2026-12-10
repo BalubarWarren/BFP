@@ -2,10 +2,28 @@ import { NextResponse } from 'next/server';
 import prisma from '../../../../lib/prisma';
 import { comparePassword, generateToken } from '../../../../lib/auth';
 import { checkRateLimit, recordFailedAttempt, clearAttempts, getClientIp } from '../../../../lib/rate-limit';
+import { readJsonBody } from '../../../../lib/validation';
 
 export async function POST(request) {
   try {
-    const { email, password } = await request.json();
+    const parsed = await readJsonBody(request);
+    if (parsed.response) return parsed.response;
+    const { email, password } = parsed.body || {};
+
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return NextResponse.json(
+        { error: 'Email and password are required' },
+        { status: 400 }
+      );
+    }
+
+    // Longer than any real address (RFC 5321) or password field; refused before any lookup.
+    if (email.length > 254 || password.length > 200) {
+      return NextResponse.json(
+        { error: 'Invalid email or password' },
+        { status: 400 }
+      );
+    }
 
     if (!email || !password) {
       return NextResponse.json(

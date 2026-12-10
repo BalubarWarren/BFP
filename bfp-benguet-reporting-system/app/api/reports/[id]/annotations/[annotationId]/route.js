@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '../../../../../../lib/prisma';
 import { getUserFromRequest } from '../../../../../../lib/auth';
+import { parseIdParam, invalidIdResponse } from '../../../../../../lib/validation';
 
 export async function DELETE(request, { params }) {
   try {
@@ -9,11 +10,15 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const reportId = parseIdParam(params.id);
+    const annotationId = parseIdParam(params.annotationId);
+    if (reportId === null || annotationId === null) return invalidIdResponse();
+
     const annotation = await prisma.annotation.findUnique({
-      where: { id: parseInt(params.annotationId) },
+      where: { id: annotationId },
     });
 
-    if (!annotation || annotation.reportId !== parseInt(params.id)) {
+    if (!annotation || annotation.reportId !== reportId) {
       return NextResponse.json({ error: 'Annotation not found' }, { status: 404 });
     }
 

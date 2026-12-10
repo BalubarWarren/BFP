@@ -15,18 +15,19 @@ headers {
 }
 
 tests {
-  test("returns HTTP 401", function() {
-    expect(res.getStatus()).to.equal(401);
+  test("rejected: 401 from the app, or 403 when the hosting firewall blocks it first", function() {
+    const blockedAtEdge = res.getStatus() === 403 && !!res.getHeader("x-vercel-mitigated");
+    expect(res.getStatus() === 401 || blockedAtEdge).to.equal(true);
   });
 
-  test("body has an error message and no data", function() {
-    expect(res.getBody()).to.have.property("error");
+  test("no user data returned", function() {
+    expect(res.getBody()).to.not.have.property("users");
   });
 }
 
 docs {
   ID: TC-AUTH-09
   ISO 25010: Security – Authenticity
-  Expected: 401 Unauthorized
+  Expected: Rejected: 401 (app) or 403 (Vercel firewall)
   Scope: local and production
 }

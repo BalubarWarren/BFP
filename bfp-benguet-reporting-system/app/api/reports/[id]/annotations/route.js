@@ -8,6 +8,7 @@ import {
   isReportRecipient,
   canViewReportViaArchive,
 } from '../../../../../lib/report-access';
+import { parseIdParam, invalidIdResponse } from '../../../../../lib/validation';
 
 const ADMIN_ROLES = [ROLES.SUPER_ADMIN, ROLES.ADMIN];
 
@@ -31,7 +32,9 @@ export async function GET(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const report = await prisma.report.findUnique({ where: { id: parseInt(params.id) } });
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+    const report = await prisma.report.findUnique({ where: { id: reportId } });
     if (!report) {
       return NextResponse.json({ error: 'Report not found' }, { status: 404 });
     }
@@ -72,7 +75,9 @@ export async function POST(request, { params }) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const report = await prisma.report.findUnique({ where: { id: parseInt(params.id) } });
+    const reportId = parseIdParam(params.id);
+    if (reportId === null) return invalidIdResponse();
+    const report = await prisma.report.findUnique({ where: { id: reportId } });
     if (!report) {
       return NextResponse.json({ error: 'Report not found' }, { status: 404 });
     }
