@@ -17,6 +17,7 @@ export function middleware(request) {
 }
 
 export const config = {
-  // Everything except built assets and public files, which carry no inline scripts.
-  matcher: ['/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|ico|webp|woff2?|css|js|map|txt|xml|pdf)$).*)'],
+  // Everything except built assets, images and fonts. Other extensions (.xml, .txt, ...) stay
+  // matched: a missing one renders the app's HTML 404 page, which needs the CSP too.
+  matcher: ['/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|ico|webp|woff2?)$).*)'],
 };
