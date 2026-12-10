@@ -82,5 +82,13 @@ try {
   if ($monitor) { Stop-Job $monitor; Remove-Job $monitor }
 }
 
+# The summary export includes setup()'s return value (the login tokens): mask them before
+# the file is shared or committed.
+$summary = Join-Path $reports "$name-summary.json"
+if (Test-Path $summary) {
+  $text = [IO.File]::ReadAllText($summary) -replace 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*\.?[A-Za-z0-9_-]*', '[REDACTED-JWT]'
+  [IO.File]::WriteAllText($summary, $text)
+}
+
 Write-Host "`nReports: $reports\$name-report.html and $name-summary.json"
 exit $exit

@@ -217,26 +217,26 @@
             "INV": {
                 "municipalityId": 26,
                 "role": "INVESTIGATOR",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODksImVtYWlsIjoiaW52ZXN0aWdhdG9yLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgSW52ZXN0aWdhdG9yIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoyNiwiaWF0IjoxNzk2OTMwNjU0LCJleHAiOjE3OTcwMTcwNTR9.Vtc2XCfYBq1xaWGw1gKFVth33hzizqYxdR4GKiqhyGQ",
+                "token": "[REDACTED-JWT]",
                 "id": 89
             },
             "MCI": {
                 "municipalityId": 26,
                 "role": "MUNICIPAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTAsImVtYWlsIjoiY2hpZWYuaWlzLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgQ2hpZWYgSUlTIiwicm9sZSI6Ik1VTklDSVBBTF9DSElFRl9JSVMiLCJtdW5pY2lwYWxpdHlJZCI6MjYsImlhdCI6MTc5NjkzMDY1NCwiZXhwIjoxNzk3MDE3MDU0fQ.KzWH1yETfvJTEWUC33b169BsW9kWTjF_jg5oResmAmk",
+                "token": "[REDACTED-JWT]",
                 "id": 90
             },
             "MFM": {
                 "id": 92,
                 "municipalityId": 26,
                 "role": "MUNICIPAL_FIRE_MARSHAL",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTIsImVtYWlsIjoibWFyc2hhbC5sdEBiZnAtYmVuZ3VldC5nb3YucGgiLCJuYW1lIjoiTGEgVHJpbmlkYWQgTXVuaWNpcGFsIEZpcmUgTWFyc2hhbCIsInJvbGUiOiJNVU5JQ0lQQUxfRklSRV9NQVJTSEFMIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5MzA2NTUsImV4cCI6MTc5NzAxNzA1NX0.VK-6anNsO1AHzdYxGuMM3YcJWMAgCXyzjkr28mSJT4M"
+                "token": "[REDACTED-JWT]"
             },
             "PCI": {
                 "id": 56,
                 "municipalityId": 26,
                 "role": "PROVINCIAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTYsImVtYWlsIjoicHJvdmluY2lhbC5jaGllZi5paXNAYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IlByb3ZpbmNpYWwgQ2hpZWYgSUlTIiwicm9sZSI6IlBST1ZJTkNJQUxfQ0hJRUZfSUlTIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5MzA2NTUsImV4cCI6MTc5NzAxNzA1NX0.Kdd1lnqT7LvcnmC8f81JvyRMarAAWZvyieGX3ENjUpY"
+                "token": "[REDACTED-JWT]"
             }
         }
     },

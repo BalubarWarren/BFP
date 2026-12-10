@@ -324,16 +324,16 @@
                 "id": 13,
                 "municipalityId": 10,
                 "role": "INVESTIGATOR",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTMsImVtYWlsIjoid2FycmVuLmludmVzdGlnYXRvckBiZnAtYmVuZ3VldC5nb3YucGgiLCJuYW1lIjoid2FycmVuIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoxMCwiaWF0IjoxNzk2OTI4OTM5LCJleHAiOjE3OTcwMTUzMzl9.pYRc8J9sHLP2EzXjg_nY89Kz3oJNyCagIwEYqOqdXVU"
+                "token": "[REDACTED-JWT]"
             },
             "MCI": {
                 "id": 20,
                 "municipalityId": 10,
                 "role": "MUNICIPAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAsImVtYWlsIjoic2FyaW5vYnJ5YW40QGdtYWlsLmNvbSIsIm5hbWUiOiJicnlhbiBTYXJpbm8iLCJyb2xlIjoiTVVOSUNJUEFMX0NISUVGX0lJUyIsIm11bmljaXBhbGl0eUlkIjoxMCwiaWF0IjoxNzk2OTI4OTQwLCJleHAiOjE3OTcwMTUzNDB9.AUiH_2lEYvFTKPCyZIM-ZeXKv_7ISm1Kl_BDAMsF1Rc"
+                "token": "[REDACTED-JWT]"
             },
             "MFM": {
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoiZmlyZW1hcnNoYWxAYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IldhcnJlbiIsInJvbGUiOiJNVU5JQ0lQQUxfRklSRV9NQVJTSEFMIiwibXVuaWNpcGFsaXR5SWQiOjEwLCJpYXQiOjE3OTY5Mjg5NDAsImV4cCI6MTc5NzAxNTM0MH0.luZmk6ewKNGkcvUgjhiG3bea_m9hbqp1K8gDZf47Jt8",
+                "token": "[REDACTED-JWT]",
                 "id": 21,
                 "municipalityId": 10,
                 "role": "MUNICIPAL_FIRE_MARSHAL"
@@ -342,7 +342,7 @@
                 "id": 18,
                 "municipalityId": null,
                 "role": "PROVINCIAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTgsImVtYWlsIjoid2FycmVuLnByb3ZpbmNpYWxAZ21haWwuY29tIiwibmFtZSI6IldhcnJlbiIsInJvbGUiOiJQUk9WSU5DSUFMX0NISUVGX0lJUyIsIm11bmljaXBhbGl0eUlkIjpudWxsLCJpYXQiOjE3OTY5Mjg5NDAsImV4cCI6MTc5NzAxNTM0MH0.jYk-V5IMVROgvMD8S6YPWY73XN3tVkwuaPXYJJX4oks"
+                "token": "[REDACTED-JWT]"
             }
         }
     }

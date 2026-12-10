@@ -218,11 +218,11 @@
                 "id": 89,
                 "municipalityId": 26,
                 "role": "INVESTIGATOR",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODksImVtYWlsIjoiaW52ZXN0aWdhdG9yLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgSW52ZXN0aWdhdG9yIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoyNiwiaWF0IjoxNzk2OTI4NjM2LCJleHAiOjE3OTcwMTUwMzZ9.nzy4lcUPAuAq6p4SVPZrTvjz79N8l9hMFx7npUpb7lg"
+                "token": "[REDACTED-JWT]"
             },
             "MCI": {
                 "role": "MUNICIPAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTAsImVtYWlsIjoiY2hpZWYuaWlzLmx0QGJmcC1iZW5ndWV0Lmdvdi5waCIsIm5hbWUiOiJMYSBUcmluaWRhZCBNdW5pY2lwYWwgQ2hpZWYgSUlTIiwicm9sZSI6Ik1VTklDSVBBTF9DSElFRl9JSVMiLCJtdW5pY2lwYWxpdHlJZCI6MjYsImlhdCI6MTc5NjkyODYzNiwiZXhwIjoxNzk3MDE1MDM2fQ.vcSbGl3BjucfFE20klggKMZgu7T7R56GubG23O2UffM",
+                "token": "[REDACTED-JWT]",
                 "id": 90,
                 "municipalityId": 26
             },
@@ -230,12 +230,12 @@
                 "id": 92,
                 "municipalityId": 26,
                 "role": "MUNICIPAL_FIRE_MARSHAL",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTIsImVtYWlsIjoibWFyc2hhbC5sdEBiZnAtYmVuZ3VldC5nb3YucGgiLCJuYW1lIjoiTGEgVHJpbmlkYWQgTXVuaWNpcGFsIEZpcmUgTWFyc2hhbCIsInJvbGUiOiJNVU5JQ0lQQUxfRklSRV9NQVJTSEFMIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5Mjg2MzYsImV4cCI6MTc5NzAxNTAzNn0.gbQ49hJ2SA6x_shvY_39PLLPlNqtNztbbXauN7vrpdc"
+                "token": "[REDACTED-JWT]"
             },
             "PCI": {
                 "municipalityId": 26,
                 "role": "PROVINCIAL_CHIEF_IIS",
-                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTYsImVtYWlsIjoicHJvdmluY2lhbC5jaGllZi5paXNAYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IlByb3ZpbmNpYWwgQ2hpZWYgSUlTIiwicm9sZSI6IlBST1ZJTkNJQUxfQ0hJRUZfSUlTIiwibXVuaWNpcGFsaXR5SWQiOjI2LCJpYXQiOjE3OTY5Mjg2MzYsImV4cCI6MTc5NzAxNTAzNn0.eR1aR2pxS9JbHjN2AdGpNpfTjxOhQZx9CXBjq3oQXPQ",
+                "token": "[REDACTED-JWT]",
                 "id": 56
             }
         }
