@@ -1,0 +1,46 @@
+meta {
+  name: TC-SETUP-03 Login as the [TEST] Fire Investigator
+  type: http
+  seq: 8
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{testInvEmail}}",
+    "password": "{{testUserPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) bru.setVar("testInvToken", res.getBody().token);
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a token", function() {
+    expect(res.getBody().token).to.be.a("string");
+  });
+}
+
+docs {
+  ID: TC-SETUP-03
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT
+  Scope: local only (writes data)
+}

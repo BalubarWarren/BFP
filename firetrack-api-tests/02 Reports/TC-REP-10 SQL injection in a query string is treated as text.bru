@@ -1,0 +1,33 @@
+meta {
+  name: TC-REP-10 SQL injection in a query string is treated as text
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/reports?search=' OR 1=1--
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("still only the investigator's own reports", function() {
+    const me = Number(bru.getVar("invId"));
+    res.getBody().reports.forEach((r) => expect(r.submittedById).to.equal(me));
+  });
+}
+
+docs {
+  ID: TC-REP-10
+  ISO 25010: Security – Integrity
+  Expected: 200 OK, no extra data
+  Scope: local and production
+}

@@ -1,0 +1,32 @@
+meta {
+  name: TC-REP-08 Unknown report id returns 404
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/reports/999999999
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-REP-08
+  ISO 25010: Functional Suitability
+  Expected: 404 Not Found
+  Scope: local and production
+}

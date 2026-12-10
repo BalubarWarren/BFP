@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "TC-AUTH-01",
+  "title": "Login as Fire Investigator",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT and role INVESTIGATOR",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-02",
+  "title": "Login as Municipal Chief IIS",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT and role MUNICIPAL_CHIEF_IIS",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-03",
+  "title": "Login as Municipal Fire Marshal",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT and role MUNICIPAL_FIRE_MARSHAL",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-04",
+  "title": "Login as Provincial Chief IIS",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT and role PROVINCIAL_CHIEF_IIS",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-05",
+  "title": "Login as Super Admin (Users/Audit tests only)",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT and role SUPER_ADMIN",
+  "write": false
+ },
+ {
+  "id": "TC-SETUP-01",
+  "title": "Pick another municipality and a report not owned by the Investigator",
+  "folder": "00 Setup",
+  "method": "GET",
+  "path": "/api/municipalities",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with 13 municipalities",
+  "write": false
+ },
+ {
+  "id": "TC-SETUP-02",
+  "title": "Super Admin creates a [TEST] Fire Investigator for the workflow",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/users",
+  "iso": "Functional Suitability",
+  "expected": "201 Created",
+  "write": true
+ },
+ {
+  "id": "TC-SETUP-03",
+  "title": "Login as the [TEST] Fire Investigator",
+  "folder": "00 Setup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "200 OK with a JWT",
+  "write": true
+ },
+ {
+  "id": "TC-AUTH-06",
+  "title": "Current user profile (/me) as Fire Investigator",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with id, role and municipality",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-07",
+  "title": "/me with no token is rejected",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-08",
+  "title": "/me with a malformed token is rejected",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-09",
+  "title": "Unsigned (alg:none) token claiming SUPER_ADMIN is rejected",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-10",
+  "title": "Token signed with the wrong key claiming SUPER_ADMIN is rejected",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-11",
+  "title": "Expired token is rejected",
+  "folder": "01 Auth",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-12",
+  "title": "Refresh issues a new token",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/refresh",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with a new JWT",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-13",
+  "title": "Wrong password gets a generic error",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Confidentiality",
+  "expected": "401 with a generic message",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-14",
+  "title": "Login with missing password is rejected",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-15",
+  "title": "Login with malformed JSON is rejected",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request (not 500)",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-16",
+  "title": "Login with wrong data types is rejected",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400/401 (not 500)",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-17",
+  "title": "SQL injection in login email does not log in",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400/401, no token",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-18",
+  "title": "Script injection in login email is not reflected",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400/401, payload not echoed",
+  "write": false
+ },
+ {
+  "id": "TC-AUTH-19",
+  "title": "Overlong (10,000-char) login email is handled",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Integrity",
+  "expected": "400/401 (not 500)",
+  "write": false
+ },
+ {
+  "id": "TC-RL-01",
+  "title": "Rate limit: failed login attempt 1 of 5",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-RL-02",
+  "title": "Rate limit: failed login attempt 2 of 5",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-RL-03",
+  "title": "Rate limit: failed login attempt 3 of 5",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-RL-04",
+  "title": "Rate limit: failed login attempt 4 of 5",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-RL-05",
+  "title": "Rate limit: failed login attempt 5 of 5",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-RL-06",
+  "title": "Rate limit: 6th failed attempt is locked out",
+  "folder": "01 Auth",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "429 Too Many Requests with Retry-After",
+  "write": false
+ },
+ {
+  "id": "TC-REP-01",
+  "title": "Investigator lists only their own reports",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Security – Confidentiality",
+  "expected": "200 OK, own reports only",
+  "write": false
+ },
+ {
+  "id": "TC-REP-02",
+  "title": "Municipal Chief IIS lists only own-municipality reports",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Security – Confidentiality",
+  "expected": "200 OK, own municipality only",
+  "write": false
+ },
+ {
+  "id": "TC-REP-03",
+  "title": "Municipal Fire Marshal lists own-municipality reports",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Security – Confidentiality",
+  "expected": "200 OK, own municipality only",
+  "write": false
+ },
+ {
+  "id": "TC-REP-04",
+  "title": "Provincial Chief IIS lists reports",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with a reports array",
+  "write": false
+ },
+ {
+  "id": "TC-REP-05",
+  "title": "Report list without login is rejected",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-REP-06",
+  "title": "Provincial Chief IIS lists reports (finds one the Investigator does not own)",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-REP-06B",
+  "title": "Admin lists all reports (fallback when the Provincial list has none)",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-REP-07",
+  "title": "Investigator cannot open another user's report",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports/{{otherReportId}}",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-REP-08",
+  "title": "Unknown report id returns 404",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports/999999999",
+  "iso": "Functional Suitability",
+  "expected": "404 Not Found",
+  "write": false
+ },
+ {
+  "id": "TC-REP-09",
+  "title": "Non-numeric report id is rejected cleanly",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports/abc",
+  "iso": "Security – Integrity",
+  "expected": "400/404 (not 500)",
+  "write": false
+ },
+ {
+  "id": "TC-REP-10",
+  "title": "SQL injection in a query string is treated as text",
+  "folder": "02 Reports",
+  "method": "GET",
+  "path": "/api/reports?search=' OR 1=1--",
+  "iso": "Security – Integrity",
+  "expected": "200 OK, no extra data",
+  "write": false
+ },
+ {
+  "id": "TC-WF-01",
+  "title": "Investigator submits a [TEST] Spot report",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Functional Suitability",
+  "expected": "201 Created, SUBMITTED to Municipal Chief IIS",
+  "write": true
+ },
+ {
+  "id": "TC-WF-02",
+  "title": "Investigator cannot approve their own report",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Security – Authenticity",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-WF-03",
+  "title": "Provincial Chief IIS cannot approve before the municipal reviews",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Security – Integrity",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-WF-04",
+  "title": "Fire Marshal cannot approve before the Chief IIS",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Security – Integrity",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-WF-05",
+  "title": "Municipal Chief IIS approves",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Functional Suitability",
+  "expected": "200, APPROVED and returned to the investigator",
+  "write": true
+ },
+ {
+  "id": "TC-WF-06",
+  "title": "Investigator forwards to the Municipal Fire Marshal",
+  "folder": "03 Review Workflow",
+  "method": "PATCH",
+  "path": "/api/reports/{{wfReportId}}",
+  "iso": "Functional Suitability",
+  "expected": "200, SUBMITTED to Municipal Fire Marshal",
+  "write": true
+ },
+ {
+  "id": "TC-WF-07",
+  "title": "Municipal Chief IIS cannot approve twice",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Security – Integrity",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-WF-08",
+  "title": "Municipal Fire Marshal approves",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Functional Suitability",
+  "expected": "200, APPROVED and returned to the investigator",
+  "write": true
+ },
+ {
+  "id": "TC-WF-09",
+  "title": "Investigator forwards to the Provincial Chief IIS",
+  "folder": "03 Review Workflow",
+  "method": "PATCH",
+  "path": "/api/reports/{{wfReportId}}",
+  "iso": "Functional Suitability",
+  "expected": "200, SUBMITTED to Provincial Chief IIS",
+  "write": true
+ },
+ {
+  "id": "TC-WF-10",
+  "title": "Provincial Chief IIS gives final approval",
+  "folder": "03 Review Workflow",
+  "method": "POST",
+  "path": "/api/reports/{{wfReportId}}/approve",
+  "iso": "Functional Suitability",
+  "expected": "200, final APPROVED",
+  "write": true
+ },
+ {
+  "id": "TC-WF-11",
+  "title": "Final status is visible to the investigator",
+  "folder": "03 Review Workflow",
+  "method": "GET",
+  "path": "/api/reports/{{wfReportId}}",
+  "iso": "Functional Suitability",
+  "expected": "200, status APPROVED",
+  "write": true
+ },
+ {
+  "id": "TC-WF-12",
+  "title": "Finally approved report can no longer be edited",
+  "folder": "03 Review Workflow",
+  "method": "PATCH",
+  "path": "/api/reports/{{wfReportId}}",
+  "iso": "Security – Integrity",
+  "expected": "400, report locked",
+  "write": true
+ },
+ {
+  "id": "TC-WF-13",
+  "title": "Audit log records every approval of the report",
+  "folder": "03 Review Workflow",
+  "method": "GET",
+  "path": "/api/audit-log?reportId={{wfReportId}}",
+  "iso": "Security – Accountability",
+  "expected": "200, 3 approval entries",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-01",
+  "title": "Report with missing required fields is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-02",
+  "title": "Report with an invalid report type is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-03",
+  "title": "Report with a wrong data type (casualties = \"abc\") is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-04",
+  "title": "Report with an invalid date is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-05",
+  "title": "Report with a javascript: attachment link is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-06",
+  "title": "Investigator cannot file for another municipality",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-07",
+  "title": "SQL injection in a report text field is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400/422, not saved",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-08",
+  "title": "Script injection in a report text field is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400/422, not saved",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-09",
+  "title": "Overlong (100,000-char) report text is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/reports",
+  "iso": "Security – Integrity",
+  "expected": "400/413/422, not saved",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-10",
+  "title": "Create user with a short password is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/users",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-11",
+  "title": "Create user with an invalid role is rejected",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/users",
+  "iso": "Security – Integrity",
+  "expected": "400 Bad Request",
+  "write": true
+ },
+ {
+  "id": "TC-VAL-12",
+  "title": "Municipal Chief IIS cannot create users",
+  "folder": "04 Input Validation",
+  "method": "POST",
+  "path": "/api/users",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": true
+ },
+ {
+  "id": "TC-DSH-01",
+  "title": "Analytics dashboard as Fire Investigator",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/analytics",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-02",
+  "title": "Analytics dashboard as Municipal Chief IIS",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/analytics",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with KPIs and charts",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-03",
+  "title": "Analytics dashboard as Municipal Fire Marshal",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/analytics",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with KPIs and charts",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-04",
+  "title": "Analytics dashboard as Provincial Chief IIS",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/analytics",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with KPIs and charts",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-05",
+  "title": "Analytics without login is rejected",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/analytics",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-06",
+  "title": "Monitoring board as Fire Investigator is forbidden",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/monitoring-board",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-07",
+  "title": "Monitoring board as Provincial Chief IIS",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/monitoring-board",
+  "iso": "Functional Suitability",
+  "expected": "200 OK, 13 rows and totals",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-08",
+  "title": "Casualty board as Fire Investigator is forbidden",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/casualty-board",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-DSH-09",
+  "title": "Casualty board as Provincial Chief IIS",
+  "folder": "05 Dashboard-Analytics",
+  "method": "GET",
+  "path": "/api/dashboard/casualty-board",
+  "iso": "Functional Suitability",
+  "expected": "200 OK with rows and totals",
+  "write": false
+ },
+ {
+  "id": "TC-USR-01",
+  "title": "Admin lists users",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Functional Suitability",
+  "expected": "200 OK, no password hashes",
+  "write": false
+ },
+ {
+  "id": "TC-USR-02",
+  "title": "Fire Investigator cannot list users",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-USR-03",
+  "title": "Municipal Chief IIS cannot list users",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-USR-04",
+  "title": "Municipal Fire Marshal cannot list users",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-USR-05",
+  "title": "Provincial Chief IIS cannot list users",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-USR-06",
+  "title": "Admin reads the audit log",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/audit-log",
+  "iso": "Security – Accountability",
+  "expected": "200 OK with entries",
+  "write": false
+ },
+ {
+  "id": "TC-USR-07",
+  "title": "Provincial Chief IIS cannot read the audit log",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/audit-log",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-USR-08",
+  "title": "User list without login is rejected",
+  "folder": "06 Users-Admin",
+  "method": "GET",
+  "path": "/api/users",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-01",
+  "title": "Investigator lists incidents of own municipality only",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/incidents",
+  "iso": "Security – Confidentiality",
+  "expected": "200 OK, own municipality only",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-02",
+  "title": "Provincial Chief IIS lists incidents",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/incidents",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-03",
+  "title": "Notifications for the logged-in user",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/notifications",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-04",
+  "title": "Report archive as Investigator",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/archive",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-05",
+  "title": "Fire Marshal sees their investigator team",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/team",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-06",
+  "title": "Investigator cannot open the Marshal's team page",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/team",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-07",
+  "title": "Provincial Chief IIS cannot open a municipal team page",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/team",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-08",
+  "title": "Investigator reads own duty status",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/me/duty",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-09",
+  "title": "Municipal Chief IIS has no duty status",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/me/duty",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-10",
+  "title": "Fire Marshal reads directives",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/directives",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-11",
+  "title": "Provincial Chief IIS cannot read municipal directives",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/directives",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-12",
+  "title": "Municipal Chief IIS reads report requests",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/report-requests",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-13",
+  "title": "Provincial Chief IIS cannot read municipal report requests",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/report-requests",
+  "iso": "Security – Confidentiality",
+  "expected": "403 Forbidden",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-14",
+  "title": "Provincial Chief IIS reads received text blasts",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/reports/text-blast",
+  "iso": "Functional Suitability",
+  "expected": "200 OK",
+  "write": false
+ },
+ {
+  "id": "TC-OTH-15",
+  "title": "Municipalities list without login is rejected",
+  "folder": "07 Incidents-Archive-Other",
+  "method": "GET",
+  "path": "/api/municipalities",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": false
+ },
+ {
+  "id": "TC-HDR-01",
+  "title": "Login page sends the security headers",
+  "folder": "08 Security Headers",
+  "method": "GET",
+  "path": "/login",
+  "iso": "Security – Confidentiality",
+  "expected": "All security headers present",
+  "write": false
+ },
+ {
+  "id": "TC-HDR-02",
+  "title": "Logged-in API response (/me) sends security headers and no-store",
+  "folder": "08 Security Headers",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Security – Confidentiality",
+  "expected": "Headers present, Cache-Control no-store/private",
+  "write": false
+ },
+ {
+  "id": "TC-HDR-03",
+  "title": "Logged-in report list is not cacheable",
+  "folder": "08 Security Headers",
+  "method": "GET",
+  "path": "/api/reports",
+  "iso": "Security – Confidentiality",
+  "expected": "Cache-Control no-store/private",
+  "write": false
+ },
+ {
+  "id": "TC-HDR-04",
+  "title": "CORS does not allow any origin",
+  "folder": "08 Security Headers",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "iso": "Security – Confidentiality",
+  "expected": "No wildcard or reflected origin",
+  "write": false
+ },
+ {
+  "id": "TC-CLN-01",
+  "title": "Delete the [TEST] investigator and all its test reports",
+  "folder": "99 Cleanup",
+  "method": "DELETE",
+  "path": "/api/users/{{testInvId}}",
+  "iso": "Functional Suitability",
+  "expected": "200 Account deleted",
+  "write": true
+ },
+ {
+  "id": "TC-CLN-02",
+  "title": "The [TEST] workflow report is gone",
+  "folder": "99 Cleanup",
+  "method": "GET",
+  "path": "/api/reports/{{wfReportId}}",
+  "iso": "Functional Suitability",
+  "expected": "404 Not Found",
+  "write": true
+ },
+ {
+  "id": "TC-CLN-03",
+  "title": "The deleted [TEST] account can no longer log in",
+  "folder": "99 Cleanup",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "iso": "Security – Authenticity",
+  "expected": "401 Unauthorized",
+  "write": true
+ }
+]

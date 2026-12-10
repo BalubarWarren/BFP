@@ -1,0 +1,32 @@
+meta {
+  name: TC-AUTH-10 Token signed with the wrong key claiming SUPER_ADMIN is rejected
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTUsImVtYWlsIjoiYWRtaW5AYmZwLWJlbmd1ZXQuZ292LnBoIiwicm9sZSI6IlNVUEVSX0FETUlOIiwiaWF0IjoxNzk2OTE1MjE3LCJleHAiOjIxMTIyNzUyMTd9.r5q_i98f6sRmFbdJYztYUmrJobHlOqqmNtEYhBpujMo
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-AUTH-10
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

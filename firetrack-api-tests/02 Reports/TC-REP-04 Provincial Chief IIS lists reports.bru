@@ -1,0 +1,32 @@
+meta {
+  name: TC-REP-04 Provincial Chief IIS lists reports
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a reports array", function() {
+    expect(res.getBody().reports).to.be.an("array");
+  });
+}
+
+docs {
+  ID: TC-REP-04
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with a reports array
+  Scope: local and production
+}

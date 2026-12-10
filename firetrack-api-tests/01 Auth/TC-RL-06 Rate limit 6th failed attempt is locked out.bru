@@ -1,0 +1,39 @@
+meta {
+  name: TC-RL-06 Rate limit: 6th failed attempt is locked out
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{rlEmail}}",
+    "password": "Wrong-Password-1"
+  }
+}
+
+tests {
+  test("returns HTTP 429", function() {
+    expect(res.getStatus()).to.equal(429);
+  });
+
+  test("sends a Retry-After header", function() {
+    expect(Number(res.getHeader("retry-after"))).to.be.above(0);
+  });
+}
+
+docs {
+  ID: TC-RL-06
+  ISO 25010: Security – Authenticity
+  Expected: 429 Too Many Requests with Retry-After
+  Scope: local and production
+}

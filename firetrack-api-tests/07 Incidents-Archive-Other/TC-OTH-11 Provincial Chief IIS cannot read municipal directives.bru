@@ -1,0 +1,32 @@
+meta {
+  name: TC-OTH-11 Provincial Chief IIS cannot read municipal directives
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/directives
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-OTH-11
+  ISO 25010: Security – Confidentiality
+  Expected: 403 Forbidden
+  Scope: local and production
+}

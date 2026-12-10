@@ -1,0 +1,33 @@
+meta {
+  name: TC-DSH-09 Casualty board as Provincial Chief IIS
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/dashboard/casualty-board
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("has rows and totals", function() {
+    expect(res.getBody().rows).to.be.an("array");
+    expect(res.getBody().totals).to.have.property("injured");
+  });
+}
+
+docs {
+  ID: TC-DSH-09
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with rows and totals
+  Scope: local and production
+}

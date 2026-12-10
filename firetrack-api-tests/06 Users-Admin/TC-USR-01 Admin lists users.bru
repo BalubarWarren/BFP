@@ -1,0 +1,39 @@
+meta {
+  name: TC-USR-01 Admin lists users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns users without password hashes", function() {
+    const users = res.getBody().users;
+    expect(users).to.be.an("array").that.is.not.empty;
+    users.forEach((u) => expect(u).to.not.have.property("passwordHash"));
+  });
+}
+
+docs {
+  ID: TC-USR-01
+  ISO 25010: Functional Suitability
+  Expected: 200 OK, no password hashes
+  Scope: local and production
+}

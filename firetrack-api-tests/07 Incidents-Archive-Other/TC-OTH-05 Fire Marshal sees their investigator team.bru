@@ -1,0 +1,32 @@
+meta {
+  name: TC-OTH-05 Fire Marshal sees their investigator team
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/team
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mfmToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns an investigators array", function() {
+    expect(res.getBody().investigators).to.be.an("array");
+  });
+}
+
+docs {
+  ID: TC-OTH-05
+  ISO 25010: Functional Suitability
+  Expected: 200 OK
+  Scope: local and production
+}

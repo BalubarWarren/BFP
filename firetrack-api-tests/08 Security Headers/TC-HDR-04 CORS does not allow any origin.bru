@@ -1,0 +1,31 @@
+meta {
+  name: TC-HDR-04 CORS does not allow any origin
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Origin: https://evil.example
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("Access-Control-Allow-Origin is not * or the attacker origin", function() {
+    const acao = res.getHeader("access-control-allow-origin");
+    expect(acao).to.not.equal("*");
+    expect(acao).to.not.equal("https://evil.example");
+  });
+}
+
+docs {
+  ID: TC-HDR-04
+  ISO 25010: Security – Confidentiality
+  Expected: No wildcard or reflected origin
+  Scope: local and production
+}

@@ -1,0 +1,33 @@
+meta {
+  name: TC-REP-02 Municipal Chief IIS lists only own-municipality reports
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("every report is from the chief's municipality", function() {
+    const muni = Number(bru.getVar("mciMuniId"));
+    res.getBody().reports.forEach((r) => expect(r.municipalityId).to.equal(muni));
+  });
+}
+
+docs {
+  ID: TC-REP-02
+  ISO 25010: Security – Confidentiality
+  Expected: 200 OK, own municipality only
+  Scope: local and production
+}

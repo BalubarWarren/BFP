@@ -1,0 +1,44 @@
+meta {
+  name: TC-CLN-01 Delete the [TEST] investigator and all its test reports
+  type: http
+  seq: 1
+  tags: [
+    write
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/api/users/{{testInvId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+  if (!bru.getVar("testInvId")) bru.runner.skipRequest();
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  ID: TC-CLN-01
+  ISO 25010: Functional Suitability
+  Expected: 200 Account deleted
+  Scope: local only (writes data)
+}

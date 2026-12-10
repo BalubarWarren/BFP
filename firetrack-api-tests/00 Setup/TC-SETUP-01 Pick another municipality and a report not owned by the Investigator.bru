@@ -1,0 +1,38 @@
+meta {
+  name: TC-SETUP-01 Pick another municipality and a report not owned by the Investigator
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/municipalities
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+script:post-response {
+  const inv = Number(bru.getVar("invMuniId"));
+  const other = (res.getBody().municipalities || []).find((m) => m.id !== inv);
+  if (other) bru.setVar("otherMuniId", other.id);
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("lists the 13 Benguet municipalities", function() {
+    expect(res.getBody().municipalities).to.be.an("array").with.lengthOf(13);
+  });
+}
+
+docs {
+  ID: TC-SETUP-01
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with 13 municipalities
+  Scope: local and production
+}

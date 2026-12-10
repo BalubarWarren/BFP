@@ -1,0 +1,33 @@
+meta {
+  name: TC-DSH-02 Analytics dashboard as Municipal Chief IIS
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/dashboard/analytics
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("has KPIs and charts", function() {
+    expect(res.getBody()).to.have.property("kpis");
+    expect(res.getBody()).to.have.property("charts");
+  });
+}
+
+docs {
+  ID: TC-DSH-02
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with KPIs and charts
+  Scope: local and production
+}

@@ -1,0 +1,39 @@
+meta {
+  name: TC-AUTH-06 Current user profile (/me) as Fire Investigator
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns the logged-in user", function() {
+    const u = res.getBody().user;
+    expect(u.id).to.equal(Number(bru.getVar("invId")));
+    expect(u.role).to.equal("INVESTIGATOR");
+    expect(u).to.have.property("municipalityId");
+  });
+
+  test("no password hash in profile", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-06
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with id, role and municipality
+  Scope: local and production
+}

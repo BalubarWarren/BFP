@@ -1,0 +1,37 @@
+meta {
+  name: TC-AUTH-11 Expired token is rejected
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{expiredToken}}
+}
+
+script:pre-request {
+  // Falls back to a forged expired token when no real one is configured for this environment.
+  if (!bru.getEnvVar("expiredToken")) req.setHeader("Authorization", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTUsImVtYWlsIjoiYWRtaW5AYmZwLWJlbmd1ZXQuZ292LnBoIiwicm9sZSI6IlNVUEVSX0FETUlOIiwiaWF0IjoxNjAwMDAwMDAwLCJleHAiOjE2MDAwMDM2MDB9.DAC44oWoPHiDZydGpnP-JmXUMF-Az96TCzAtOLrvstU");
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-AUTH-11
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

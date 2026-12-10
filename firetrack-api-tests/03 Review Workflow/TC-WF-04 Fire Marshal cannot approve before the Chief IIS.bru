@@ -1,0 +1,39 @@
+meta {
+  name: TC-WF-04 Fire Marshal cannot approve before the Chief IIS
+  type: http
+  seq: 4
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}/approve
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mfmToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "action": "approve",
+    "remarks": "[TEST] Bruno workflow"
+  }
+}
+
+tests {
+  test("returns HTTP 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  ID: TC-WF-04
+  ISO 25010: Security – Integrity
+  Expected: 403 Forbidden
+  Scope: local only (writes data)
+}

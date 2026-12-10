@@ -1,0 +1,60 @@
+meta {
+  name: TC-AUTH-05 Login as Super Admin (Users/Audit tests only)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("adminToken", res.getBody().token);
+    bru.setVar("adminId", res.getBody().user.id);
+    bru.setVar("adminMuniId", res.getBody().user.municipalityId);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a JWT token", function() {
+    expect(res.getBody().token).to.be.a("string").and.match(/^[\w-]+\.[\w-]+\.[\w-]+$/);
+  });
+
+  test("user role is SUPER_ADMIN", function() {
+    expect(res.getBody().user.role).to.equal("SUPER_ADMIN");
+  });
+
+  test("password hash is never returned", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-05
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT and role SUPER_ADMIN
+  Scope: local and production
+}

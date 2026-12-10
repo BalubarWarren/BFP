@@ -1,0 +1,35 @@
+meta {
+  name: TC-CLN-02 The [TEST] workflow report is gone
+  type: http
+  seq: 2
+  tags: [
+    write
+  ]
+}
+
+get {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+script:pre-request {
+  if (!bru.getVar("wfReportId")) bru.runner.skipRequest();
+}
+
+tests {
+  test("returns HTTP 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
+
+docs {
+  ID: TC-CLN-02
+  ISO 25010: Functional Suitability
+  Expected: 404 Not Found
+  Scope: local only (writes data)
+}

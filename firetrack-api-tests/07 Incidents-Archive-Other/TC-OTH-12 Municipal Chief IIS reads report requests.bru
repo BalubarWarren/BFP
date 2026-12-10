@@ -1,0 +1,32 @@
+meta {
+  name: TC-OTH-12 Municipal Chief IIS reads report requests
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/report-requests
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a requests array", function() {
+    expect(res.getBody().requests).to.be.an("array");
+  });
+}
+
+docs {
+  ID: TC-OTH-12
+  ISO 25010: Functional Suitability
+  Expected: 200 OK
+  Scope: local and production
+}

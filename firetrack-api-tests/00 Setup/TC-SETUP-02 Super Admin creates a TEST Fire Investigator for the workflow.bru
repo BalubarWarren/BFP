@@ -1,0 +1,60 @@
+meta {
+  name: TC-SETUP-02 Super Admin creates a [TEST] Fire Investigator for the workflow
+  type: http
+  seq: 7
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+  const stamp = Date.now();
+  bru.setVar("testInvEmail", "bruno-test-" + stamp + "@example.invalid");
+  req.setBody({
+    name: "[TEST] Bruno Investigator " + stamp,
+    email: bru.getVar("testInvEmail"),
+    password: bru.getEnvVar("testUserPassword"),
+    role: "INVESTIGATOR",
+    rank: "Fire Officer I",
+    municipalityId: bru.getVar("invMuniId"),
+  });
+}
+
+script:post-response {
+  if (res.getStatus() === 201) bru.setVar("testInvId", res.getBody().user.id);
+}
+
+tests {
+  test("returns HTTP 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("new user is an active Investigator", function() {
+    expect(res.getBody().user.role).to.equal("INVESTIGATOR");
+    expect(res.getBody().user.isActive).to.equal(true);
+  });
+}
+
+docs {
+  ID: TC-SETUP-02
+  ISO 25010: Functional Suitability
+  Expected: 201 Created
+  Scope: local only (writes data)
+}

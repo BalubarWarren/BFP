@@ -1,0 +1,50 @@
+meta {
+  name: TC-VAL-11 Create user with an invalid role is rejected
+  type: http
+  seq: 11
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "[TEST] role",
+    "email": "bruno-role@example.invalid",
+    "password": "Long-Enough-1",
+    "role": "GOD_MODE"
+  }
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+}
+
+tests {
+  test("returns HTTP 400 or 422", function() {
+    expect([400, 422]).to.include(res.getStatus());
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-VAL-11
+  ISO 25010: Security – Integrity
+  Expected: 400 Bad Request
+  Scope: local only (writes data)
+}

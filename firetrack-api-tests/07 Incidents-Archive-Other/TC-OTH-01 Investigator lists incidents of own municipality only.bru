@@ -1,0 +1,33 @@
+meta {
+  name: TC-OTH-01 Investigator lists incidents of own municipality only
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/incidents
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("every incident is in the investigator's municipality", function() {
+    const muni = Number(bru.getVar("invMuniId"));
+    res.getBody().incidents.forEach((i) => expect(i.municipalityId).to.equal(muni));
+  });
+}
+
+docs {
+  ID: TC-OTH-01
+  ISO 25010: Security – Confidentiality
+  Expected: 200 OK, own municipality only
+  Scope: local and production
+}

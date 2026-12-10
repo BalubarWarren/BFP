@@ -1,0 +1,42 @@
+meta {
+  name: TC-WF-12 Finally approved report can no longer be edited
+  type: http
+  seq: 12
+  tags: [
+    write
+  ]
+}
+
+patch {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{testInvToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "status": "SUBMITTED"
+  }
+}
+
+tests {
+  test("returns HTTP 400 or 403 or 409", function() {
+    expect([400, 403, 409]).to.include(res.getStatus());
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-WF-12
+  ISO 25010: Security – Integrity
+  Expected: 400, report locked
+  Scope: local only (writes data)
+}

@@ -1,0 +1,55 @@
+meta {
+  name: TC-AUTH-03 Login as Municipal Fire Marshal
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{mfmEmail}}",
+    "password": "{{mfmPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("mfmToken", res.getBody().token);
+    bru.setVar("mfmId", res.getBody().user.id);
+    bru.setVar("mfmMuniId", res.getBody().user.municipalityId);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a JWT token", function() {
+    expect(res.getBody().token).to.be.a("string").and.match(/^[\w-]+\.[\w-]+\.[\w-]+$/);
+  });
+
+  test("user role is MUNICIPAL_FIRE_MARSHAL", function() {
+    expect(res.getBody().user.role).to.equal("MUNICIPAL_FIRE_MARSHAL");
+  });
+
+  test("password hash is never returned", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-03
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT and role MUNICIPAL_FIRE_MARSHAL
+  Scope: local and production
+}

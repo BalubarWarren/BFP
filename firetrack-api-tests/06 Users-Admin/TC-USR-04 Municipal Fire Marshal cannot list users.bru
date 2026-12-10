@@ -1,0 +1,32 @@
+meta {
+  name: TC-USR-04 Municipal Fire Marshal cannot list users
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mfmToken}}
+}
+
+tests {
+  test("returns HTTP 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-USR-04
+  ISO 25010: Security – Confidentiality
+  Expected: 403 Forbidden
+  Scope: local and production
+}

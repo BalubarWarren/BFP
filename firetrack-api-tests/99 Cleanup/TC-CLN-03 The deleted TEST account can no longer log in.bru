@@ -1,0 +1,38 @@
+meta {
+  name: TC-CLN-03 The deleted [TEST] account can no longer log in
+  type: http
+  seq: 3
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{testInvEmail}}",
+    "password": "{{testUserPassword}}"
+  }
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  ID: TC-CLN-03
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local only (writes data)
+}

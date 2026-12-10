@@ -1,0 +1,51 @@
+meta {
+  name: TC-HDR-02 Logged-in API response (/me) sends security headers and no-store
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("framing is blocked (X-Frame-Options or frame-ancestors)", function() {
+    const csp = res.getHeader("content-security-policy") || "";
+    const xfo = res.getHeader("x-frame-options") || "";
+    expect(/DENY|SAMEORIGIN/i.test(xfo) || /frame-ancestors 'none'/.test(csp)).to.equal(true);
+  });
+
+  test("X-Content-Type-Options is nosniff", function() {
+    expect(res.getHeader("x-content-type-options")).to.equal("nosniff");
+  });
+
+  test("Strict-Transport-Security is at least one year", function() {
+    const m = (res.getHeader("strict-transport-security") || "").match(/max-age=(\d+)/);
+    expect(m && Number(m[1])).to.be.at.least(31536000);
+  });
+
+  test("no X-Powered-By header", function() {
+    expect(res.getHeader("x-powered-by")).to.equal(undefined);
+  });
+
+  test("Cache-Control is no-store or private", function() {
+    expect(res.getHeader("cache-control") || "").to.match(/no-store|private/);
+  });
+}
+
+docs {
+  ID: TC-HDR-02
+  ISO 25010: Security – Confidentiality
+  Expected: Headers present, Cache-Control no-store/private
+  Scope: local and production
+}

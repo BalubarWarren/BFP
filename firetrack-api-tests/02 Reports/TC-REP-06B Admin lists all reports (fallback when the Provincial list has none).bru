@@ -1,0 +1,41 @@
+meta {
+  name: TC-REP-06B Admin lists all reports (fallback when the Provincial list has none)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+script:pre-request {
+  // Skipped when this environment has no admin test account (e.g. production).
+  if (!bru.getEnvVar("adminEmail")) bru.runner.skipRequest();
+}
+
+script:post-response {
+  if (!bru.getVar("otherReportId")) {
+    const me = Number(bru.getVar("invId"));
+    const other = (res.getBody().reports || []).find((r) => r.submittedById !== me);
+    if (other) bru.setVar("otherReportId", other.id);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  ID: TC-REP-06B
+  ISO 25010: Functional Suitability
+  Expected: 200 OK
+  Scope: local and production
+}

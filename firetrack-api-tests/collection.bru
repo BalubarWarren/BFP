@@ -1,0 +1,25 @@
+meta {
+  name: firetrack-api-tests
+}
+
+tests {
+  // Runs after every request in the collection.
+  test("PERF: response time under " + bru.getEnvVar("maxResponseMs") + " ms", function() {
+    expect(res.getResponseTime()).to.be.below(Number(bru.getEnvVar("maxResponseMs")));
+  });
+
+  test("ROBUSTNESS: no 5xx server error", function() {
+    expect(res.getStatus()).to.be.below(500);
+  });
+}
+
+docs {
+  FireTrack API tests (Bruno CLI 4.x).
+
+  Run from the repo root:
+    npx bru run firetrack-api-tests -r --env local ...
+    npx bru run firetrack-api-tests -r --env production --exclude-tags=write ...
+
+  Requests tagged "write" create, change or delete data and must only run against local.
+  Credentials come from firetrack-api-tests/.env (gitignored); see .env.example.
+}

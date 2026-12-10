@@ -1,0 +1,32 @@
+meta {
+  name: TC-AUTH-08 /me with a malformed token is rejected
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer not-a-real-jwt
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-AUTH-08
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

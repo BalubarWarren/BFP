@@ -1,0 +1,37 @@
+meta {
+  name: TC-REP-01 Investigator lists only their own reports
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a reports array", function() {
+    expect(res.getBody().reports).to.be.an("array");
+  });
+
+  test("every report was submitted by this investigator", function() {
+    const me = Number(bru.getVar("invId"));
+    res.getBody().reports.forEach((r) => expect(r.submittedById).to.equal(me));
+  });
+}
+
+docs {
+  ID: TC-REP-01
+  ISO 25010: Security – Confidentiality
+  Expected: 200 OK, own reports only
+  Scope: local and production
+}

@@ -1,0 +1,44 @@
+meta {
+  name: TC-WF-06 Investigator forwards to the Municipal Fire Marshal
+  type: http
+  seq: 6
+  tags: [
+    write
+  ]
+}
+
+patch {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{testInvToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "status": "SUBMITTED"
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("routed to MUNICIPAL_FIRE_MARSHAL", function() {
+    const r = res.getBody().report || res.getBody();
+    expect(r.status).to.equal("SUBMITTED");
+    expect(r.passedToRole).to.equal("MUNICIPAL_FIRE_MARSHAL");
+  });
+}
+
+docs {
+  ID: TC-WF-06
+  ISO 25010: Functional Suitability
+  Expected: 200, SUBMITTED to Municipal Fire Marshal
+  Scope: local only (writes data)
+}

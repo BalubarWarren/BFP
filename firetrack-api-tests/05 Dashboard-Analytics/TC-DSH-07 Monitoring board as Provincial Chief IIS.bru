@@ -1,0 +1,33 @@
+meta {
+  name: TC-DSH-07 Monitoring board as Provincial Chief IIS
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/dashboard/monitoring-board
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("one row per municipality plus totals", function() {
+    expect(res.getBody().monitoringBoard).to.have.lengthOf(13);
+    expect(res.getBody().totals).to.have.property("total");
+  });
+}
+
+docs {
+  ID: TC-DSH-07
+  ISO 25010: Functional Suitability
+  Expected: 200 OK, 13 rows and totals
+  Scope: local and production
+}

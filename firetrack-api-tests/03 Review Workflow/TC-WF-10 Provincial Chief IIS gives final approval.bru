@@ -1,0 +1,45 @@
+meta {
+  name: TC-WF-10 Provincial Chief IIS gives final approval
+  type: http
+  seq: 10
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}/approve
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "action": "approve",
+    "remarks": "[TEST] Bruno workflow"
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("finally APPROVED with no next recipient", function() {
+    const r = res.getBody().report;
+    expect(r.status).to.equal("APPROVED");
+    expect(r.passedToId).to.equal(null);
+  });
+}
+
+docs {
+  ID: TC-WF-10
+  ISO 25010: Functional Suitability
+  Expected: 200, final APPROVED
+  Scope: local only (writes data)
+}

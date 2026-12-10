@@ -1,0 +1,33 @@
+meta {
+  name: TC-DSH-04 Analytics dashboard as Provincial Chief IIS
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/dashboard/analytics
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("has KPIs and charts", function() {
+    expect(res.getBody()).to.have.property("kpis");
+    expect(res.getBody()).to.have.property("charts");
+  });
+}
+
+docs {
+  ID: TC-DSH-04
+  ISO 25010: Functional Suitability
+  Expected: 200 OK with KPIs and charts
+  Scope: local and production
+}

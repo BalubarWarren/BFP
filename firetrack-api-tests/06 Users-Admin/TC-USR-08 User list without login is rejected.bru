@@ -1,0 +1,24 @@
+meta {
+  name: TC-USR-08 User list without login is rejected
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  ID: TC-USR-08
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

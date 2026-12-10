@@ -1,0 +1,55 @@
+meta {
+  name: TC-AUTH-01 Login as Fire Investigator
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{invEmail}}",
+    "password": "{{invPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("invToken", res.getBody().token);
+    bru.setVar("invId", res.getBody().user.id);
+    bru.setVar("invMuniId", res.getBody().user.municipalityId);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a JWT token", function() {
+    expect(res.getBody().token).to.be.a("string").and.match(/^[\w-]+\.[\w-]+\.[\w-]+$/);
+  });
+
+  test("user role is INVESTIGATOR", function() {
+    expect(res.getBody().user.role).to.equal("INVESTIGATOR");
+  });
+
+  test("password hash is never returned", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-01
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT and role INVESTIGATOR
+  Scope: local and production
+}

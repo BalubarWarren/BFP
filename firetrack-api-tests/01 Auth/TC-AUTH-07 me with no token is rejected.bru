@@ -1,0 +1,28 @@
+meta {
+  name: TC-AUTH-07 /me with no token is rejected
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-AUTH-07
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

@@ -1,0 +1,32 @@
+meta {
+  name: TC-HDR-03 Logged-in report list is not cacheable
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{pciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Cache-Control is no-store or private", function() {
+    expect(res.getHeader("cache-control") || "").to.match(/no-store|private/);
+  });
+}
+
+docs {
+  ID: TC-HDR-03
+  ISO 25010: Security – Confidentiality
+  Expected: Cache-Control no-store/private
+  Scope: local and production
+}

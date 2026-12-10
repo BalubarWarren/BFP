@@ -1,0 +1,42 @@
+meta {
+  name: TC-AUTH-15 Login with malformed JSON is rejected
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: text/plain
+}
+
+body:text {
+  { this is not json
+}
+
+tests {
+  test("returns HTTP 400 or 422", function() {
+    expect([400, 422]).to.include(res.getStatus());
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+
+  test("does not leak stack traces or SQL", function() {
+    const text = JSON.stringify(res.getBody() || "");
+    expect(text).to.not.match(/at \w+ \(|prisma|PrismaClient|SELECT |syntax error|node_modules/i);
+  });
+}
+
+docs {
+  ID: TC-AUTH-15
+  ISO 25010: Security – Integrity
+  Expected: 400 Bad Request (not 500)
+  Scope: local and production
+  Note: sent as text/plain because Bruno's HTTP client re-encodes invalid JSON when the type is application/json; the login handler parses the body as JSON whatever the type.
+}

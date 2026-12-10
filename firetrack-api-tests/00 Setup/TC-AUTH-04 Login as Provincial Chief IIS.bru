@@ -1,0 +1,55 @@
+meta {
+  name: TC-AUTH-04 Login as Provincial Chief IIS
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{pciEmail}}",
+    "password": "{{pciPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("pciToken", res.getBody().token);
+    bru.setVar("pciId", res.getBody().user.id);
+    bru.setVar("pciMuniId", res.getBody().user.municipalityId);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a JWT token", function() {
+    expect(res.getBody().token).to.be.a("string").and.match(/^[\w-]+\.[\w-]+\.[\w-]+$/);
+  });
+
+  test("user role is PROVINCIAL_CHIEF_IIS", function() {
+    expect(res.getBody().user.role).to.equal("PROVINCIAL_CHIEF_IIS");
+  });
+
+  test("password hash is never returned", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-04
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT and role PROVINCIAL_CHIEF_IIS
+  Scope: local and production
+}

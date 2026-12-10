@@ -1,0 +1,45 @@
+meta {
+  name: TC-WF-05 Municipal Chief IIS approves
+  type: http
+  seq: 5
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}/approve
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mciToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "action": "approve",
+    "remarks": "[TEST] Bruno workflow"
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("APPROVED and handed back to the investigator", function() {
+    const r = res.getBody().report;
+    expect(r.status).to.equal("APPROVED");
+    expect(r.passedToId).to.equal(Number(bru.getVar("testInvId")));
+  });
+}
+
+docs {
+  ID: TC-WF-05
+  ISO 25010: Functional Suitability
+  Expected: 200, APPROVED and returned to the investigator
+  Scope: local only (writes data)
+}

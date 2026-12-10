@@ -1,0 +1,33 @@
+meta {
+  name: TC-REP-03 Municipal Fire Marshal lists own-municipality reports
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/reports
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mfmToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("every report is from the marshal's municipality", function() {
+    const muni = Number(bru.getVar("mfmMuniId"));
+    res.getBody().reports.forEach((r) => expect(r.municipalityId).to.equal(muni));
+  });
+}
+
+docs {
+  ID: TC-REP-03
+  ISO 25010: Security – Confidentiality
+  Expected: 200 OK, own municipality only
+  Scope: local and production
+}

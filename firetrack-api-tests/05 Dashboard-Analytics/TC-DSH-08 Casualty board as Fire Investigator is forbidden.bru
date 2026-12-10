@@ -1,0 +1,28 @@
+meta {
+  name: TC-DSH-08 Casualty board as Fire Investigator is forbidden
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/dashboard/casualty-board
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  ID: TC-DSH-08
+  ISO 25010: Security – Confidentiality
+  Expected: 403 Forbidden
+  Scope: local and production
+}

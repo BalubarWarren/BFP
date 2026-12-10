@@ -1,0 +1,44 @@
+meta {
+  name: TC-AUTH-17 SQL injection in login email does not log in
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "' OR '1'='1' --",
+    "password": "' OR '1'='1' --"
+  }
+}
+
+tests {
+  test("returns HTTP 400 or 401", function() {
+    expect([400, 401]).to.include(res.getStatus());
+  });
+
+  test("no token issued", function() {
+    expect(res.getBody()).to.not.have.property("token");
+  });
+
+  test("does not leak stack traces or SQL", function() {
+    const text = JSON.stringify(res.getBody() || "");
+    expect(text).to.not.match(/at \w+ \(|prisma|PrismaClient|SELECT |syntax error|node_modules/i);
+  });
+}
+
+docs {
+  ID: TC-AUTH-17
+  ISO 25010: Security – Integrity
+  Expected: 400/401, no token
+  Scope: local and production
+}

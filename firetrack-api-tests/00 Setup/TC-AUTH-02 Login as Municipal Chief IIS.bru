@@ -1,0 +1,55 @@
+meta {
+  name: TC-AUTH-02 Login as Municipal Chief IIS
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{mciEmail}}",
+    "password": "{{mciPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar("mciToken", res.getBody().token);
+    bru.setVar("mciId", res.getBody().user.id);
+    bru.setVar("mciMuniId", res.getBody().user.municipalityId);
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a JWT token", function() {
+    expect(res.getBody().token).to.be.a("string").and.match(/^[\w-]+\.[\w-]+\.[\w-]+$/);
+  });
+
+  test("user role is MUNICIPAL_CHIEF_IIS", function() {
+    expect(res.getBody().user.role).to.equal("MUNICIPAL_CHIEF_IIS");
+  });
+
+  test("password hash is never returned", function() {
+    expect(res.getBody().user).to.not.have.property("passwordHash");
+  });
+}
+
+docs {
+  ID: TC-AUTH-02
+  ISO 25010: Security – Authenticity
+  Expected: 200 OK with a JWT and role MUNICIPAL_CHIEF_IIS
+  Scope: local and production
+}

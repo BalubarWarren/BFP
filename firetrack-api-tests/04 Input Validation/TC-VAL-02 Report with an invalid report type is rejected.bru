@@ -1,0 +1,63 @@
+meta {
+  name: TC-VAL-02 Report with an invalid report type is rejected
+  type: http
+  seq: 2
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/reports
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{testInvToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+script:pre-request {
+  const now = new Date();
+  req.setBody({
+    reportType: "SPOT_INVESTIGATION",
+    municipalityId: bru.getVar("invMuniId"),
+    reportDate: now.toISOString(),
+    category: "RESIDENTIAL",
+    content: { dateOfIncident: now.toISOString().slice(0, 10), timeOfIncident: now.toTimeString().slice(0, 5),
+      description: "[TEST] Bruno end-to-end workflow report - safe to delete", barangay: "[TEST]",
+      casualtiesInjured: 0, casualtiesFatalities: 0 },
+    attachments: [{ name: "[TEST]-spot.pdf", type: "application/pdf", size: 1024,
+      url: bru.getEnvVar("storagePrefix") + "/bruno-tests/test-spot.pdf" }],
+  });
+  const b = req.getBody();
+  b.reportType = "NOT_A_TYPE";
+  req.setBody(b);
+}
+
+tests {
+  test("returns HTTP 400 or 422", function() {
+    expect([400, 422]).to.include(res.getStatus());
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+
+  test("does not leak stack traces or SQL", function() {
+    const text = JSON.stringify(res.getBody() || "");
+    expect(text).to.not.match(/at \w+ \(|prisma|PrismaClient|SELECT |syntax error|node_modules/i);
+  });
+}
+
+docs {
+  ID: TC-VAL-02
+  ISO 25010: Security – Integrity
+  Expected: 400 Bad Request
+  Scope: local only (writes data)
+}

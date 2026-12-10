@@ -1,0 +1,33 @@
+meta {
+  name: TC-OTH-08 Investigator reads own duty status
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/me/duty
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("has duty status and week", function() {
+    expect(res.getBody().duty).to.have.property("status");
+    expect(res.getBody().week).to.have.lengthOf(7);
+  });
+}
+
+docs {
+  ID: TC-OTH-08
+  ISO 25010: Functional Suitability
+  Expected: 200 OK
+  Scope: local and production
+}

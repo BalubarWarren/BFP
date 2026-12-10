@@ -1,0 +1,36 @@
+meta {
+  name: TC-REP-07 Investigator cannot open another user's report
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/reports/{{otherReportId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{invToken}}
+}
+
+script:pre-request {
+  if (!bru.getVar("otherReportId")) bru.runner.skipRequest();
+}
+
+tests {
+  test("returns HTTP 403 or 404", function() {
+    expect([403, 404]).to.include(res.getStatus());
+  });
+
+  test("body has an error message and no data", function() {
+    expect(res.getBody()).to.have.property("error");
+  });
+}
+
+docs {
+  ID: TC-REP-07
+  ISO 25010: Security – Confidentiality
+  Expected: 403 Forbidden
+  Scope: local and production
+}

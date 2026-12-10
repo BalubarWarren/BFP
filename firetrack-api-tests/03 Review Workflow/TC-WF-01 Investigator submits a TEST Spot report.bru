@@ -1,0 +1,65 @@
+meta {
+  name: TC-WF-01 Investigator submits a [TEST] Spot report
+  type: http
+  seq: 1
+  tags: [
+    write
+  ]
+}
+
+post {
+  url: {{baseUrl}}/api/reports
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{testInvToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+script:pre-request {
+  const now = new Date();
+  req.setBody({
+    reportType: "SPOT_INVESTIGATION",
+    municipalityId: bru.getVar("invMuniId"),
+    reportDate: now.toISOString(),
+    category: "RESIDENTIAL",
+    content: { dateOfIncident: now.toISOString().slice(0, 10), timeOfIncident: now.toTimeString().slice(0, 5),
+      description: "[TEST] Bruno end-to-end workflow report - safe to delete", barangay: "[TEST]",
+      casualtiesInjured: 0, casualtiesFatalities: 0 },
+    attachments: [{ name: "[TEST]-spot.pdf", type: "application/pdf", size: 1024,
+      url: bru.getEnvVar("storagePrefix") + "/bruno-tests/test-spot.pdf" }],
+  });
+}
+
+script:post-response {
+  if (res.getStatus() === 201) bru.setVar("wfReportId", res.getBody().report.id);
+}
+
+tests {
+  test("returns HTTP 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("status SUBMITTED, routed to Municipal Chief IIS", function() {
+    const r = res.getBody().report;
+    expect(r.status).to.equal("SUBMITTED");
+    expect(r.passedToRole).to.equal("MUNICIPAL_CHIEF_IIS");
+  });
+
+  test("a verification QR token is issued", function() {
+    expect(res.getBody().report.qrToken).to.be.a("string");
+  });
+}
+
+docs {
+  ID: TC-WF-01
+  ISO 25010: Functional Suitability
+  Expected: 201 Created, SUBMITTED to Municipal Chief IIS
+  Scope: local only (writes data)
+}

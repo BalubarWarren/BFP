@@ -1,0 +1,50 @@
+meta {
+  name: TC-HDR-01 Login page sends the security headers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/login
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Content-Security-Policy is set, with a nonce and no unsafe-inline scripts", function() {
+    const csp = res.getHeader("content-security-policy") || "";
+    const scriptSrc = (csp.match(/script-src[^;]*/) || [""])[0];
+    expect(scriptSrc).to.contain("nonce-");
+    expect(scriptSrc).to.not.contain("unsafe-inline");
+  });
+
+  test("framing is blocked (X-Frame-Options or frame-ancestors)", function() {
+    const csp = res.getHeader("content-security-policy") || "";
+    const xfo = res.getHeader("x-frame-options") || "";
+    expect(/DENY|SAMEORIGIN/i.test(xfo) || /frame-ancestors 'none'/.test(csp)).to.equal(true);
+  });
+
+  test("X-Content-Type-Options is nosniff", function() {
+    expect(res.getHeader("x-content-type-options")).to.equal("nosniff");
+  });
+
+  test("Strict-Transport-Security is at least one year", function() {
+    const m = (res.getHeader("strict-transport-security") || "").match(/max-age=(\d+)/);
+    expect(m && Number(m[1])).to.be.at.least(31536000);
+  });
+
+  test("no X-Powered-By header", function() {
+    expect(res.getHeader("x-powered-by")).to.equal(undefined);
+  });
+}
+
+docs {
+  ID: TC-HDR-01
+  ISO 25010: Security – Confidentiality
+  Expected: All security headers present
+  Scope: local and production
+}

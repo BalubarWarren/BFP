@@ -1,0 +1,39 @@
+meta {
+  name: TC-AUTH-18 Script injection in login email is not reflected
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "<script>alert(1)</script>@example.invalid",
+    "password": "x"
+  }
+}
+
+tests {
+  test("returns HTTP 400 or 401", function() {
+    expect([400, 401]).to.include(res.getStatus());
+  });
+
+  test("payload is not echoed back", function() {
+    expect(JSON.stringify(res.getBody())).to.not.contain("<script>");
+  });
+}
+
+docs {
+  ID: TC-AUTH-18
+  ISO 25010: Security – Integrity
+  Expected: 400/401, payload not echoed
+  Scope: local and production
+}

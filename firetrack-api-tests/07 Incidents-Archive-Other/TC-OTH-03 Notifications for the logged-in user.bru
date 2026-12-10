@@ -1,0 +1,32 @@
+meta {
+  name: TC-OTH-03 Notifications for the logged-in user
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/notifications
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{mciToken}}
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns a notifications array", function() {
+    expect(res.getBody().notifications).to.be.an("array");
+  });
+}
+
+docs {
+  ID: TC-OTH-03
+  ISO 25010: Functional Suitability
+  Expected: 200 OK
+  Scope: local and production
+}

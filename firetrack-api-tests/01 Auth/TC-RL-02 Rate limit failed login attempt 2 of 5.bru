@@ -1,0 +1,35 @@
+meta {
+  name: TC-RL-02 Rate limit: failed login attempt 2 of 5
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{rlEmail}}",
+    "password": "Wrong-Password-1"
+  }
+}
+
+tests {
+  test("returns HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  ID: TC-RL-02
+  ISO 25010: Security – Authenticity
+  Expected: 401 Unauthorized
+  Scope: local and production
+}

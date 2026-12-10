@@ -1,0 +1,44 @@
+meta {
+  name: TC-WF-09 Investigator forwards to the Provincial Chief IIS
+  type: http
+  seq: 9
+  tags: [
+    write
+  ]
+}
+
+patch {
+  url: {{baseUrl}}/api/reports/{{wfReportId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{testInvToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "status": "SUBMITTED"
+  }
+}
+
+tests {
+  test("returns HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("routed to PROVINCIAL_CHIEF_IIS", function() {
+    const r = res.getBody().report || res.getBody();
+    expect(r.status).to.equal("SUBMITTED");
+    expect(r.passedToRole).to.equal("PROVINCIAL_CHIEF_IIS");
+  });
+}
+
+docs {
+  ID: TC-WF-09
+  ISO 25010: Functional Suitability
+  Expected: 200, SUBMITTED to Provincial Chief IIS
+  Scope: local only (writes data)
+}
