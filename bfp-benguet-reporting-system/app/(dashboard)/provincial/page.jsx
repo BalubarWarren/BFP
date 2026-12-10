@@ -546,8 +546,12 @@ export default function ProvincialDashboard() {
     const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
       .map((link) => `<link rel="stylesheet" href="${link.href}">`)
       .join('');
+    // The print window inherits this page's CSP, which blocks a <style> tag without the nonce, so
+    // buttons are removed from a copy and the body padding is a style attribute instead.
+    const section = el.cloneNode(true);
+    section.querySelectorAll('button').forEach((button) => button.remove());
     const printWin = window.open('', '_blank');
-    printWin.document.write(`<!DOCTYPE html><html><head><title>FireTrack — Benguet Dashboard</title>${stylesheets}<style>body{padding:32px;font-family:sans-serif}button{display:none!important}</style></head><body>${el.outerHTML}</body></html>`);
+    printWin.document.write(`<!DOCTYPE html><html><head><title>FireTrack — Benguet Dashboard</title>${stylesheets}</head><body style="padding:32px;font-family:sans-serif">${section.outerHTML}</body></html>`);
     printWin.document.close();
     printWin.onload = () => { printWin.focus(); printWin.print(); };
   };

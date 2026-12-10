@@ -26,7 +26,13 @@ const PDFJS_CDN_ORIGIN = 'https://unpkg.com';
 // "Sign in with Google" (GoogleSignInButton.jsx): script, button iframe and button stylesheet.
 const GOOGLE_IDENTITY_ORIGIN = 'https://accounts.google.com';
 
-const withSupabase = (directive) => directive + (SUPABASE_ORIGIN ? ` ${SUPABASE_ORIGIN}` : '');
+// sonner (components/common/ToastProvider.jsx) injects its toast CSS as a <style> element at
+// runtime, with no way to give it the nonce. This is the SHA-256 of that CSS for sonner 1.7.4. If
+// sonner is upgraded and toasts lose their styling (with a CSP error in the console), recompute it
+// from the string sonner passes to its insert-CSS function in node_modules/sonner/dist/index.mjs.
+const SONNER_CSS_HASH = "'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc='";
+
+const withSupabase =(directive) => directive + (SUPABASE_ORIGIN ? ` ${SUPABASE_ORIGIN}` : '');
 
 export function buildCsp(nonce) {
   return [
@@ -34,9 +40,11 @@ export function buildCsp(nonce) {
     // 'unsafe-eval' in development only: `next dev` evaluates its hot-reload bundles as strings.
     `script-src 'self' 'nonce-${nonce}' ${PDFJS_CDN_ORIGIN} ${GOOGLE_IDENTITY_ORIGIN}` +
       (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
-    // 'unsafe-inline' kept for styles on purpose: React style={...} attributes and Google's button
-    // set inline styles, and inline CSS cannot run code.
-    `style-src 'self' 'unsafe-inline' ${GOOGLE_IDENTITY_ORIGIN}/gsi/style`,
+    // <style> elements need the nonce, or must be sonner's toast CSS (see SONNER_CSS_HASH).
+    `style-src 'self' 'nonce-${nonce}' ${SONNER_CSS_HASH} ${GOOGLE_IDENTITY_ORIGIN}/gsi/style`,
+    // style="" attributes stay allowed: React style={...}, recharts, pdf.js and Google's button
+    // all set them, and they cannot run code.
+    "style-src-attr 'unsafe-inline'",
     // *.googleusercontent.com: profile photos from users' Google accounts (lib/google-auth.js).
     withSupabase("img-src 'self' data: https://*.googleusercontent.com"),
     "font-src 'self'",

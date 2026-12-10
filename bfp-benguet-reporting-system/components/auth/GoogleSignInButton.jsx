@@ -53,6 +53,11 @@ export default function GoogleSignInButton({ onCredential }) {
       script.src = 'https://accounts.google.com/gsi/client';
       script.async = true;
       script.defer = true;
+      // Google's script passes this nonce on to the <style> it injects, which the CSP
+      // (lib/csp.js) requires. Browsers hide nonce attributes, but the .nonce property still
+      // reads back, so it is taken from a script the layout already nonced.
+      const nonced = document.querySelector('script[nonce]');
+      if (nonced && nonced.nonce) script.nonce = nonced.nonce;
       document.body.appendChild(script);
     }
     script.addEventListener('load', setUp);
