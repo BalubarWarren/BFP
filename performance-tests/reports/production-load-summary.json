@@ -1,0 +1,349 @@
+{
+    "root_group": {
+        "checks": {
+            "analytics: status 200": {
+                "fails": 0,
+                "name": "analytics: status 200",
+                "path": "::analytics: status 200",
+                "id": "e146a0f8449d8545ff9c5f8833bdc188",
+                "passes": 562
+            },
+            "analytics: has KPIs and charts": {
+                "name": "analytics: has KPIs and charts",
+                "path": "::analytics: has KPIs and charts",
+                "id": "09cfa524cb733920047f6b08fd018946",
+                "passes": 562,
+                "fails": 0
+            },
+            "reports list: status 200": {
+                "path": "::reports list: status 200",
+                "id": "1aef45c42364573da16b0bf01454cc0e",
+                "passes": 1109,
+                "fails": 0,
+                "name": "reports list: status 200"
+            },
+            "reports list: has a reports array": {
+                "fails": 0,
+                "name": "reports list: has a reports array",
+                "path": "::reports list: has a reports array",
+                "id": "78dab57c249c88595a4dd1121badf188",
+                "passes": 1109
+            },
+            "me: status 200": {
+                "path": "::me: status 200",
+                "id": "947419e54ba5a3e9177d2f3b2b515aaa",
+                "passes": 547,
+                "fails": 0,
+                "name": "me: status 200"
+            },
+            "me: returns the user": {
+                "name": "me: returns the user",
+                "path": "::me: returns the user",
+                "id": "61886993af1f2f8f434982e9b1e67fe5",
+                "passes": 547,
+                "fails": 0
+            },
+            "report detail: status 200": {
+                "name": "report detail: status 200",
+                "path": "::report detail: status 200",
+                "id": "78910c50c5b9819e9b6383d0f8059292",
+                "passes": 1109,
+                "fails": 0
+            },
+            "report detail: has the requested report": {
+                "name": "report detail: has the requested report",
+                "path": "::report detail: has the requested report",
+                "id": "2911bfb49f7b24fb0213bee52ba874ca",
+                "passes": 1109,
+                "fails": 0
+            },
+            "notifications: status 200": {
+                "name": "notifications: status 200",
+                "path": "::notifications: status 200",
+                "id": "02d7f80c656bcb3ab66baaf9a0cb3afb",
+                "passes": 1109,
+                "fails": 0
+            },
+            "notifications: has a notifications array": {
+                "fails": 0,
+                "name": "notifications: has a notifications array",
+                "path": "::notifications: has a notifications array",
+                "id": "623d877fa6510048574567d5bc63b615",
+                "passes": 1109
+            },
+            "duty: status 200": {
+                "path": "::duty: status 200",
+                "id": "d0df598601619a18d8e6227e0887acc8",
+                "passes": 547,
+                "fails": 0,
+                "name": "duty: status 200"
+            },
+            "duty: has a duty status": {
+                "name": "duty: has a duty status",
+                "path": "::duty: has a duty status",
+                "id": "72e9a01b4a55d49be9140fdc5a076868",
+                "passes": 547,
+                "fails": 0
+            },
+            "monitoring board: status 200": {
+                "path": "::monitoring board: status 200",
+                "id": "c74c3c0a95270d2e5a4f2aded58683bb",
+                "passes": 113,
+                "fails": 0,
+                "name": "monitoring board: status 200"
+            },
+            "monitoring board: 13 municipalities": {
+                "id": "cec7b05f1f13268ea720057a12dfa080",
+                "passes": 113,
+                "fails": 0,
+                "name": "monitoring board: 13 municipalities",
+                "path": "::monitoring board: 13 municipalities"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "http_req_connecting": {
+            "max": 154.4376,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.6119997843137253,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_waiting": {
+            "med": 311.92665,
+            "max": 846.0355,
+            "p(90)": 372.57115,
+            "p(95)": 395.328055,
+            "p(99)": 460.93918600000006,
+            "avg": 281.85682870588306,
+            "min": 137.9426
+        },
+        "vus": {
+            "min": 0,
+            "max": 30,
+            "value": 1
+        },
+        "vus_max": {
+            "value": 30,
+            "min": 30,
+            "max": 30
+        },
+        "http_req_duration{endpoint:report_detail}": {
+            "p(90)": 364.55508000000003,
+            "p(95)": 383.95161999999993,
+            "p(99)": 472.6580560000002,
+            "avg": 288.04256375112715,
+            "min": 166.016,
+            "med": 326.6793,
+            "max": 711.6375,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_failed": {
+            "fails": 5100,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "max": 175.5112,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.7421858431372549,
+            "min": 0,
+            "med": 0
+        },
+        "checks": {
+            "passes": 10192,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "iteration_duration": {
+            "min": 6104.3471,
+            "med": 10686.0554,
+            "max": 15448.6646,
+            "p(90)": 12994.958,
+            "p(95)": 13513.654879999998,
+            "p(99)": 14406.032728000002,
+            "avg": 10690.292292335444
+        },
+        "http_req_duration{endpoint:duty}": {
+            "p(95)": 351.5544699999999,
+            "p(99)": 405.06302199999936,
+            "avg": 259.92217714808044,
+            "min": 153.6942,
+            "med": 307.6071,
+            "max": 642.5031,
+            "p(90)": 332.08706,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{endpoint:reports_list}": {
+            "avg": 441.18579404869325,
+            "min": 167.2033,
+            "med": 350.2253,
+            "max": 1352.0808,
+            "p(90)": 756.84536,
+            "p(95)": 779.6096799999999,
+            "p(99)": 1027.2876760000008,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_blocked": {
+            "max": 332.2193,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 1.3643067058823528,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0.3111,
+            "max": 14.6942,
+            "p(90)": 0.6946300000000005,
+            "p(95)": 1.01671,
+            "p(99)": 1.6677700000000015,
+            "avg": 0.3187075882352947
+        },
+        "data_sent": {
+            "count": 548381,
+            "rate": 1123.7036057103915
+        },
+        "data_received": {
+            "rate": 250484.23652038877,
+            "count": 122239348
+        },
+        "http_req_duration{endpoint:auth_me}": {
+            "avg": 249.62551206581364,
+            "min": 138.3804,
+            "med": 299.8739,
+            "max": 453.1214,
+            "p(90)": 320.33706,
+            "p(95)": 330.71571,
+            "p(99)": 369.9380339999996,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_receiving": {
+            "p(95)": 379.2714350000003,
+            "p(99)": 406.5312080000002,
+            "avg": 34.46200849019599,
+            "min": 0,
+            "med": 0,
+            "max": 1086.7523,
+            "p(90)": 121.02515000000143
+        },
+        "iterations": {
+            "rate": 2.2724844564870486,
+            "count": 1109
+        },
+        "http_req_duration{endpoint:monitoring_board}": {
+            "min": 172.5312,
+            "med": 322.0472,
+            "max": 431.1789,
+            "p(90)": 364.91866,
+            "p(95)": 378.0548799999999,
+            "p(99)": 424.0210359999999,
+            "avg": 279.5598035398231,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_reqs": {
+            "count": 5100,
+            "rate": 10.450559718741161
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 316.6375447843154,
+            "min": 138.3804,
+            "med": 318.69910000000004,
+            "max": 1352.0808,
+            "p(90)": 413.57673,
+            "p(95)": 729.881225,
+            "p(99)": 789.7449180000001
+        },
+        "http_req_duration": {
+            "max": 1352.0808,
+            "p(90)": 413.57673,
+            "p(95)": 729.881225,
+            "p(99)": 789.7449180000001,
+            "avg": 316.6375447843154,
+            "min": 138.3804,
+            "med": 318.69910000000004,
+            "thresholds": {
+                "p(95)<2000": false,
+                "p(99)<3000": false
+            }
+        },
+        "http_req_duration{endpoint:notifications}": {
+            "p(99)": 435.45528,
+            "avg": 272.74608872858437,
+            "min": 156.3252,
+            "med": 317.4749,
+            "max": 757.5584,
+            "p(90)": 342.26800000000003,
+            "p(95)": 361.6092399999999,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{endpoint:analytics}": {
+            "max": 674.0367,
+            "p(90)": 418.50413,
+            "p(95)": 440.00417,
+            "p(99)": 519.3716679999998,
+            "avg": 341.0995014234872,
+            "min": 208.9649,
+            "med": 373.47965,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        }
+    },
+    "setup_data": {
+        "accounts": {
+            "INV": {
+                "id": 13,
+                "municipalityId": 10,
+                "role": "INVESTIGATOR",
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTMsImVtYWlsIjoid2FycmVuLmludmVzdGlnYXRvckBiZnAtYmVuZ3VldC5nb3YucGgiLCJuYW1lIjoid2FycmVuIiwicm9sZSI6IklOVkVTVElHQVRPUiIsIm11bmljaXBhbGl0eUlkIjoxMCwiaWF0IjoxNzk2OTI4OTM5LCJleHAiOjE3OTcwMTUzMzl9.pYRc8J9sHLP2EzXjg_nY89Kz3oJNyCagIwEYqOqdXVU"
+            },
+            "MCI": {
+                "id": 20,
+                "municipalityId": 10,
+                "role": "MUNICIPAL_CHIEF_IIS",
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAsImVtYWlsIjoic2FyaW5vYnJ5YW40QGdtYWlsLmNvbSIsIm5hbWUiOiJicnlhbiBTYXJpbm8iLCJyb2xlIjoiTVVOSUNJUEFMX0NISUVGX0lJUyIsIm11bmljaXBhbGl0eUlkIjoxMCwiaWF0IjoxNzk2OTI4OTQwLCJleHAiOjE3OTcwMTUzNDB9.AUiH_2lEYvFTKPCyZIM-ZeXKv_7ISm1Kl_BDAMsF1Rc"
+            },
+            "MFM": {
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoiZmlyZW1hcnNoYWxAYmZwLWJlbmd1ZXQuZ292LnBoIiwibmFtZSI6IldhcnJlbiIsInJvbGUiOiJNVU5JQ0lQQUxfRklSRV9NQVJTSEFMIiwibXVuaWNpcGFsaXR5SWQiOjEwLCJpYXQiOjE3OTY5Mjg5NDAsImV4cCI6MTc5NzAxNTM0MH0.luZmk6ewKNGkcvUgjhiG3bea_m9hbqp1K8gDZf47Jt8",
+                "id": 21,
+                "municipalityId": 10,
+                "role": "MUNICIPAL_FIRE_MARSHAL"
+            },
+            "PCI": {
+                "id": 18,
+                "municipalityId": null,
+                "role": "PROVINCIAL_CHIEF_IIS",
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTgsImVtYWlsIjoid2FycmVuLnByb3ZpbmNpYWxAZ21haWwuY29tIiwibmFtZSI6IldhcnJlbiIsInJvbGUiOiJQUk9WSU5DSUFMX0NISUVGX0lJUyIsIm11bmljaXBhbGl0eUlkIjpudWxsLCJpYXQiOjE3OTY5Mjg5NDAsImV4cCI6MTc5NzAxNTM0MH0.jYk-V5IMVROgvMD8S6YPWY73XN3tVkwuaPXYJJX4oks"
+            }
+        }
+    }
+}

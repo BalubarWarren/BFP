@@ -1,0 +1,587 @@
+﻿
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\load.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 8m30s max duration (incl. graceful stop):
+              * load: Up to 30 looping VUs for 8m0s over 3 stages (gracefulRampDown: 30s, exec: journey, gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<2000' p(95)=192.3ms
+    ✓ 'p(99)<3000' p(99)=636.2ms
+
+      {endpoint:analytics}
+      ✓ 'p(95)<2000' p(95)=246.16ms
+
+      {endpoint:auth_me}
+      ✓ 'p(95)<2000' p(95)=52.37ms
+
+      {endpoint:duty}
+      ✓ 'p(95)<2000' p(95)=102.94ms
+
+      {endpoint:monitoring_board}
+      ✓ 'p(95)<2000' p(95)=319.7ms
+
+      {endpoint:notifications}
+      ✓ 'p(95)<2000' p(95)=157.85ms
+
+      {endpoint:report_detail}
+      ✓ 'p(95)<2000' p(95)=261.5ms
+
+      {endpoint:reports_list}
+      ✓ 'p(95)<2000' p(95)=235.98ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10738   22.059867/s
+    checks_succeeded...: 100.00% 10738 out of 10738
+    checks_failed......: 0.00%   0 out of 10738
+
+    ✓ me: status 200
+    ✓ me: returns the user
+    ✓ reports list: status 200
+    ✓ reports list: has a reports array
+    ✓ analytics: status 200
+    ✓ analytics: has KPIs and charts
+    ✓ report detail: status 200
+    ✓ report detail: has the requested report
+    ✓ notifications: status 200
+    ✓ notifications: has a notifications array
+    ✓ duty: status 200
+    ✓ duty: has a duty status
+    ✓ monitoring board: status 200
+    ✓ monitoring board: 13 municipalities
+
+    HTTP
+    http_req_duration.................: avg=61.23ms  min=5.04ms  med=31.6ms  max=5.84s    p(90)=100.58ms p(95)=192.3ms  p(99)=636.2ms 
+      { endpoint:analytics }..........: avg=104.01ms min=24.6ms  med=47.6ms  max=5.84s    p(90)=165.06ms p(95)=246.16ms p(99)=808.46ms
+      { endpoint:auth_me }............: avg=21.89ms  min=5.04ms  med=12.35ms max=569.69ms p(90)=31.56ms  p(95)=52.37ms  p(99)=235.67ms
+      { endpoint:duty }...............: avg=34.24ms  min=8.01ms  med=20.67ms max=837.92ms p(90)=51.13ms  p(95)=102.94ms p(99)=247.2ms 
+      { endpoint:monitoring_board }...: avg=64.72ms  min=11.51ms med=28.67ms max=489.74ms p(90)=139.15ms p(95)=319.7ms  p(99)=390.99ms
+      { endpoint:notifications }......: avg=52.1ms   min=8.54ms  med=26.86ms max=1.39s    p(90)=78.61ms  p(95)=157.85ms p(99)=549.09ms
+      { endpoint:report_detail }......: avg=78.91ms  min=14.76ms med=44.34ms max=1.13s    p(90)=131ms    p(95)=261.5ms  p(99)=811.13ms
+      { endpoint:reports_list }.......: avg=67.82ms  min=7.48ms  med=35.27ms max=1.74s    p(90)=112.31ms p(95)=235.98ms p(99)=673.78ms
+      { expected_response:true }......: avg=61.23ms  min=5.04ms  med=31.6ms  max=5.84s    p(90)=100.58ms p(95)=192.3ms  p(99)=636.2ms 
+    http_req_failed...................: 0.00%  0 out of 5373
+    http_reqs.........................: 5373   11.038151/s
+
+    EXECUTION
+    iteration_duration................: avg=9.45s    min=5.16s   med=9.48s   max=14.06s   p(90)=11.51s   p(95)=12.15s   p(99)=13.2s   
+    iterations........................: 1249   2.565913/s
+    vus...............................: 1      min=0         max=30
+    vus_max...........................: 30     min=30        max=30
+
+    NETWORK
+    data_received.....................: 25 MB  52 kB/s
+    data_sent.........................: 2.3 MB 4.7 kB/s
+
+
+
+
+
+Reports: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\reports\local-load-report.html and local-load-summary.json

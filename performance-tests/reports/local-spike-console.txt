@@ -1,0 +1,348 @@
+﻿
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\spike.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 120 max VUs, 4m20s max duration (incl. graceful stop):
+              * spike: Up to 100 looping VUs for 3m50s over 7 stages (gracefulRampDown: 30s, exec: journey, gracefulStop: 30s)
+              * submit_reports: Up to 20 looping VUs for 1m20s over 3 stages (gracefulRampDown: 10s, exec: submit, startTime: 1m0s, gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<2000' p(95)=1.47s
+    ✓ 'p(99)<3000' p(99)=2.56s
+
+      {endpoint:analytics}
+      ✓ 'p(95)<2000' p(95)=1.27s
+
+      {endpoint:auth_me}
+      ✓ 'p(95)<2000' p(95)=566.84ms
+
+      {endpoint:duty}
+      ✓ 'p(95)<2000' p(95)=757.92ms
+
+      {endpoint:monitoring_board}
+      ✓ 'p(95)<2000' p(95)=752.79ms
+
+      {endpoint:notifications}
+      ✓ 'p(95)<2000' p(95)=956.19ms
+
+      {endpoint:report_detail}
+      ✓ 'p(95)<2000' p(95)=1.36s
+
+      {endpoint:report_submit}
+      ✗ 'p(95)<2000' p(95)=4.06s
+
+      {endpoint:reports_list}
+      ✓ 'p(95)<2000' p(95)=1.13s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7103    29.903893/s
+    checks_succeeded...: 100.00% 7103 out of 7103
+    checks_failed......: 0.00%   0 out of 7103
+
+    ✓ me: status 200
+    ✓ me: returns the user
+    ✓ reports list: status 200
+    ✓ reports list: has a reports array
+    ✓ report detail: status 200
+    ✓ report detail: has the requested report
+    ✓ notifications: status 200
+    ✓ notifications: has a notifications array
+    ✓ analytics: status 200
+    ✓ analytics: has KPIs and charts
+    ✓ duty: status 200
+    ✓ duty: has a duty status
+    ✓ monitoring board: status 200
+    ✓ monitoring board: 13 municipalities
+    ✓ submit report: status 201
+    ✓ submit report: report created
+    ✓ cleanup: [TEST] investigator and its reports deleted
+
+    HTTP
+    http_req_duration.................: avg=402.95ms min=4.96ms  med=194.76ms max=5.41s    p(90)=1s       p(95)=1.47s    p(99)=2.56s  
+      { endpoint:analytics }..........: avg=416.62ms min=30.26ms med=265.51ms max=2.09s    p(90)=985.39ms p(95)=1.27s    p(99)=1.9s   
+      { endpoint:auth_me }............: avg=161.59ms min=4.96ms  med=81.88ms  max=989.55ms p(90)=423.78ms p(95)=566.84ms p(99)=918.2ms
+      { endpoint:duty }...............: avg=226.67ms min=8.88ms  med=129.71ms max=1.44s    p(90)=562.1ms  p(95)=757.92ms p(99)=1.2s   
+      { endpoint:monitoring_board }...: avg=227.99ms min=16.01ms med=144.93ms max=1.17s    p(90)=561.98ms p(95)=752.79ms p(99)=1.06s  
+      { endpoint:notifications }......: avg=293.16ms min=10.96ms med=136.71ms max=1.73s    p(90)=763.76ms p(95)=956.19ms p(99)=1.64s  
+      { endpoint:report_detail }......: avg=430.57ms min=18.47ms med=216.59ms max=2.34s    p(90)=1.08s    p(95)=1.36s    p(99)=2.23s  
+      { endpoint:report_submit }......: avg=1.37s    min=89.19ms med=1.08s    max=5.41s    p(90)=3.2s     p(95)=4.06s    p(99)=5.21s  
+      { endpoint:reports_list }.......: avg=378.49ms min=13.23ms med=230.75ms max=2.1s     p(90)=918.52ms p(95)=1.13s    p(99)=1.86s  
+      { expected_response:true }......: avg=402.95ms min=4.96ms  med=194.76ms max=5.41s    p(90)=1s       p(95)=1.47s    p(99)=2.56s  
+    http_req_failed...................: 0.00%  0 out of 3559
+    http_reqs.........................: 3559   14.983522/s
+
+    EXECUTION
+    iteration_duration................: avg=9.33s    min=3.19s   med=9.79s    max=15.86s   p(90)=12.81s   p(95)=13.59s   p(99)=14.83s 
+    iterations........................: 1029   4.332128/s
+    vus...............................: 0      min=0         max=120
+    vus_max...........................: 120    min=120       max=120
+
+    NETWORK
+    data_received.....................: 45 MB  189 kB/s
+    data_sent.........................: 1.7 MB 7.0 kB/s
+
+
+
+
+time="2026-12-11T03:41:31+08:00" level=error msg="thresholds on metrics 'http_req_duration{endpoint:report_submit}' have been crossed"
+
+Reports: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\reports\local-spike-report.html and local-spike-summary.json

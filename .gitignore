@@ -11,3 +11,6 @@ node_modules/
 .env.test
 firetrack-api-tests/.env
 /blackbox-report/
+
+# k6 performance tests: never commit secrets
+performance-tests/.env
