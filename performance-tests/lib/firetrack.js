@@ -5,6 +5,7 @@
 // firetrack-api-tests/.env, which is gitignored). Nothing secret lives in these scripts.
 import http from 'k6/http';
 import { check, fail, sleep } from 'k6';
+import { Counter } from 'k6/metrics';
 
 export const TARGET = (__ENV.TARGET || 'local').toLowerCase();
 if (TARGET !== 'local' && TARGET !== 'production') fail(`TARGET must be local or production, got "${TARGET}"`);
@@ -28,7 +29,11 @@ export const ENDPOINTS = [
 export function thresholds(extraEndpoints = []) {
   const t = {
     http_req_duration: ['p(95)<2000', 'p(99)<3000'],
-    http_req_failed: ['rate<0.01'],
+    http_req_failed: TARGET === 'production'
+      // Safety stop on production: abort if over 10% fail (e.g. the Vercel firewall starts
+      // blocking). The pass/fail criterion stays rate<0.01.
+      ? ['rate<0.01', { threshold: 'rate<0.10', abortOnFail: true, delayAbortEval: '20s' }]
+      : ['rate<0.01'],
     checks: ['rate>0.99'],
   };
   // One entry per endpoint so the summary reports each endpoint's own timings.
@@ -44,11 +49,16 @@ export const summaryTrendStats = ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 
 const think = (min = 1, max = 3) => sleep(min + Math.random() * (max - min));
 const auth = (token) => ({ Authorization: `Bearer ${token}` });
 
+// Responses the Vercel firewall answered itself (it adds an x-vercel-mitigated header).
+const firewallBlocked = new Counter('vercel_firewall_blocked');
+
 function getJson(path, token, endpoint, name) {
-  return http.get(`${BASE_URL}${path}`, {
+  const res = http.get(`${BASE_URL}${path}`, {
     headers: auth(token),
     tags: { endpoint, name: name || `GET ${path}` },
   });
+  if (res.headers['X-Vercel-Mitigated']) firewallBlocked.add(1, { endpoint });
+  return res;
 }
 
 function body(res) {

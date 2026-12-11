@@ -1,0 +1,339 @@
+﻿
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\spike.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 4m20s max duration (incl. graceful stop):
+              * spike: Up to 100 looping VUs for 3m50s over 7 stages (gracefulRampDown: 30s, exec: journey, gracefulStop: 30s)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<2000' p(95)=715.9ms
+    ✓ 'p(99)<3000' p(99)=853.11ms
+
+      {endpoint:analytics}
+      ✓ 'p(95)<2000' p(95)=559.07ms
+
+      {endpoint:auth_me}
+      ✓ 'p(95)<2000' p(95)=368.17ms
+
+      {endpoint:duty}
+      ✓ 'p(95)<2000' p(95)=386.64ms
+
+      {endpoint:monitoring_board}
+      ✓ 'p(95)<2000' p(95)=436.21ms
+
+      {endpoint:notifications}
+      ✓ 'p(95)<2000' p(95)=460.26ms
+
+      {endpoint:report_detail}
+      ✓ 'p(95)<2000' p(95)=547.76ms
+
+      {endpoint:reports_list}
+      ✓ 'p(95)<2000' p(95)=841.16ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+    ✓ 'rate<0.10' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7070    29.759836/s
+    checks_succeeded...: 100.00% 7070 out of 7070
+    checks_failed......: 0.00%   0 out of 7070
+
+    ✓ me: status 200
+    ✓ me: returns the user
+    ✓ reports list: status 200
+    ✓ reports list: has a reports array
+    ✓ report detail: status 200
+    ✓ report detail: has the requested report
+    ✓ notifications: status 200
+    ✓ notifications: has a notifications array
+    ✓ duty: status 200
+    ✓ duty: has a duty status
+    ✓ analytics: status 200
+    ✓ analytics: has KPIs and charts
+    ✓ monitoring board: status 200
+    ✓ monitoring board: 13 municipalities
+
+    HTTP
+    http_req_duration.................: avg=332.66ms min=138.02ms med=319.97ms max=1.5s     p(90)=496.1ms  p(95)=715.9ms  p(99)=853.11ms
+      { endpoint:analytics }..........: avg=367.04ms min=204.88ms med=378.79ms max=764.57ms p(90)=480.36ms p(95)=559.07ms p(99)=674.62ms
+      { endpoint:auth_me }............: avg=251.07ms min=138.02ms med=292.59ms max=630.88ms p(90)=335.14ms p(95)=368.17ms p(99)=433.49ms
+      { endpoint:duty }...............: avg=265.21ms min=149.18ms med=303ms    max=648.64ms p(90)=340.56ms p(95)=386.64ms p(99)=488ms   
+      { endpoint:monitoring_board }...: avg=290.44ms min=162.9ms  med=319.59ms max=630.72ms p(90)=393.41ms p(95)=436.21ms p(99)=532.08ms
+      { endpoint:notifications }......: avg=289.74ms min=151.75ms med=315.41ms max=819.77ms p(90)=405.35ms p(95)=460.26ms p(99)=603.36ms
+      { endpoint:report_detail }......: avg=324.59ms min=162.35ms med=328.93ms max=876.35ms p(90)=460.75ms p(95)=547.76ms p(99)=743.76ms
+      { endpoint:reports_list }.......: avg=446.65ms min=163.84ms med=363.13ms max=1.5s     p(90)=761.16ms p(95)=841.16ms p(99)=1.03s   
+      { expected_response:true }......: avg=332.66ms min=138.02ms med=319.97ms max=1.5s     p(90)=496.1ms  p(95)=715.9ms  p(99)=853.11ms
+    http_req_failed...................: 0.00%  0 out of 3539
+    http_reqs.........................: 3539   14.896755/s
+
+    EXECUTION
+    iteration_duration................: avg=10.78s   min=5.83s    med=10.76s   max=16.47s   p(90)=12.96s   p(95)=13.63s   p(99)=14.88s  
+    iterations........................: 766    3.224333/s
+    vus...............................: 1      min=0         max=100
+    vus_max...........................: 100    min=100       max=100
+
+    NETWORK
+    data_received.....................: 87 MB  364 kB/s
+    data_sent.........................: 605 kB 2.5 kB/s
+
+
+
+
+
+Reports: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\reports\production-spike-report.html and production-spike-summary.json
