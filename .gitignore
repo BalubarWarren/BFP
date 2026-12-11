@@ -14,3 +14,7 @@ firetrack-api-tests/.env
 
 # k6 performance tests: never commit secrets
 performance-tests/.env
+
+# Checkly monitoring: never commit secrets or pulled raw data with tokens
+checkly/.env
+checkly/.checkly/

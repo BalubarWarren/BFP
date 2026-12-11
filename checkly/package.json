@@ -1,0 +1,15 @@
+{
+  "name": "firetrack-checkly",
+  "private": true,
+  "description": "Checkly synthetic monitoring for FireTrack (ISO/IEC 25010 Reliability)",
+  "scripts": {
+    "test": "checkly test --record",
+    "deploy": "checkly deploy"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "checkly": "^10.10.0",
+    "jiti": "^2.4.2",
+    "typescript": "^5.8.3"
+  }
+}
