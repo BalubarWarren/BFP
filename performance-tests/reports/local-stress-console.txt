@@ -8,7 +8,7 @@
 
      execution: local
         script: C:\Users\balub\OneDrive\Documents\BFP\performance-tests\stress.js
- web dashboard: http://127.0.0.1:5665
+ web dashboard: http://[ip]
         output: -
 
      scenarios: (100.00%) 1 scenario, 150 max VUs, 13m30s max duration (incl. graceful stop):

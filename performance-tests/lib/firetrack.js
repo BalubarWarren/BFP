@@ -52,12 +52,22 @@ const auth = (token) => ({ Authorization: `Bearer ${token}` });
 // Responses the Vercel firewall answered itself (it adds an x-vercel-mitigated header).
 const firewallBlocked = new Counter('vercel_firewall_blocked');
 
+// Optional hooks a test can register: one adds extra tags to each request (e.g. the load
+// step it belongs to), the other sees each response (e.g. to stop on a firewall block).
+// Tests that don't register them behave exactly as before.
+let requestTagsHook = null;
+let responseHook = null;
+export function setRequestTagsHook(fn) { requestTagsHook = fn; }
+export function setResponseHook(fn) { responseHook = fn; }
+
 function getJson(path, token, endpoint, name) {
+  const extra = requestTagsHook ? requestTagsHook() : {};
   const res = http.get(`${BASE_URL}${path}`, {
     headers: auth(token),
-    tags: { endpoint, name: name || `GET ${path}` },
+    tags: { ...extra, endpoint, name: name || `GET ${path}` },
   });
   if (res.headers['X-Vercel-Mitigated']) firewallBlocked.add(1, { endpoint });
+  if (responseHook) responseHook(res, endpoint);
   return res;
 }
 

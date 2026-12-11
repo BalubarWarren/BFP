@@ -5,6 +5,13 @@
 .EXAMPLE
   .\run.ps1 -Test smoke -Target local
   .\run.ps1 -Test load  -Target production
+  .\run.ps1 -Test scalability -Target local
+  .\run.ps1 -Test scalability -Target production -Steps 10,25,50
+  .\run.ps1 -Test breakpoint -Target local
+
+  Scalability levels above 50 users on production need -ConfirmProduction (owner approval per level).
+  The breakpoint test runs on local only.
+  Scalability and breakpoint runs also save every request to <name>-results.json (k6 --out json).
 
   Stress and spike tests refuse to run against production unless -ConfirmProduction is given
   (only after the project owner has approved it: Vercel Hobby plan and database usage limits).
@@ -13,8 +20,9 @@
   On local runs, the app's and database's CPU and memory are sampled every 5 s into a CSV.
 #>
 param(
-  [Parameter(Mandatory)][ValidateSet('smoke', 'load', 'stress', 'spike')][string]$Test,
+  [Parameter(Mandatory)][ValidateSet('smoke', 'load', 'stress', 'spike', 'scalability', 'breakpoint')][string]$Test,
   [Parameter(Mandatory)][ValidateSet('local', 'production')][string]$Target,
+  [int[]]$Steps,
   [switch]$ConfirmProduction
 )
 
@@ -23,6 +31,16 @@ $here = $PSScriptRoot
 
 if ($Target -eq 'production' -and $Test -in @('stress', 'spike') -and -not $ConfirmProduction) {
   throw "The $Test test against production needs the owner's approval first. Re-run with -ConfirmProduction once approved."
+}
+if ($Target -eq 'production' -and $Test -eq 'breakpoint') {
+  throw 'The breakpoint test runs only against the local environment.'
+}
+if ($Test -eq 'scalability') {
+  $levels = if ($Steps) { $Steps } else { @(10, 25, 50, 100, 150) }
+  if ($Target -eq 'production' -and ($levels | Where-Object { $_ -gt 50 }) -and -not $ConfirmProduction) {
+    throw "Production levels above 50 users ($($levels -join ', ')) need the owner's approval first. Re-run with -ConfirmProduction once approved."
+  }
+  $env:STEPS = $levels -join ','
 }
 
 # Load the test-account variables (KEY=VALUE lines) into this process's environment.
@@ -39,6 +57,10 @@ if (-not (Test-Path $k6)) { throw 'k6 is not installed. Run: winget install k6 -
 $reports = Join-Path $here 'reports'
 New-Item -ItemType Directory -Force $reports | Out-Null
 $name = "$Target-$Test"
+if ($Test -eq 'scalability' -and $Steps) { $name += '-' + ($Steps -join '-') }
+$script = switch ($Test) { 'scalability' { 'scalability-test.js' } 'breakpoint' { 'breakpoint-test.js' } default { "$Test.js" } }
+$outArgs = @()
+if ($Test -in @('scalability', 'breakpoint')) { $outArgs = @('--out', "json=$(Join-Path $reports "$name-results.json")") }
 
 $env:TARGET = $Target
 $env:K6_WEB_DASHBOARD = 'true'
@@ -76,7 +98,7 @@ if ($Target -eq 'local') {
 try {
   # k6 writes progress and warnings to stderr; that is not a failure.
   $ErrorActionPreference = 'Continue'
-  & $k6 run --summary-export (Join-Path $reports "$name-summary.json") (Join-Path $here "$Test.js")
+  & $k6 run --summary-export (Join-Path $reports "$name-summary.json") @outArgs (Join-Path $here $script)
   $exit = $LASTEXITCODE
 } finally {
   if ($monitor) { Stop-Job $monitor; Remove-Job $monitor }
@@ -90,5 +112,5 @@ if (Test-Path $summary) {
   [IO.File]::WriteAllText($summary, $text)
 }
 
-Write-Host "`nReports: $reports\$name-report.html and $name-summary.json"
+Write-Host "`nReports: $reports\$name-report.html, $name-summary.json$(if ($outArgs) { ", $name-results.json" })"
 exit $exit

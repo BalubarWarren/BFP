@@ -1,0 +1,325 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "analytics: status 200": {
+                "name": "analytics: status 200",
+                "path": "::analytics: status 200",
+                "id": "e146a0f8449d8545ff9c5f8833bdc188",
+                "passes": 2474,
+                "fails": 0
+            },
+            "analytics: has KPIs and charts": {
+                "passes": 2474,
+                "fails": 0,
+                "name": "analytics: has KPIs and charts",
+                "path": "::analytics: has KPIs and charts",
+                "id": "09cfa524cb733920047f6b08fd018946"
+            },
+            "me: status 200": {
+                "name": "me: status 200",
+                "path": "::me: status 200",
+                "id": "947419e54ba5a3e9177d2f3b2b515aaa",
+                "passes": 2499,
+                "fails": 0
+            },
+            "me: returns the user": {
+                "passes": 2499,
+                "fails": 0,
+                "name": "me: returns the user",
+                "path": "::me: returns the user",
+                "id": "61886993af1f2f8f434982e9b1e67fe5"
+            },
+            "reports list: status 200": {
+                "path": "::reports list: status 200",
+                "id": "1aef45c42364573da16b0bf01454cc0e",
+                "passes": 4973,
+                "fails": 0,
+                "name": "reports list: status 200"
+            },
+            "reports list: has a reports array": {
+                "fails": 0,
+                "name": "reports list: has a reports array",
+                "path": "::reports list: has a reports array",
+                "id": "78dab57c249c88595a4dd1121badf188",
+                "passes": 4973
+            },
+            "report detail: status 200": {
+                "name": "report detail: status 200",
+                "path": "::report detail: status 200",
+                "id": "78910c50c5b9819e9b6383d0f8059292",
+                "passes": 4973,
+                "fails": 0
+            },
+            "report detail: has the requested report": {
+                "name": "report detail: has the requested report",
+                "path": "::report detail: has the requested report",
+                "id": "2911bfb49f7b24fb0213bee52ba874ca",
+                "passes": 4973,
+                "fails": 0
+            },
+            "monitoring board: status 200": {
+                "name": "monitoring board: status 200",
+                "path": "::monitoring board: status 200",
+                "id": "c74c3c0a95270d2e5a4f2aded58683bb",
+                "passes": 496,
+                "fails": 0
+            },
+            "monitoring board: 13 municipalities": {
+                "fails": 0,
+                "name": "monitoring board: 13 municipalities",
+                "path": "::monitoring board: 13 municipalities",
+                "id": "cec7b05f1f13268ea720057a12dfa080",
+                "passes": 496
+            },
+            "notifications: status 200": {
+                "id": "02d7f80c656bcb3ab66baaf9a0cb3afb",
+                "passes": 4973,
+                "fails": 0,
+                "name": "notifications: status 200",
+                "path": "::notifications: status 200"
+            },
+            "notifications: has a notifications array": {
+                "path": "::notifications: has a notifications array",
+                "id": "623d877fa6510048574567d5bc63b615",
+                "passes": 4973,
+                "fails": 0,
+                "name": "notifications: has a notifications array"
+            },
+            "duty: status 200": {
+                "name": "duty: status 200",
+                "path": "::duty: status 200",
+                "id": "d0df598601619a18d8e6227e0887acc8",
+                "passes": 2499,
+                "fails": 0
+            },
+            "duty: has a duty status": {
+                "name": "duty: has a duty status",
+                "path": "::duty: has a duty status",
+                "id": "72e9a01b4a55d49be9140fdc5a076868",
+                "passes": 2499,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_duration{step:150VU}": {
+            "avg": 354.94133600454455,
+            "min": 139.9032,
+            "med": 279.8922,
+            "max": 1970.7936,
+            "p(90)": 661.1610400000002,
+            "p(95)": 820.75184,
+            "p(99)": 1190.624656,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_failed{step:100VU}": {
+            "passes": 0,
+            "fails": 7891,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 150
+        },
+        "http_req_waiting": {
+            "avg": 309.6313255253134,
+            "min": 138.6125,
+            "med": 244.8366,
+            "max": 3950.5181,
+            "p(90)": 528.5942,
+            "p(95)": 692.5761,
+            "p(99)": 1036.3846599999986
+        },
+        "vus_max": {
+            "value": 150,
+            "min": 150,
+            "max": 150
+        },
+        "data_received": {
+            "count": 553876703,
+            "rate": 1201542.7605852082
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "avg": 0.4466662443755191,
+            "min": 0,
+            "med": 0,
+            "max": 173.5136,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.23535315189375758,
+            "min": 0,
+            "med": 0,
+            "max": 27.8548,
+            "p(90)": 0.5659,
+            "p(95)": 0.6379,
+            "p(99)": 0.990669999999999
+        },
+        "http_req_receiving": {
+            "p(95)": 107.7217,
+            "p(99)": 191.48799999999483,
+            "avg": 14.496095334410967,
+            "min": 0,
+            "med": 0,
+            "max": 551.2787,
+            "p(90)": 53.1295
+        },
+        "iterations": {
+            "count": 4973,
+            "rate": 10.7880907718739
+        },
+        "http_req_blocked": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.7223920842252413,
+            "min": 0,
+            "med": 0,
+            "max": 318.7812
+        },
+        "http_req_duration{step:100VU}": {
+            "med": 246.0879,
+            "max": 1269.9792,
+            "p(90)": 431.1146,
+            "p(95)": 523.2102,
+            "p(99)": 774.7258600000001,
+            "avg": 282.8718770751493,
+            "min": 139.6938,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_failed{step:150VU}": {
+            "passes": 0,
+            "fails": 11443,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs{step:100VU}": {
+            "count": 7891,
+            "rate": 17.11820315319866,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "http_reqs": {
+            "count": 22891,
+            "rate": 49.658191405382155
+        },
+        "http_req_failed": {
+            "fails": 22891,
+            "passes": 0,
+            "value": 0
+        },
+        "http_reqs{step:150VU}": {
+            "count": 11443,
+            "rate": 24.823672371315713,
+            "thresholds": {
+                "count>=0": false
+            }
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 146.1254,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.26849636975230445,
+            "min": 0
+        },
+        "checks": {
+            "passes": 45774,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "p(95)": 13568.899559999998,
+            "p(99)": 14744.866095999996,
+            "avg": 10715.253965393113,
+            "min": 5685.8912,
+            "med": 10693.9547,
+            "max": 16512.3685,
+            "p(90)": 12946.80244
+        },
+        "http_req_duration": {
+            "p(95)": 744.99135,
+            "p(99)": 1082.1583199999986,
+            "avg": 324.3627740116202,
+            "min": 138.6125,
+            "med": 261.1149,
+            "max": 3950.8256,
+            "p(90)": 565.095
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 324.3627740116202,
+            "min": 138.6125,
+            "med": 261.1149,
+            "max": 3950.8256,
+            "p(90)": 565.095,
+            "p(95)": 744.99135,
+            "p(99)": 1082.1583199999986
+        },
+        "data_sent": {
+            "count": 2502105,
+            "rate": 5427.8978203819715
+        }
+    },
+    "setup_data": {
+        "levels": [
+            100,
+            150
+        ],
+        "windows": [
+            {
+                "name": "100VU",
+                "to": 210,
+                "from": 30
+            },
+            {
+                "from": 240,
+                "name": "150VU",
+                "to": 420
+            }
+        ],
+        "accounts": {
+            "MCI": {
+                "municipalityId": 10,
+                "role": "MUNICIPAL_CHIEF_IIS",
+                "token": "[REDACTED-JWT]",
+                "id": 20
+            },
+            "MFM": {
+                "municipalityId": 10,
+                "role": "MUNICIPAL_FIRE_MARSHAL",
+                "token": "[REDACTED-JWT]",
+                "id": 21
+            },
+            "PCI": {
+                "token": "[REDACTED-JWT]",
+                "id": 18,
+                "municipalityId": null,
+                "role": "PROVINCIAL_CHIEF_IIS"
+            },
+            "INV": {
+                "id": 13,
+                "municipalityId": 10,
+                "role": "INVESTIGATOR",
+                "token": "[REDACTED-JWT]"
+            }
+        }
+    }
+}
