@@ -7,6 +7,7 @@ import Header from '../../components/common/Header';
 import { ToastProvider } from '../../components/common/ToastProvider';
 import SessionManager from '../../components/common/SessionManager';
 import { requestSessionFromOtherTabs, redirectToLogin } from '../../lib/session';
+import '../../lib/ignore-requests-after-sign-out';
 import { ROLE_HOME_PATH, isRouteAllowedForRole } from '../../lib/constants';
 
 const SIDEBAR_COLLAPSED_KEY = 'firetrack.sidebarCollapsed';
