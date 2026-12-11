@@ -45,9 +45,12 @@ export default function LoginForm({
   return (
     <div className="grid min-h-screen bg-white lg:grid-cols-2 dark:bg-gray-950">
       {/* Brand panel (desktop) */}
+      {/* The two Home links don't prefetch "/": signing in right after the page loads left that
+          prefetch unfinished, and Firefox reports a cancelled prefetch as a console error
+          ("Failed to fetch RSC payload"). Home still opens normally when clicked. */}
       <aside className="landing-hero relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex">
         <div className="absolute inset-x-0 top-0 h-1 hazard-trim" />
-        <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-white/90 hover:text-white">
+        <Link href="/" prefetch={false} className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-white/90 hover:text-white">
           <BFPCrest size={30} /> FIRETRACK
         </Link>
         <div className="max-w-md">
@@ -68,7 +71,7 @@ export default function LoginForm({
 
       {/* Form panel */}
       <main className="flex flex-col px-4 py-6 sm:px-8">
-        <Link href="/" className="inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-900">
+        <Link href="/" prefetch={false} className="inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-900">
           <ArrowLeft className="h-4 w-4" /> Home
         </Link>
       <div className="mx-auto my-auto w-full max-w-sm py-10">
