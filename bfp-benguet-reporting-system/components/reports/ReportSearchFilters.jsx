@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   EMPTY_REPORT_FILTERS,
@@ -14,6 +14,7 @@ import {
 export default function ReportSearchFilters({ filters, onChange, showStatus = true, className = '' }) {
   const advancedActive = !!(filters.incidentDate || filters.location || filters.classification || (showStatus && filters.status));
   const [showAdvanced, setShowAdvanced] = useState(advancedActive);
+  const id = useId(); // links each label to its box, for screen readers and tests
 
   const set = (key) => (e) => onChange({ ...filters, [key]: e.target.value });
   const clear = () => onChange({ ...EMPTY_REPORT_FILTERS, ...(showStatus ? {} : { status: filters.status }) });
@@ -23,10 +24,11 @@ export default function ReportSearchFilters({ filters, onChange, showStatus = tr
     <div className={`space-y-3 ${className}`}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
-          <label className="form-label">Search</label>
+          <label htmlFor={`${id}-query`} className="form-label">Search</label>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
+              id={`${id}-query`}
               type="text"
               className="form-input pl-9"
               placeholder="Reference #, report ID, or QR code link"
@@ -57,12 +59,13 @@ export default function ReportSearchFilters({ filters, onChange, showStatus = tr
       {showAdvanced && (
         <div className={`grid grid-cols-1 gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3 sm:grid-cols-2 ${showStatus ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           <div>
-            <label className="form-label text-xs">Incident Date</label>
-            <input type="date" className="form-input" value={filters.incidentDate} onChange={set('incidentDate')} />
+            <label htmlFor={`${id}-date`} className="form-label text-xs">Incident Date</label>
+            <input id={`${id}-date`} type="date" className="form-input" value={filters.incidentDate} onChange={set('incidentDate')} />
           </div>
           <div>
-            <label className="form-label text-xs">Incident Location</label>
+            <label htmlFor={`${id}-location`} className="form-label text-xs">Incident Location</label>
             <input
+              id={`${id}-location`}
               type="text"
               className="form-input"
               placeholder="Municipality, barangay or address"
@@ -71,8 +74,8 @@ export default function ReportSearchFilters({ filters, onChange, showStatus = tr
             />
           </div>
           <div>
-            <label className="form-label text-xs">Classification</label>
-            <select className="form-select" value={filters.classification} onChange={set('classification')}>
+            <label htmlFor={`${id}-classification`} className="form-label text-xs">Classification</label>
+            <select id={`${id}-classification`} className="form-select" value={filters.classification} onChange={set('classification')}>
               <option value="">All classifications</option>
               {CLASSIFICATION_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>{option.label}</option>
@@ -81,8 +84,8 @@ export default function ReportSearchFilters({ filters, onChange, showStatus = tr
           </div>
           {showStatus && (
             <div>
-              <label className="form-label text-xs">Report Status</label>
-              <select className="form-select" value={filters.status} onChange={set('status')}>
+              <label htmlFor={`${id}-status`} className="form-label text-xs">Report Status</label>
+              <select id={`${id}-status`} className="form-select" value={filters.status} onChange={set('status')}>
                 <option value="">All statuses</option>
                 {STATUS_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>

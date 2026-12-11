@@ -1,0 +1,9 @@
+export { BasePage } from './BasePage';
+export { LoginPage } from './LoginPage';
+export { DashboardPage } from './DashboardPage';
+export { ReportFilters } from './ReportFilters';
+export { ReportsPage } from './ReportsPage';
+export { ReportDetailPage } from './ReportDetailPage';
+export { SpotReportPage } from './SpotReportPage';
+export { ReviewPage } from './ReviewPage';
+export { ArchivePage } from './ArchivePage';

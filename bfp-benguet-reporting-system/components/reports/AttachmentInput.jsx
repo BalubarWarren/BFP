@@ -55,6 +55,7 @@ const AttachmentInput = forwardRef(function AttachmentInput(
       <input
         ref={fileInputRef}
         type="file"
+        aria-label={label}
         multiple
         accept={ACCEPT_ATTR}
         onChange={onChange}

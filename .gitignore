@@ -18,3 +18,6 @@ performance-tests/.env
 # Checkly monitoring: never commit secrets or pulled raw data with tokens
 checkly/.env
 checkly/.checkly/
+
+# Playwright regression suite: local logins
+tests/regression/.env

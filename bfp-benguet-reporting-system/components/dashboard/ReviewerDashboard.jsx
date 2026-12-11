@@ -261,7 +261,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
                     </thead>
                     <tbody>
                       {filteredIncoming.map((report, index) => (
-                        <tr key={report.id} className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
+                        <tr key={report.id} data-testid="report-row" className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
                           <td className="font-semibold">{report.reportType}</td>
                           <td>{report.incident?.referenceNumber || '-'}</td>
                           <td>{report.submittedBy?.name}</td>
@@ -304,7 +304,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
                     </thead>
                     <tbody>
                       {filteredOutgoing.map((report, index) => (
-                        <tr key={report.id} className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
+                        <tr key={report.id} data-testid="report-row" className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
                           <td className="font-semibold">{report.reportType}</td>
                           <td>{report.incident?.referenceNumber || '-'}</td>
                           <td>{report.municipality?.name}</td>

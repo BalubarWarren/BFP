@@ -225,7 +225,7 @@ export default function ProvincialReportsPage() {
                   </thead>
                   <tbody>
                     {filteredIncoming.map((report, index) => (
-                      <tr key={report.id} className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
+                      <tr key={report.id} data-testid="report-row" className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
                         <td className="font-semibold">{report.municipality?.name}</td>
                         <td>{report.reportType}</td>
                         <td>{report.incident?.referenceNumber || '-'}</td>
@@ -274,7 +274,7 @@ export default function ProvincialReportsPage() {
                   </thead>
                   <tbody>
                     {filteredReviewed.map((report, index) => (
-                      <tr key={report.id} className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
+                      <tr key={report.id} data-testid="report-row" className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
                         <td className="font-semibold">{report.municipality?.name}</td>
                         <td>{report.reportType}</td>
                         <td>{report.incident?.referenceNumber || '-'}</td>

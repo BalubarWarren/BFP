@@ -192,7 +192,7 @@ export default function SpotInvestigationForm() {
         <PageHeader icon={Search} eyebrow="Investigation Report" title="Spot Investigation Report" description="On-site preliminary investigation of a fire incident." border={false} />
       </div>
 
-      {error && <div className="alert alert-error mb-4">{error}</div>}
+      {error && <div role="alert" className="alert alert-error mb-4">{error}</div>}
       {success && <div className="alert alert-success mb-4">{success}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-6">

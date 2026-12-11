@@ -289,6 +289,7 @@ export default function MunicipalReportsPage() {
                 {filteredReports.map((report, index) => (
                   <tr
                     key={report.id}
+                    data-testid="report-row"
                     className="row-fade-in hover:bg-gray-50"
                     style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}
                   >

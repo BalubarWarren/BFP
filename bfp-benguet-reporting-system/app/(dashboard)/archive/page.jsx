@@ -247,7 +247,7 @@ export default function ArchivePage() {
               </thead>
               <tbody>
                 {filteredReports.map((report, index) => (
-                  <tr key={report.id} className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
+                  <tr key={report.id} data-testid="report-row" className="row-fade-in" style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}>
                     <td className="font-semibold whitespace-nowrap">{report.incident?.referenceNumber || '-'}</td>
                     <td>{formatReportType(report.reportType)}</td>
                     <td>{report.municipality?.name || '-'}</td>
