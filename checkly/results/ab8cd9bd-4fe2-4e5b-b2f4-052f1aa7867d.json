@@ -1,0 +1,14 @@
+{
+ "check": {
+  "id": "ab8cd9bd-4fe2-4e5b-b2f4-052f1aa7867d",
+  "name": "Browser - Landing page",
+  "checkType": "BROWSER",
+  "frequency": 120,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:36:47.220Z",
+ "results": []
+}

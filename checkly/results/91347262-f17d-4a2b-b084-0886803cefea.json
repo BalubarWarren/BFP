@@ -1,0 +1,35 @@
+{
+ "check": {
+  "id": "91347262-f17d-4a2b-b084-0886803cefea",
+  "name": "API - Report list without login is refused (401)",
+  "checkType": "API",
+  "frequency": 15,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:36:03.874Z",
+ "results": [
+  {
+   "id": "01a2654c-981f-772a-b0aa-8a789284e181",
+   "checkId": "91347262-f17d-4a2b-b084-0886803cefea",
+   "name": "API - Report list without login is refused (401)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:30:48.395Z",
+   "stoppedAt": "2026-12-11T13:30:49.325Z",
+   "created_at": "2026-12-11T13:30:52.000Z",
+   "responseTime": 929,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a2654c-980d-73ad-9338-37e05ab67b43",
+   "isCancelled": false,
+   "statusCode": 401,
+   "errorMessage": null
+  }
+ ]
+}

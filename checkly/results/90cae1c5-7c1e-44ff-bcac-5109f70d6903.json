@@ -1,0 +1,14 @@
+{
+ "check": {
+  "id": "90cae1c5-7c1e-44ff-bcac-5109f70d6903",
+  "name": "Browser - Login, dashboard, reports list, logout",
+  "checkType": "BROWSER",
+  "frequency": 120,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:36:36.593Z",
+ "results": []
+}

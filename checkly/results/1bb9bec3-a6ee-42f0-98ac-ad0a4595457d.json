@@ -1,0 +1,14 @@
+{
+ "check": {
+  "id": "1bb9bec3-a6ee-42f0-98ac-ad0a4595457d",
+  "name": "Browser - Wrong password shows a friendly error",
+  "checkType": "BROWSER",
+  "frequency": 360,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:37:00.910Z",
+ "results": []
+}

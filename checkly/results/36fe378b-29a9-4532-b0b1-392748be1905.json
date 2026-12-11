@@ -1,0 +1,55 @@
+{
+ "check": {
+  "id": "36fe378b-29a9-4532-b0b1-392748be1905",
+  "name": "Uptime - Login page (/login)",
+  "checkType": "URL",
+  "frequency": 5,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:36:25.676Z",
+ "results": [
+  {
+   "id": "01a2654c-23a2-7789-ad8f-bad87034c143",
+   "checkId": "36fe378b-29a9-4532-b0b1-392748be1905",
+   "name": "Uptime - Login page (/login)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:30:18.550Z",
+   "stoppedAt": "2026-12-11T13:30:18.754Z",
+   "created_at": "2026-12-11T13:30:22.000Z",
+   "responseTime": 204,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a2654c-237a-7364-b6e4-f07a790b36d4",
+   "isCancelled": false,
+   "statusCode": 200,
+   "errorMessage": null
+  },
+  {
+   "id": "01a26550-bb8c-73bd-9763-f4bf6a5003f3",
+   "checkId": "36fe378b-29a9-4532-b0b1-392748be1905",
+   "name": "Uptime - Login page (/login)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:35:19.590Z",
+   "stoppedAt": "2026-12-11T13:35:19.731Z",
+   "created_at": "2026-12-11T13:35:23.000Z",
+   "responseTime": 141,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a26550-bb1c-70ab-8345-071f636123d5",
+   "isCancelled": false,
+   "statusCode": 200,
+   "errorMessage": null
+  }
+ ]
+}

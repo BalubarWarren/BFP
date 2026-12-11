@@ -1,0 +1,35 @@
+{
+ "check": {
+  "id": "2c200dbb-c004-470e-9c2c-c695880ba7bf",
+  "name": "Uptime - Home page (/)",
+  "checkType": "URL",
+  "frequency": 5,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:36:14.472Z",
+ "results": [
+  {
+   "id": "01a2654e-11dc-718b-b868-79e228522e5e",
+   "checkId": "2c200dbb-c004-470e-9c2c-c695880ba7bf",
+   "name": "Uptime - Home page (/)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:32:25.140Z",
+   "stoppedAt": "2026-12-11T13:32:25.283Z",
+   "created_at": "2026-12-11T13:32:28.000Z",
+   "responseTime": 142,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a2654e-118b-75fa-855f-e486f604e5ec",
+   "isCancelled": false,
+   "statusCode": 200,
+   "errorMessage": null
+  }
+ ]
+}

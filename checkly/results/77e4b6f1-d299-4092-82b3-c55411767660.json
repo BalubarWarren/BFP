@@ -1,0 +1,35 @@
+{
+ "check": {
+  "id": "77e4b6f1-d299-4092-82b3-c55411767660",
+  "name": "API - Report list (GET /api/reports, logged in)",
+  "checkType": "API",
+  "frequency": 15,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:37:31.236Z",
+ "results": [
+  {
+   "id": "01a2654f-cc2a-74aa-bc6d-9de1d92df4d3",
+   "checkId": "77e4b6f1-d299-4092-82b3-c55411767660",
+   "name": "API - Report list (GET /api/reports, logged in)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:34:19.489Z",
+   "stoppedAt": "2026-12-11T13:34:19.957Z",
+   "created_at": "2026-12-11T13:34:24.000Z",
+   "responseTime": 464,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a2654f-cc12-7342-9988-836f78798cd6",
+   "isCancelled": false,
+   "statusCode": 200,
+   "errorMessage": null
+  }
+ ]
+}

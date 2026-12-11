@@ -1,0 +1,35 @@
+{
+ "check": {
+  "id": "93320f3e-35f6-45f9-8aaf-8a4835a8d752",
+  "name": "API - Profile (GET /api/auth/me, logged in)",
+  "checkType": "API",
+  "frequency": 15,
+  "locations": [
+   "ap-southeast-1",
+   "ap-southeast-2"
+  ]
+ },
+ "pulledAt": "2026-12-11T13:37:15.772Z",
+ "results": [
+  {
+   "id": "01a2654f-297e-732e-a1c1-55d7752f12c5",
+   "checkId": "93320f3e-35f6-45f9-8aaf-8a4835a8d752",
+   "name": "API - Profile (GET /api/auth/me, logged in)",
+   "runLocation": "ap-southeast-1",
+   "startedAt": "2026-12-11T13:33:38.252Z",
+   "stoppedAt": "2026-12-11T13:33:38.396Z",
+   "created_at": "2026-12-11T13:33:40.000Z",
+   "responseTime": 142,
+   "hasFailures": false,
+   "hasErrors": false,
+   "isDegraded": false,
+   "overMaxResponseTime": false,
+   "attempts": 1,
+   "resultType": "FINAL",
+   "sequenceId": "01a2654f-293d-7725-9249-681ff31bddbf",
+   "isCancelled": false,
+   "statusCode": 200,
+   "errorMessage": null
+  }
+ ]
+}
