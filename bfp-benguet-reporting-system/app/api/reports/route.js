@@ -734,6 +734,10 @@ export async function POST(request) {
       }
     }
 
+    // Completing the investigator's assignment is independent of the reviewer notifications below,
+    // so both run at the same time rather than one after the other. It never throws.
+    const assignmentDone = user.role === ROLES.INVESTIGATOR ? completeAssignment(user, reportType, report.id) : null;
+
     if (passedToId) {
       await notifyReportRecipients({
         report,
@@ -760,9 +764,7 @@ export async function POST(request) {
         }
     }
 
-    if (user.role === ROLES.INVESTIGATOR) {
-      await completeAssignment(user, reportType, report.id);
-    }
+    await assignmentDone;
 
     return NextResponse.json(
       {

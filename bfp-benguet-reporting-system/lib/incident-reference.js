@@ -12,16 +12,16 @@ export async function generateIncidentReference(year = manilaYear(), client = pr
   // Keyed on the reference number's own year prefix rather than a createdAt range, which was in
   // UTC and so disagreed with the (Manila) year printed on the number for 8 hours every New Year.
   const prefix = `BFP-BEN-${year}-`;
-  const incidentsThisYear = await client.incident.findMany({
-    where: { referenceNumber: { startsWith: prefix } },
-    select: { referenceNumber: true },
-  });
-
-  let sequence = 1;
-  for (const { referenceNumber } of incidentsThisYear) {
-    const n = parseInt(referenceNumber.slice(prefix.length), 10);
-    if (Number.isFinite(n) && n >= sequence) sequence = n + 1;
-  }
+  // The database finds the highest sequence itself. This used to load every reference number of
+  // the year into the app and loop over them, while holding the province-wide numbering lock, so
+  // each submission got slower as the year's incidents grew and every other submission waited on
+  // it. Numeric max, not string max: "1000" sorts before "999" as text.
+  const [{ max }] = await client.$queryRaw`
+    SELECT MAX(CAST(SUBSTRING("referenceNumber" FROM CHAR_LENGTH(${prefix}) + 1) AS INTEGER)) AS max
+    FROM "incidents"
+    WHERE "referenceNumber" LIKE ${`${prefix}%`}
+      AND SUBSTRING("referenceNumber" FROM CHAR_LENGTH(${prefix}) + 1) ~ '^[0-9]{1,9}$'`;
+  const sequence = (max ?? 0) + 1;
 
   return `BFP-BEN-${year}-${String(sequence).padStart(3, '0')}`;
 }
@@ -92,14 +92,9 @@ export async function createIncidentWithReference(data, { maxAttempts = 3, inclu
     try {
       return await prisma.$transaction(async (tx) => {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(${lockKey})`;
-        // Second, province-wide lock around numbering itself. The lock above only serializes
-        // submissions of the *same* incident, so two different fires filed in the same moment
-        // could still both read the same "last" reference number and collide — under load, often
-        // enough to exhaust the retries and fail one of the reports. Taken after the per-incident
-        // lock (always in this order), so it can't deadlock, and held only for the few
-        // milliseconds the insert takes.
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(${INCIDENT_NUMBERING_LOCK_KEY})`;
 
+        // The duplicate check only needs the per-incident lock above, so it runs before the
+        // province-wide lock is taken and no other submission waits on it.
         if (hasDistinguishingContent(data)) {
           const recentDuplicate = await tx.incident.findFirst({
             where: duplicateCheckWhere(data),
@@ -107,6 +102,14 @@ export async function createIncidentWithReference(data, { maxAttempts = 3, inclu
           });
           if (recentDuplicate) return recentDuplicate;
         }
+
+        // Second, province-wide lock around numbering itself. The lock above only serializes
+        // submissions of the *same* incident, so two different fires filed in the same moment
+        // could still both read the same "last" reference number and collide — under load, often
+        // enough to exhaust the retries and fail one of the reports. Taken after the per-incident
+        // lock (always in this order), so it can't deadlock, and held only for the numbering
+        // query and the insert.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(${INCIDENT_NUMBERING_LOCK_KEY})`;
 
         const referenceNumber = await generateIncidentReference(undefined, tx);
         return tx.incident.create({
