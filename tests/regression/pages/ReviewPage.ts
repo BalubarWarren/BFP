@@ -28,7 +28,9 @@ export class ReviewPage extends BasePage {
   async goto() {
     await this.page.goto(ROLES[this.role].review!.path);
     // Wait for the list itself (or its empty message) before searching or opening a report.
-    await expect(this.rows.first().or(this.page.getByText(/^No (pending )?reports/).first())).toBeVisible();
+    // A page with two lists (Provincial: incoming and reviewed) can show a row in one and the
+    // empty message in the other at the same time, so either one is enough.
+    await expect(this.rows.first().or(this.page.getByText(/^No (pending )?reports/).first()).first()).toBeVisible();
   }
 
   row(text: string) {
