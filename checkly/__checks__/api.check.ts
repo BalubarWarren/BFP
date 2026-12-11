@@ -53,6 +53,9 @@ new ApiCheck('api-reports-unauthenticated', {
   ...common,
   name: 'API - Report list without login is refused (401)',
   tags: ['api', 'fault-tolerance', 'security'],
+  // A 401 is the expected answer here; without this Checkly fails any 4xx response regardless of
+  // the assertions below (which still require exactly 401, < 2000 ms and an error field).
+  shouldFail: true,
   request: {
     method: 'GET',
     url: `${BASE_URL}/api/reports`,
