@@ -53,6 +53,19 @@ async function uploadWithRetry(supabase, storedName, buffer, contentType) {
   throw lastError;
 }
 
+// Same retry rule for asking Storage for a signed upload URL: a dropped connection here used to
+// fail the whole submission with "Could not prepare upload ...: fetch failed".
+async function signedUploadUrlWithRetry(supabase, storedName) {
+  let result;
+  for (let attempt = 1; attempt <= UPLOAD_RETRY_ATTEMPTS; attempt += 1) {
+    result = await supabase.storage.from(BUCKET).createSignedUploadUrl(storedName);
+    if (!result.error || !isRetryableUploadError(result.error) || attempt === UPLOAD_RETRY_ATTEMPTS) break;
+    console.warn(`[storage] signed upload URL attempt ${attempt} failed (${result.error.message}); retrying`);
+    await sleep(UPLOAD_RETRY_DELAY_MS * attempt);
+  }
+  return result;
+}
+
 // Validates files by their declared name/type/size — shared by the server-side upload below and
 // the signed direct-upload flow (createSignedUploads), where the bytes never pass through us.
 function assertValidAttachments(files) {
@@ -94,7 +107,7 @@ export async function createSignedUploads(files, folder) {
   return Promise.all(
     normalized.map(async (file) => {
       const storedName = storedNameFor(folder, file.name);
-      const { data, error } = await supabase.storage.from(BUCKET).createSignedUploadUrl(storedName);
+      const { data, error } = await signedUploadUrlWithRetry(supabase, storedName);
       if (error) throw new Error(`Could not prepare upload for "${file.name}": ${error.message}`);
       const { data: publicData } = supabase.storage.from(BUCKET).getPublicUrl(storedName);
       return {
