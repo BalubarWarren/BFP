@@ -31,6 +31,10 @@ const GOOGLE_IDENTITY_ORIGIN = 'https://accounts.google.com';
 // sonner is upgraded and toasts lose their styling (with a CSP error in the console), recompute it
 // from the string sonner passes to its insert-CSS function in node_modules/sonner/dist/index.mjs.
 const SONNER_CSS_HASH = "'sha256-Od9mHMH7x2G6QuoV3hsPkDCwIyqbg2DX3F5nLeCYQBc='";
+// sonner first adds its <style> element EMPTY and fills in the CSS right after. Browsers check the
+// empty element too and log a CSP error for it (Edge and Firefox alike), so the hash of an empty
+// stylesheet is allowed as well. An empty stylesheet applies no styles, so this opens nothing.
+const EMPTY_STYLE_HASH = "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='";
 
 const withSupabase =(directive) => directive + (SUPABASE_ORIGIN ? ` ${SUPABASE_ORIGIN}` : '');
 
@@ -40,8 +44,8 @@ export function buildCsp(nonce) {
     // 'unsafe-eval' in development only: `next dev` evaluates its hot-reload bundles as strings.
     `script-src 'self' 'nonce-${nonce}' ${PDFJS_CDN_ORIGIN} ${GOOGLE_IDENTITY_ORIGIN}` +
       (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
-    // <style> elements need the nonce, or must be sonner's toast CSS (see SONNER_CSS_HASH).
-    `style-src 'self' 'nonce-${nonce}' ${SONNER_CSS_HASH} ${GOOGLE_IDENTITY_ORIGIN}/gsi/style`,
+    // <style> elements need the nonce, or must be sonner's toast CSS (see SONNER_CSS_HASH and EMPTY_STYLE_HASH).
+    `style-src 'self' 'nonce-${nonce}' ${SONNER_CSS_HASH} ${EMPTY_STYLE_HASH} ${GOOGLE_IDENTITY_ORIGIN}/gsi/style`,
     // style="" attributes stay allowed: React style={...}, recharts, pdf.js and Google's button
     // all set them, and they cannot run code.
     "style-src-attr 'unsafe-inline'",
