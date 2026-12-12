@@ -10,6 +10,7 @@ import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { formatDateTime } from '../../lib/utils';
 import { NOTIFICATIONS_CHANGED_EVENT } from '../../lib/constants';
 import { lineText } from '../../lib/text-blast';
+import ModalCloseArea from '../common/ModalCloseArea';
 
 const ROLE_TITLES = {
   MUNICIPAL_FIRE_MARSHAL: 'Municipal Fire Marshal',
@@ -55,7 +56,7 @@ export default function TextBlastHistory({ mode = 'received' }) {
   }, [mode]);
 
   useEffect(() => {
-    load();
+    void load();
     // A blast just sent from this page (or received while it's open) shows up without a reload.
     window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, load);
     return () => window.removeEventListener(NOTIFICATIONS_CHANGED_EVENT, load);
@@ -133,8 +134,9 @@ export default function TextBlastHistory({ mode = 'received' }) {
 
       {viewing && (
         <Portal>
-          <div className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4" onClick={() => setViewing(null)}>
-            <div className="modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4">
+            <ModalCloseArea onClose={() => setViewing(null)} />
+            <div className="relative modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-center p-4 sm:p-6 border-b">
                 <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Text Blast</h2>
                 <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-600 text-2xl" aria-label="Close">&times;</button>

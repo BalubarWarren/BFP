@@ -30,7 +30,7 @@ export default function MyDutyStatus() {
       .catch(() => setData({ error: true }));
 
   useEffect(() => {
-    load();
+    void load();
   }, []);
 
   const save = async (body) => {

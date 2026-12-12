@@ -159,7 +159,9 @@ export async function saveAttachments(files, folder) {
 // saveAttachments could have produced) rather than an arbitrary client-supplied link.
 export function isStoredAttachmentUrl(url) {
   if (typeof url !== 'string' || !process.env.SUPABASE_URL) return false;
-  const prefix = `${process.env.SUPABASE_URL.replace(/\/+$/, '')}/storage/v1/object/public/${BUCKET}/`;
+  let base = process.env.SUPABASE_URL;
+  while (base.endsWith('/')) base = base.slice(0, -1);
+  const prefix = `${base}/storage/v1/object/public/${BUCKET}/`;
   return url.startsWith(prefix) && !url.slice(prefix.length).includes('..');
 }
 

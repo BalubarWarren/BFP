@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Eye, EyeOff, ArrowLeft, MailCheck, CheckCircle2 } from 'lucide-react';
 import { usePrivateField } from '../../hooks/usePrivateField';
+import { focusOnMount } from '../../lib/focus';
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -49,7 +50,7 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
 
   const handleSendCode = (e) => {
     e.preventDefault();
-    requestCode();
+    void requestCode();
   };
 
   const handleReset = async (e) => {
@@ -114,14 +115,14 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
             reset your password.
           </p>
           <div className="form-group">
-            <label className="form-label">Email Address</label>
-            <input
+            <label className="form-label" htmlFor="forgot-email-address">Email Address</label>
+            <input id="forgot-email-address"
               type="email"
               className="form-input"
               placeholder="your.email@bfp-benguet.gov.ph"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              autoFocus
+              ref={focusOnMount}
               required
             />
           </div>
@@ -142,8 +143,8 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">6-Digit Code</label>
-            <input
+            <label className="form-label" htmlFor="forgot-6-digit-code">6-Digit Code</label>
+            <input id="forgot-6-digit-code"
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
@@ -153,15 +154,15 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
               // non-digits are stripped below, which already keeps it to 6 digits.
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              autoFocus
+              ref={focusOnMount}
               required
             />
           </div>
 
           <div className="form-group">
-            <label className="form-label">New Password</label>
+            <label className="form-label" htmlFor="forgot-new-password">New Password</label>
             <div className="relative">
-              <input
+              <input id="forgot-new-password"
                 {...privateField}
                 className={`form-input pr-10 ${privateField.className}`}
                 placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
@@ -181,8 +182,8 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Confirm New Password</label>
-            <input
+            <label className="form-label" htmlFor="forgot-confirm-new-password">Confirm New Password</label>
+            <input id="forgot-confirm-new-password"
               {...privateField}
               className={`form-input ${privateField.className}`}
               placeholder="Type the new password again"
@@ -218,7 +219,7 @@ export default function ForgotPasswordForm({ initialEmail = '', onBack }) {
           <p className="text-sm text-gray-600 mb-6">
             Your password has been changed. Sign in with your new password.
           </p>
-          <button type="button" onClick={() => onBack(email)} className="btn btn-primary w-full" autoFocus>
+          <button type="button" onClick={() => onBack(email)} className="btn btn-primary w-full" ref={focusOnMount}>
             Back to Sign In
           </button>
         </div>

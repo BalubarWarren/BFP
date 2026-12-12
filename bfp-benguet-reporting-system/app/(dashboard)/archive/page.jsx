@@ -55,11 +55,11 @@ export default function ArchivePage() {
       setCurrentUser(null);
     }
 
-    fetchReports();
+    void fetchReports();
 
     // Same cadence as the other dashboards, skipped while the tab is hidden.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchReports({ silent: true });
+      if (document.visibilityState === 'visible') void fetchReports({ silent: true });
     }, 15000);
     const onFocus = () => fetchReports({ silent: true });
     window.addEventListener('focus', onFocus);
@@ -114,12 +114,12 @@ export default function ArchivePage() {
 
   const municipalities = useMemo(() => {
     const names = new Set(reports.map((r) => r.municipality?.name).filter(Boolean));
-    return [...names].sort();
+    return [...names].sort((a, b) => a.localeCompare(b));
   }, [reports]);
 
   const reportTypes = useMemo(() => {
     const types = new Set(reports.map((r) => r.reportType).filter(Boolean));
-    return [...types].sort();
+    return [...types].sort((a, b) => a.localeCompare(b));
   }, [reports]);
 
   const filteredReports = useMemo(
@@ -192,8 +192,8 @@ export default function ArchivePage() {
 
       <div className="flex flex-wrap gap-4">
         <div className="min-w-[12rem]">
-          <label className="form-label">Report Type</label>
-          <select className="form-input" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+          <label className="form-label" htmlFor="archive-filter-report-type">Report Type</label>
+          <select id="archive-filter-report-type" className="form-input" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
             <option value="">All types</option>
             {reportTypes.map((type) => (
               <option key={type} value={type}>{formatReportType(type)}</option>
@@ -202,8 +202,8 @@ export default function ArchivePage() {
         </div>
         {municipalities.length > 1 && (
           <div className="min-w-[12rem]">
-            <label className="form-label">Municipality</label>
-            <select className="form-input" value={municipalityFilter} onChange={(e) => setMunicipalityFilter(e.target.value)}>
+            <label className="form-label" htmlFor="archive-filter-municipality">Municipality</label>
+            <select id="archive-filter-municipality" className="form-input" value={municipalityFilter} onChange={(e) => setMunicipalityFilter(e.target.value)}>
               <option value="">All municipalities</option>
               {municipalities.map((name) => (
                 <option key={name} value={name}>{name}</option>

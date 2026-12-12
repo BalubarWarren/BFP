@@ -25,7 +25,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const action = searchParams.get('action');
     const cursor = searchParams.get('cursor');
-    const reportId = parseInt(searchParams.get('reportId'), 10);
+    const reportId = Number.parseInt(searchParams.get('reportId'), 10);
 
     // Ordering and the pagination cursor both key off `id` rather than `createdAt` — ids are
     // guaranteed unique and monotonically increasing, so a cursor built from one is unambiguous
@@ -37,7 +37,7 @@ export async function GET(request) {
       },
       orderBy: { id: 'desc' },
       take: PAGE_SIZE + 1,
-      ...(cursor && { cursor: { id: parseInt(cursor) }, skip: 1 }),
+      ...(cursor && { cursor: { id: Number.parseInt(cursor) }, skip: 1 }),
     });
 
     const hasMore = page.length > PAGE_SIZE;

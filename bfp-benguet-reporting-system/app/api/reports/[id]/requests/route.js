@@ -22,7 +22,7 @@ export async function GET(request, { params }) {
   const user = await getUserFromRequest(request);
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const report = await prisma.report.findUnique({ where: { id: parseInt(params.id, 10) } });
+  const report = await prisma.report.findUnique({ where: { id: Number.parseInt(params.id, 10) } });
   if (!report) return NextResponse.json({ error: 'Report not found' }, { status: 404 });
   if (!(await canUserViewReport(report, user))) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
@@ -38,7 +38,7 @@ export async function POST(request, { params }) {
     return NextResponse.json({ error: 'Only investigators can make this request.' }, { status: 403 });
   }
 
-  const report = await prisma.report.findUnique({ where: { id: parseInt(params.id, 10) } });
+  const report = await prisma.report.findUnique({ where: { id: Number.parseInt(params.id, 10) } });
   if (!report) return NextResponse.json({ error: 'Report not found' }, { status: 404 });
 
   const body = await request.json().catch(() => ({}));
@@ -88,7 +88,7 @@ export async function POST(request, { params }) {
       if (isFinallyApproved(report)) {
         return NextResponse.json({ error: 'This report already has final approval. Ask to reopen it first.' }, { status: 400 });
       }
-      const targetUserId = parseInt(body.targetUserId, 10);
+      const targetUserId = Number.parseInt(body.targetUserId, 10);
       const target = targetUserId
         ? await prisma.user.findUnique({ where: { id: targetUserId }, select: { id: true, name: true, role: true, isActive: true, municipalityId: true } })
         : null;

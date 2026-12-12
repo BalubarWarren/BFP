@@ -5,6 +5,7 @@ import axios from 'axios';
 import { ShieldAlert, UserX, Send, CheckCircle2, Mail, KeyRound, RefreshCw } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import Portal from '../common/Portal';
+import { focusOnMount } from '../../lib/focus';
 
 const NOTE_MAX_LENGTH = 300;
 
@@ -154,7 +155,7 @@ export default function GoogleAccountWarningModal({ warning, onClose, onUsePassw
   
           <div className="flex flex-wrap justify-end gap-3 border-t bg-gray-50 px-6 py-4 rounded-b-lg">
             {result ? (
-              <button type="button" onClick={onClose} className="btn btn-primary" autoFocus>
+              <button type="button" onClick={onClose} className="btn btn-primary" ref={focusOnMount}>
                 OK
               </button>
             ) : (

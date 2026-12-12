@@ -73,7 +73,7 @@ export default function ActivityLogPage() {
   const [viewTarget, setViewTarget] = useState(null);
 
   useEffect(() => {
-    fetchEntries();
+    void fetchEntries();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterAction]);
 
@@ -144,8 +144,8 @@ export default function ActivityLogPage() {
             <p className="text-sm text-gray-500">Loaded 50 at a time, most recent first.</p>
           </div>
           <div className="w-full md:w-64">
-            <label className="form-label">Action</label>
-            <select
+            <label className="form-label" htmlFor="activity-filter-action">Action</label>
+            <select id="activity-filter-action"
               className="form-select"
               value={filterAction}
               onChange={(e) => setFilterAction(e.target.value)}

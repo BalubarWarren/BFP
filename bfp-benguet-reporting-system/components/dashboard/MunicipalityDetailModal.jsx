@@ -11,6 +11,7 @@ import ReportQrButton from '../reports/ReportQrButton';
 import ReportDetailsModal from '../reports/ReportDetailsModal';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import Portal from '../common/Portal';
+import ModalCloseArea from '../common/ModalCloseArea';
 
 const CATEGORY_META = [
   { field: 'residential', key: 'RESIDENTIAL', label: 'Residential', icon: Home, bar: 'bg-blue-500', text: 'text-blue-800', chip: 'bg-blue-50' },
@@ -154,10 +155,10 @@ export default function MunicipalityDetailModal({ row, rank, municipalityCount, 
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center modal-overlay sm:items-center sm:p-4" onClick={onClose}>
+      <div className="fixed inset-0 z-50 flex items-end justify-center modal-overlay sm:items-center sm:p-4">
+        <ModalCloseArea onClose={onClose} />
         <div
-          className="modal-pop-in flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
-          onClick={(e) => e.stopPropagation()}
+          className="relative modal-pop-in flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
           role="dialog"
           aria-modal="true"
           aria-label={`${row?.municipality} incident information`}
@@ -424,13 +425,10 @@ export default function MunicipalityDetailModal({ row, rank, municipalityCount, 
         </div>
   
         {viewReport && (
-          // Its own clicks must not reach this popup's backdrop, which would close both.
-          <div onClick={(e) => e.stopPropagation()}>
-            <ReportDetailsModal
-              report={{ ...viewReport, municipality: { name: viewReport.municipality } }}
-              onClose={() => setViewReport(null)}
-            />
-          </div>
+          <ReportDetailsModal
+            report={{ ...viewReport, municipality: { name: viewReport.municipality } }}
+            onClose={() => setViewReport(null)}
+          />
         )}
       </div>
     </Portal>

@@ -42,7 +42,7 @@ export async function POST(request) {
     }
 
     // RBAC: Can only create for their own municipality
-    if (user.municipalityId !== parseInt(municipalityId)) {
+    if (user.municipalityId !== Number.parseInt(municipalityId)) {
       return NextResponse.json(
         { error: 'Forbidden' },
         { status: 403 }
@@ -53,7 +53,7 @@ export async function POST(request) {
     // investigator could attach a daily-report entry to any arbitrary report (including one
     // submitted by someone else, in another municipality), polluting the monitoring-board
     // aggregates that get attributed to that report.
-    const parsedReportId = parseInt(reportId);
+    const parsedReportId = Number.parseInt(reportId);
     const linkedReport = await prisma.report.findUnique({
       where: { id: parsedReportId },
       select: { submittedById: true, municipalityId: true },
@@ -69,17 +69,17 @@ export async function POST(request) {
     const entry = await prisma.dailyReportEntry.create({
       data: {
         reportId: parsedReportId,
-        municipalityId: parseInt(municipalityId),
+        municipalityId: Number.parseInt(municipalityId),
         reportDate: new Date(reportDate),
-        residentialCount: parseInt(residentialCount) || 0,
-        nonResidentialCount: parseInt(nonResidentialCount) || 0,
-        nonStructuralCount: parseInt(nonStructuralCount) || 0,
-        transportCount: parseInt(transportCount) || 0,
+        residentialCount: Number.parseInt(residentialCount) || 0,
+        nonResidentialCount: Number.parseInt(nonResidentialCount) || 0,
+        nonStructuralCount: Number.parseInt(nonStructuralCount) || 0,
+        transportCount: Number.parseInt(transportCount) || 0,
         totalCount:
-          (parseInt(residentialCount) || 0) +
-          (parseInt(nonResidentialCount) || 0) +
-          (parseInt(nonStructuralCount) || 0) +
-          (parseInt(transportCount) || 0),
+          (Number.parseInt(residentialCount) || 0) +
+          (Number.parseInt(nonResidentialCount) || 0) +
+          (Number.parseInt(nonStructuralCount) || 0) +
+          (Number.parseInt(transportCount) || 0),
         reportingOfficer,
       },
     });

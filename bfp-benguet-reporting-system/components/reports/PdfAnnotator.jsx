@@ -11,6 +11,7 @@ import {
   Popup,
 } from 'react-pdf-highlighter';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { focusOnMount } from '../../lib/focus';
 
 const PDFJS_VERSION = '4.10.38';
 const WORKER_SRC = `https://unpkg.com/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.min.mjs`;
@@ -21,7 +22,7 @@ function CommentComposer({ onSave, onCancel }) {
   return (
     <div className="w-72 rounded-lg border border-gray-200 bg-white p-3 shadow-xl">
       <textarea
-        autoFocus
+        ref={focusOnMount}
         rows={3}
         className="form-textarea w-full text-sm"
         placeholder="What needs to be corrected here?"
@@ -80,7 +81,7 @@ export default function PdfAnnotator({ attachmentUrl, attachmentName, reportId, 
   }, [attachmentUrl, reportId]);
 
   useEffect(() => {
-    fetchAnnotations();
+    void fetchAnnotations();
   }, [fetchAnnotations]);
 
   const saveAnnotation = async (position, content, comment, hideTipAndSelection) => {
@@ -92,7 +93,7 @@ export default function PdfAnnotator({ attachmentUrl, attachmentName, reportId, 
         { headers: { Authorization: `Bearer ${token}` } }
       );
       hideTipAndSelection();
-      fetchAnnotations();
+      void fetchAnnotations();
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to save annotation');
     }
@@ -104,7 +105,7 @@ export default function PdfAnnotator({ attachmentUrl, attachmentName, reportId, 
       await axios.delete(`/api/reports/${reportId}/annotations/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      fetchAnnotations();
+      void fetchAnnotations();
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to delete annotation');
     }

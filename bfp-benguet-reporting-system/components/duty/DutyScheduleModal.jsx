@@ -14,6 +14,7 @@ import {
   parseDutySchedule,
 } from '../../lib/duty';
 import Portal from '../common/Portal';
+import ModalCloseArea from '../common/ModalCloseArea';
 
 // The Fire Marshal sets one investigator's duty schedule (PUT /api/team/[id]/schedule): fixed
 // weekdays, a rotating shift, or none. The preview below uses the same lib/duty.js logic the
@@ -86,8 +87,9 @@ export default function DutyScheduleModal({ investigator, onClose, onSaved }) {
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4" onClick={saving ? undefined : onClose}>
-        <div className="modal-pop-in max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4">
+        <ModalCloseArea onClose={saving ? undefined : onClose} />
+        <div className="relative modal-pop-in max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white shadow-2xl">
           <div className="flex items-start justify-between gap-3 border-b p-4 sm:p-6">
             <div>
               <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-gray-900">

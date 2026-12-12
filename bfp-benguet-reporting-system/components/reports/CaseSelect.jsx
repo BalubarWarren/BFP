@@ -18,13 +18,13 @@ const caseLabel = (c) => {
 // final approval and that have no Final report yet are offered, so the new report is always tied
 // to its Spot report. Opened from the Spot report's "Start Progress/Final Report" button (the
 // incident is preselected), the case is locked and shown as a card instead of a dropdown.
-export default function CaseSelect({ value, onChange, reportType, locked = false, onCaseChange }) {
+export default function CaseSelect({ id, value, onChange, reportType, locked = false, onCaseChange }) {
   const [cases, setCases] = useState(null);
   const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       try {
         const res = await axios.get('/api/reports', {
           headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` },
@@ -90,6 +90,7 @@ export default function CaseSelect({ value, onChange, reportType, locked = false
   return (
     <>
       <select
+        id={id}
         name="incidentId"
         value={selected ? value : ''}
         onChange={onChange}

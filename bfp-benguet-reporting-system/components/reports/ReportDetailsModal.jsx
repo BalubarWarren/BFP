@@ -13,6 +13,7 @@ import { formatDateTime, parseJsonField } from '../../lib/utils';
 import Portal from '../common/Portal';
 import ReportExtras from './ReportExtras';
 import TimelinessBadge from './TimelinessBadge';
+import ModalCloseArea from '../common/ModalCloseArea';
 
 const humanize = (value) =>
   String(value || '')
@@ -110,10 +111,10 @@ export default function ReportDetailsModal({ report, onClose, showHistory = fals
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center modal-overlay sm:items-center sm:p-4" onClick={onClose}>
+      <div className="fixed inset-0 z-50 flex items-end justify-center modal-overlay sm:items-center sm:p-4">
+        <ModalCloseArea onClose={onClose} />
         <div
-          className="modal-pop-in flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
-          onClick={(e) => e.stopPropagation()}
+          className="relative modal-pop-in flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
           role="dialog"
           aria-modal="true"
           aria-label="Report details"

@@ -32,7 +32,7 @@ export async function GET(request) {
     if (user.role === ROLES.INVESTIGATOR || MUNICIPAL_REVIEWER_ROLES.includes(user.role)) {
       whereCondition.municipalityId = user.municipalityId;
     } else if (municipalityId) {
-      whereCondition.municipalityId = parseInt(municipalityId);
+      whereCondition.municipalityId = Number.parseInt(municipalityId);
     }
 
     const incidents = await prisma.incident.findMany({
@@ -104,7 +104,7 @@ export async function POST(request) {
     }
 
     // Municipal roles can only create incidents in their municipality
-    if ([ROLES.INVESTIGATOR, ROLES.MUNICIPAL_CHIEF_IIS, ROLES.MUNICIPAL_CHIEF_OPERATION, ROLES.MUNICIPAL_FIRE_MARSHAL].includes(user.role) && user.municipalityId !== parseInt(municipalityId)) {
+    if ([ROLES.INVESTIGATOR, ROLES.MUNICIPAL_CHIEF_IIS, ROLES.MUNICIPAL_CHIEF_OPERATION, ROLES.MUNICIPAL_FIRE_MARSHAL].includes(user.role) && user.municipalityId !== Number.parseInt(municipalityId)) {
       return NextResponse.json(
         { error: 'Forbidden' },
         { status: 403 }
@@ -113,7 +113,7 @@ export async function POST(request) {
 
     const incident = await createIncidentWithReference(
       {
-        municipalityId: parseInt(municipalityId),
+        municipalityId: Number.parseInt(municipalityId),
         dateOfIncident: new Date(dateOfIncident),
         timeOfIncident,
         barangay,
@@ -125,7 +125,7 @@ export async function POST(request) {
         status: status || 'ONGOING',
         casualtiesInjured: casualtiesInjured || 0,
         casualtiesFatalities: casualtiesFatalities || 0,
-        estimatedDamage: estimatedDamage ? parseFloat(estimatedDamage) : null,
+        estimatedDamage: estimatedDamage ? Number.parseFloat(estimatedDamage) : null,
         createdById: user.id,
       },
       { include: { municipality: true, createdBy: { select: PUBLIC_USER_SELECT } } }

@@ -9,9 +9,9 @@ const RECIPIENT_OPTIONS = [
 
 // Shared "who should receive this report" dropdown — every investigation report form
 // (MDFIR, Spot, Progress, Final) offers the same four recipients.
-export default function RecipientSelect({ value, onChange, className = 'form-select max-w-xs' }) {
+export default function RecipientSelect({ id, value, onChange, className = 'form-select max-w-xs' }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className={className}>
+    <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={className}>
       {RECIPIENT_OPTIONS.map((option) => (
         <option key={option.value} value={option.value}>{option.label}</option>
       ))}

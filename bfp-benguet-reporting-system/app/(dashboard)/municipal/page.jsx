@@ -46,12 +46,12 @@ export default function MunicipalDashboard() {
     if (userData) {
       setUser(JSON.parse(userData));
     }
-    fetchReports();
+    void fetchReports();
 
     // Skip the tick while this tab isn't visible — the `focus` listener below already
     // re-fetches once the user comes back, so a background tab doesn't keep hitting the DB.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchReports();
+      if (document.visibilityState === 'visible') void fetchReports();
     }, 15000);
     const onFocus = () => fetchReports();
     window.addEventListener('focus', onFocus);
@@ -358,8 +358,8 @@ export default function MunicipalDashboard() {
               )}
             </div>
             <div className="w-full md:w-72">
-              <label className="form-label">Status</label>
-              <select
+              <label className="form-label" htmlFor="municipal-filter-status">Status</label>
+              <select id="municipal-filter-status"
                 className="form-select"
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}

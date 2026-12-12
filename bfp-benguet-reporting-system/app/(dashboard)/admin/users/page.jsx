@@ -11,6 +11,7 @@ import { useEscapeKey } from '../../../../hooks/useEscapeKey';
 import { isAuthError } from '../../../../lib/utils';
 import DeleteAccountModal from '../../../../components/admin/DeleteAccountModal';
 import Portal from '../../../../components/common/Portal';
+import ModalCloseArea from '../../../../components/common/ModalCloseArea';
 
 const ROLE_OPTIONS = [
   { value: 'INVESTIGATOR', label: 'Investigator' },
@@ -64,7 +65,7 @@ export default function UserManagementPage() {
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    fetchAll();
+    void fetchAll();
   }, []);
 
   const authHeaders = () => ({
@@ -117,7 +118,7 @@ export default function UserManagementPage() {
       );
       toast.success(`Account created for ${formData.name}.`);
       setFormData(emptyForm);
-      fetchAll();
+      void fetchAll();
     } catch (err) {
       // Without this check, an expired/invalid session surfaced here as the bare word
       // "Unauthorized" (the API's generic message for "no valid token") with no indication that
@@ -152,7 +153,7 @@ export default function UserManagementPage() {
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
-    if (!editingUser) return;
+    if (!editingUser || !editForm) return;
     setEditError('');
 
     if (MUNICIPAL_ROLES.includes(editForm.role) && !editForm.municipalityId) {
@@ -172,7 +173,7 @@ export default function UserManagementPage() {
       await axios.patch(`/api/users/${editingUser.id}`, payload, { headers: authHeaders() });
       toast.success('Account updated.');
       closeEdit();
-      fetchAll();
+      void fetchAll();
     } catch (err) {
       if (isAuthError(err)) {
         setSessionExpired(true);
@@ -192,7 +193,7 @@ export default function UserManagementPage() {
         { headers: authHeaders() }
       );
       toast.success(user.isActive ? `${user.name} deactivated.` : `${user.name} reactivated.`);
-      fetchAll();
+      void fetchAll();
     } catch (err) {
       if (isAuthError(err)) {
         setSessionExpired(true);
@@ -203,9 +204,9 @@ export default function UserManagementPage() {
   };
 
   const handleDeleted = () => {
-    toast.success(`${deleteTarget.name}'s account was deleted.`);
+    toast.success(deleteTarget ? `${deleteTarget.name}'s account was deleted.` : 'The account was deleted.');
     setDeleteTarget(null);
-    fetchAll();
+    void fetchAll();
   };
 
   const filteredUsers = users.filter((u) => {
@@ -246,20 +247,20 @@ export default function UserManagementPage() {
 
         <form onSubmit={handleCreateSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="form-label">Full Name <span className="text-bfp-red">*</span></label>
-            <input type="text" name="name" value={formData.name} onChange={handleCreateChange} className="form-input" required />
+            <label className="form-label" htmlFor="user-full-name">Full Name <span className="text-bfp-red">*</span></label>
+            <input id="user-full-name" type="text" name="name" value={formData.name} onChange={handleCreateChange} className="form-input" required />
           </div>
           <div>
-            <label className="form-label">Email <span className="text-bfp-red">*</span></label>
-            <input type="email" name="email" value={formData.email} onChange={handleCreateChange} className="form-input" required />
+            <label className="form-label" htmlFor="user-email">Email <span className="text-bfp-red">*</span></label>
+            <input id="user-email" type="email" name="email" value={formData.email} onChange={handleCreateChange} className="form-input" required />
           </div>
           <div>
-            <label className="form-label">Temporary Password <span className="text-bfp-red">*</span></label>
-            <input type="text" name="password" value={formData.password} onChange={handleCreateChange} className="form-input" placeholder="Min. 8 characters" required />
+            <label className="form-label" htmlFor="user-temporary-password">Temporary Password <span className="text-bfp-red">*</span></label>
+            <input id="user-temporary-password" type="text" name="password" value={formData.password} onChange={handleCreateChange} className="form-input" placeholder="Min. 8 characters" required />
           </div>
           <div>
-            <label className="form-label">Role <span className="text-bfp-red">*</span></label>
-            <select name="role" value={formData.role} onChange={handleCreateChange} className="form-input" required>
+            <label className="form-label" htmlFor="user-role">Role <span className="text-bfp-red">*</span></label>
+            <select id="user-role" name="role" value={formData.role} onChange={handleCreateChange} className="form-input" required>
               {CREATABLE_ROLE_OPTIONS.map((r) => (
                 <option key={r.value} value={r.value}>{r.label}</option>
               ))}
@@ -267,8 +268,8 @@ export default function UserManagementPage() {
           </div>
           {MUNICIPAL_ROLES.includes(formData.role) && (
             <div>
-              <label className="form-label">Municipality <span className="text-bfp-red">*</span></label>
-              <select name="municipalityId" value={formData.municipalityId} onChange={handleCreateChange} className="form-input">
+              <label className="form-label" htmlFor="user-municipality">Municipality <span className="text-bfp-red">*</span></label>
+              <select id="user-municipality" name="municipalityId" value={formData.municipalityId} onChange={handleCreateChange} className="form-input">
                 <option value="">— Select —</option>
                 {municipalities.map((m) => (
                   <option key={m.id} value={m.id}>{m.name}</option>
@@ -277,8 +278,8 @@ export default function UserManagementPage() {
             </div>
           )}
           <div>
-            <label className="form-label">Rank</label>
-            <RankSelect name="rank" value={formData.rank} onChange={handleCreateChange} />
+            <label className="form-label" htmlFor="user-rank">Rank</label>
+            <RankSelect id="user-rank" name="rank" value={formData.rank} onChange={handleCreateChange} />
           </div>
           <div className="md:col-span-3">
             <button type="submit" disabled={creating} className="btn btn-primary px-8">
@@ -372,8 +373,9 @@ export default function UserManagementPage() {
       {/* Edit modal */}
       {editingUser && editForm && (
         <Portal>
-          <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4" onClick={closeEdit}>
-            <div className="modal-pop-in max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4">
+            <ModalCloseArea onClose={closeEdit} />
+            <div className="relative modal-pop-in max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-white shadow-2xl">
               <div className="flex items-center justify-between border-b p-6">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-wide text-bfp-red">Edit Account</p>
@@ -388,8 +390,8 @@ export default function UserManagementPage() {
                 )}
   
                 <div>
-                  <label className="form-label">Role</label>
-                  <select
+                  <label className="form-label" htmlFor="user-edit-role">Role</label>
+                  <select id="user-edit-role"
                     value={editForm.role}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, role: e.target.value }))}
                     className="form-input"
@@ -402,8 +404,8 @@ export default function UserManagementPage() {
   
                 {MUNICIPAL_ROLES.includes(editForm.role) && (
                   <div>
-                    <label className="form-label">Municipality</label>
-                    <select
+                    <label className="form-label" htmlFor="user-edit-municipality">Municipality</label>
+                    <select id="user-edit-municipality"
                       value={editForm.municipalityId}
                       onChange={(e) => setEditForm((prev) => ({ ...prev, municipalityId: e.target.value }))}
                       className="form-input"
@@ -417,16 +419,16 @@ export default function UserManagementPage() {
                 )}
   
                 <div>
-                  <label className="form-label">Rank</label>
-                  <RankSelect
+                  <label className="form-label" htmlFor="user-edit-rank">Rank</label>
+                  <RankSelect id="user-edit-rank"
                     value={editForm.rank}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, rank: e.target.value }))}
                   />
                 </div>
   
                 <div>
-                  <label className="form-label">Reset Password</label>
-                  <input
+                  <label className="form-label" htmlFor="user-edit-reset-password">Reset Password</label>
+                  <input id="user-edit-reset-password"
                     type="text"
                     value={editForm.password}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, password: e.target.value }))}

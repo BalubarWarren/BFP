@@ -82,10 +82,10 @@ export default function SessionManager({ onUserChange }) {
       onSession: (user) => onUserChange?.(user),
     });
 
-    refreshIfNeeded();
+    void refreshIfNeeded();
     const interval = setInterval(refreshIfNeeded, CHECK_INTERVAL_MS);
     const onVisible = () => {
-      if (document.visibilityState === 'visible') refreshIfNeeded();
+      if (document.visibilityState === 'visible') void refreshIfNeeded();
     };
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('focus', refreshIfNeeded);

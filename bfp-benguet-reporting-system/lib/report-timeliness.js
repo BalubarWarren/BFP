@@ -27,7 +27,7 @@ export const isFinallyApprovedReport = (r) => r?.status === 'APPROVED' && !r?.pa
 export function getIncidentMoment(incident) {
   const date = toDate(incident?.dateOfIncident);
   if (!date) return null;
-  const [h, m] = String(incident?.timeOfIncident || '00:00').split(':').map((n) => parseInt(n, 10) || 0);
+  const [h, m] = String(incident?.timeOfIncident || '00:00').split(':').map((n) => Number.parseInt(n, 10) || 0);
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), h - MANILA_OFFSET_HOURS, m));
 }
 

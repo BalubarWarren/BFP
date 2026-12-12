@@ -16,7 +16,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Only a Municipal Fire Marshal can set duty schedules' }, { status: 403 });
     }
 
-    const investigatorId = parseInt(params.id);
+    const investigatorId = Number.parseInt(params.id);
     const investigator = await prisma.user.findFirst({
       where: { id: Number.isNaN(investigatorId) ? -1 : investigatorId, role: ROLES.INVESTIGATOR, municipalityId: user.municipalityId },
       select: { id: true, name: true },

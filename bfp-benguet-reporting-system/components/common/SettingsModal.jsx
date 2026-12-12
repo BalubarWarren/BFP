@@ -8,6 +8,7 @@ import { useToast } from './ToastProvider';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import Portal from './Portal';
 import { usePrivateField } from '../../hooks/usePrivateField';
+import ModalCloseArea from './ModalCloseArea';
 
 const THEME_OPTIONS = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -62,10 +63,10 @@ export default function SettingsModal({ onClose, onLogout }) {
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center modal-overlay p-4" onClick={onClose}>
+      <div className="fixed inset-0 z-[100] flex items-center justify-center modal-overlay p-4">
+        <ModalCloseArea onClose={onClose} />
         <div
-          className="modal-pop-in max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white shadow-2xl dark:bg-gray-800"
-          onClick={(e) => e.stopPropagation()}
+          className="relative modal-pop-in max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white shadow-2xl dark:bg-gray-800"
         >
           <div className="flex items-center justify-between border-b border-gray-200 p-6">
             <h2 className="text-xl font-semibold tracking-tight text-gray-900">Settings</h2>
@@ -113,8 +114,8 @@ export default function SettingsModal({ onClose, onLogout }) {
               )}
               <form onSubmit={handlePasswordSubmit} className="space-y-3">
                 <div>
-                  <label className="form-label">Current Password</label>
-                  <input
+                  <label className="form-label" htmlFor="settings-current-password">Current Password</label>
+                  <input id="settings-current-password"
                     {...privateField}
                     name="currentPassword"
                     value={passwordForm.currentPassword}
@@ -128,8 +129,8 @@ export default function SettingsModal({ onClose, onLogout }) {
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="form-label">New Password</label>
-                    <input
+                    <label className="form-label" htmlFor="settings-new-password">New Password</label>
+                    <input id="settings-new-password"
                       {...privateField}
                       name="newPassword"
                       value={passwordForm.newPassword}
@@ -140,8 +141,8 @@ export default function SettingsModal({ onClose, onLogout }) {
                     />
                   </div>
                   <div>
-                    <label className="form-label">Confirm New Password</label>
-                    <input
+                    <label className="form-label" htmlFor="settings-confirm-new-password">Confirm New Password</label>
+                    <input id="settings-confirm-new-password"
                       {...privateField}
                       name="confirmPassword"
                       value={passwordForm.confirmPassword}

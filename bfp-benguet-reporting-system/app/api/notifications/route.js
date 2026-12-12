@@ -69,7 +69,7 @@ export async function PATCH(request) {
 
     // Scoped to the requesting user's own id so one account can't flip another's notifications.
     const result = await prisma.notification.updateMany({
-      where: { id: parseInt(notificationId), userId: user.id },
+      where: { id: Number.parseInt(notificationId), userId: user.id },
       data: { isRead },
     });
 
@@ -81,7 +81,7 @@ export async function PATCH(request) {
     }
 
     const notification = await prisma.notification.findUnique({
-      where: { id: parseInt(notificationId) },
+      where: { id: Number.parseInt(notificationId) },
     });
 
     return NextResponse.json({ notification });

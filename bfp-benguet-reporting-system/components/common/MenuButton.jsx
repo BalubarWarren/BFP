@@ -26,7 +26,9 @@ export default function MenuButton({ onClick, label, className = '' }) {
         animationData: menuIconAnimation,
       });
       setLoaded(true);
-    });
+    })
+      // If the animation can't load, the plain menu bars stay: nothing else to do.
+      .catch(() => {});
     return () => {
       cancelled = true;
       animationRef.current?.destroy();

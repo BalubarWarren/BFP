@@ -30,7 +30,14 @@ export const MAX_TEXT_LENGTH = 20000;
 
 // Markup and script: report text is plain text, so any HTML tag, script URL or inline event
 // handler is refused rather than stored.
-const MARKUP_PATTERNS = [/<\s*\/?\s*[a-z!?][^>]*>/i, /<\s*script/i, /javascript\s*:/i,
+const TAG_START = /<\s*(?:\/\s*)?[a-z!?]/i;
+const htmlTag = {
+  test(value) {
+    const start = TAG_START.exec(value);
+    return start !== null && value.includes('>', start.index + start[0].length);
+  },
+};
+const MARKUP_PATTERNS = [htmlTag, /<\s*script/i, /javascript\s*:/i,
   /\bon(error|load|click|dblclick|mouse\w+|pointer\w+|focus\w*|blur|key\w+|submit|change|input|toggle|animation\w+|begin|end)\s*=/i];
 
 // The common SQL-injection signatures. Queries are parameterised (Prisma), so these could not run
@@ -39,7 +46,7 @@ const MARKUP_PATTERNS = [/<\s*\/?\s*[a-z!?][^>]*>/i, /<\s*script/i, /javascript\
 const SQL_PATTERNS = [
   /;\s*(drop|delete|truncate|alter|insert|update|create|grant|exec)\b/i,
   /\bunion\s+(all\s+)?select\b/i,
-  /['"]\s*(or|and)\s+['"]?\w*['"]?\s*=\s*['"]?\w*/i,
+  /['"]\s*(or|and)\s+['"]?\w*['"]?\s*=/i,
   /['"]\s*;\s*--/,
   /\/\*.*\*\//,
   /\b(sleep|pg_sleep|benchmark)\s*\(/i,

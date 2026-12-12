@@ -15,7 +15,7 @@ export async function GET(request, { params }) {
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     if (!canViewArchive(user.role)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
-    const item = await prisma.trashItem.findUnique({ where: { id: parseInt(params.id) } });
+    const item = await prisma.trashItem.findUnique({ where: { id: Number.parseInt(params.id) } });
     if (!item) return NextResponse.json({ error: 'Archived report not found' }, { status: 404 });
     if (!(await canViewArchiveItem(item, user))) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 

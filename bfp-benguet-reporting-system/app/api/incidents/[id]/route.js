@@ -25,7 +25,7 @@ export async function GET(request, { params }) {
     }
 
     const incident = await prisma.incident.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: Number.parseInt(params.id) },
       include: {
         municipality: true,
         createdBy: { select: PUBLIC_USER_SELECT },
@@ -77,7 +77,7 @@ export async function PATCH(request, { params }) {
     }
 
     const incident = await prisma.incident.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: Number.parseInt(params.id) },
     });
 
     if (!incident) {
@@ -116,12 +116,12 @@ export async function PATCH(request, { params }) {
     }
 
     const updatedIncident = await prisma.incident.update({
-      where: { id: parseInt(params.id) },
+      where: { id: Number.parseInt(params.id) },
       data: {
         ...(status && { status }),
         ...(casualtiesInjured !== undefined && { casualtiesInjured }),
         ...(casualtiesFatalities !== undefined && { casualtiesFatalities }),
-        ...(estimatedDamage && { estimatedDamage: parseFloat(estimatedDamage) }),
+        ...(estimatedDamage && { estimatedDamage: Number.parseFloat(estimatedDamage) }),
         ...(causeOfFire && { causeOfFire }),
         ...(fireInvestigationFindings && { fireInvestigationFindings }),
       },

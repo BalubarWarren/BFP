@@ -57,7 +57,7 @@ export async function POST(request) {
     const body = await request.json();
     const kind = body.kind;
     const message = String(body.message || '').trim();
-    const recipientId = parseInt(body.recipientId);
+    const recipientId = Number.parseInt(body.recipientId);
 
     if (!Object.values(DIRECTIVE_KINDS).includes(kind)) {
       return NextResponse.json({ error: 'Invalid directive type' }, { status: 400 });

@@ -8,7 +8,7 @@ const DEFAULT_TEXT_COLOR = '#374151'; // Tailwind gray-700 — the editor's norm
 
 // Computed-style values the browser reports for the two colours (getComputedStyle uses rgb()).
 const toRgb = (hex) => {
-  const n = parseInt(hex.slice(1), 16);
+  const n = Number.parseInt(hex.slice(1), 16);
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 };
 const BLUE_RGB = toRgb(TEXT_BLAST_BLUE);

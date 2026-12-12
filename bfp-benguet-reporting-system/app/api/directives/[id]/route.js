@@ -19,7 +19,7 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const id = parseInt(params.id);
+    const id = Number.parseInt(params.id);
     const directive = Number.isNaN(id)
       ? null
       : await prisma.directive.findUnique({ where: { id }, select: DIRECTIVE_SELECT });

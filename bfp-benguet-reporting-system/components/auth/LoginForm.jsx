@@ -99,7 +99,7 @@ export default function LoginForm({
                 {googleUser ? (
                   // Google already identified the account — only the system password is left to enter.
                   <div className="form-group">
-                    <label className="form-label">Account</label>
+                    <p className="form-label">Account</p>
                     <div className="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-gray-50 px-3 py-2">
                       <div className="min-w-0">
                         {googleUser.name && <p className="font-semibold text-bfp-navy truncate">{googleUser.name}</p>}
@@ -119,8 +119,8 @@ export default function LoginForm({
                   </div>
                 ) : (
                   <div className="form-group">
-                    <label className="form-label">Email Address</label>
-                    <input
+                    <label className="form-label" htmlFor="login-email-address">Email Address</label>
+                    <input id="login-email-address"
                       type="email"
                       className="form-input"
                       placeholder="your.email@bfp-benguet.gov.ph"
@@ -136,7 +136,7 @@ export default function LoginForm({
 
                 <div className="form-group">
                   <div className="flex items-center justify-between">
-                    <label className="form-label">Password</label>
+                    <label className="form-label" htmlFor="login-password">Password</label>
                     <button
                       type="button"
                       onClick={openForgotPassword}
@@ -146,7 +146,7 @@ export default function LoginForm({
                     </button>
                   </div>
                   <div className="relative">
-                    <input
+                    <input id="login-password"
                       type={showPassword ? 'text' : 'password'}
                       className="form-input pr-10"
                       placeholder="Enter your password"

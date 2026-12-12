@@ -3,6 +3,7 @@
 import { AlertTriangle } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import Portal from '../common/Portal';
+import { focusOnMount } from '../../lib/focus';
 
 export default function AttachmentWarningModal({
   onConfirm,
@@ -21,7 +22,7 @@ export default function AttachmentWarningModal({
           <button
             type="button"
             onClick={onConfirm}
-            autoFocus
+            ref={focusOnMount}
             className="btn btn-primary px-8"
           >
             OK

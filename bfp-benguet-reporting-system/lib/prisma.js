@@ -24,17 +24,17 @@ function serverlessDatabaseUrl() {
   }
 }
 
-let prisma;
-
-if (process.env.NODE_ENV === 'production') {
-  const url = serverlessDatabaseUrl();
-  prisma = new PrismaClient(url ? { datasources: { db: { url } } } : undefined);
-} else {
-  if (!global.prisma) {
-    global.prisma = new PrismaClient();
+function createPrismaClient() {
+  if (process.env.NODE_ENV === 'production') {
+    const url = serverlessDatabaseUrl();
+    return new PrismaClient(url ? { datasources: { db: { url } } } : undefined);
   }
-  prisma = global.prisma;
+  // In development, reuse one client across hot reloads.
+  global.prisma ??= new PrismaClient();
+  return global.prisma;
 }
+
+const prisma = createPrismaClient();
 
 // Every in-app Notification is also delivered as a real email, so this hooks the one place
 // notifications are written rather than adding an email call at each of the many call sites

@@ -28,3 +28,4 @@ performance-tests/reports/*-results.json
 # SonarQube: token file and scanner work folder
 sonar.env
 .scannerwork/
+coverage/

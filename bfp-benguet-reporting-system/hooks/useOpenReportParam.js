@@ -11,7 +11,7 @@ export function useOpenReportParam(onOpen, ready = true) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const openId = parseInt(searchParams.get('open'), 10);
+  const openId = Number.parseInt(searchParams.get('open'), 10);
 
   useEffect(() => {
     if (!ready || !(openId > 0)) return;

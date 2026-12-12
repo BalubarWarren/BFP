@@ -47,12 +47,12 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
   const pollRef = useRef(null);
 
   useEffect(() => {
-    fetchReports();
+    void fetchReports();
 
     // Skip the tick while this tab isn't visible — the `focus` listener below already
     // re-fetches once the user comes back, so a background tab doesn't keep hitting the DB.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchReports({ silent: true });
+      if (document.visibilityState === 'visible') void fetchReports({ silent: true });
     }, 15000);
     const onFocus = () => fetchReports({ silent: true });
     window.addEventListener('focus', onFocus);
@@ -110,7 +110,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
     const queued = incomingReports.find((r) => r.id === id);
     if (queued) {
       setActiveTab('incoming');
-      openReview(queued);
+      void openReview(queued);
       return;
     }
     try {
@@ -154,7 +154,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
       // instead of leaving Approve/Return enabled against a report that's already moved on.
       if (err.response?.status === 409) {
         closeReview();
-        fetchReports();
+        void fetchReports();
       }
     } finally {
       setActionLoading(false);
@@ -187,7 +187,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
       toast.error(err.response?.data?.error || 'Failed to return report');
       if (err.response?.status === 409) {
         closeReview();
-        fetchReports();
+        void fetchReports();
       }
     } finally {
       setActionLoading(false);
@@ -350,7 +350,7 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
                         <AttachmentList
                           attachments={
                             parseAttachments(reportDetail?.attachments).length
-                              ? reportDetail.attachments
+                              ? reportDetail?.attachments
                               : selectedReport?.attachments
                           }
                           reportId={selectedReport.id}
@@ -378,8 +378,8 @@ export default function ReviewerDashboard({ title, description, incomingSectionT
                     )}
   
                     <div>
-                      <label className="form-label">Correction Comments <span className="text-gray-400 font-normal">(required when returning)</span></label>
-                      <textarea className="form-textarea w-full" rows={6} placeholder="Enter corrections or notes here..." value={comments} onChange={(e) => setComments(e.target.value)} />
+                      <label className="form-label" htmlFor="reviewer-correction-comments-required">Correction Comments <span className="text-gray-400 font-normal">(required when returning)</span></label>
+                      <textarea id="reviewer-correction-comments-required" className="form-textarea w-full" rows={6} placeholder="Enter corrections or notes here..." value={comments} onChange={(e) => setComments(e.target.value)} />
                     </div>
   
                     {/* Preview panel */}

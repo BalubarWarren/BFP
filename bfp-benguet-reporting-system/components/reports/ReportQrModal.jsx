@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { QRCodeCanvas } from 'qrcode.react';
 import { QrCode, Copy, Download, Check } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import ModalCloseArea from '../common/ModalCloseArea';
 
 // window.location.origin, not NEXT_PUBLIC_API_URL — this component is only ever mounted client-
 // side, after a user clicks "QR Code" (see the `{qrTarget && <ReportQrModal .../>}` guard in the
@@ -60,11 +61,10 @@ export default function ReportQrModal({ report, onClose }) {
   return createPortal(
     <div
       className="fixed inset-0 modal-overlay z-[60] flex items-center justify-center p-4"
-      onClick={onClose}
     >
+      <ModalCloseArea onClose={onClose} />
       <div
-        className="modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-sm p-6 text-center"
-        onClick={(e) => e.stopPropagation()}
+        className="relative modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-sm p-6 text-center"
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="flex items-center gap-2 font-semibold tracking-tight text-gray-900">

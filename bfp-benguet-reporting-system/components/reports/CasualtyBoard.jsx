@@ -47,7 +47,7 @@ export default function CasualtyBoard() {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       setLoading(true);
       setError('');
       try {
@@ -112,8 +112,8 @@ export default function CasualtyBoard() {
         <div className="mb-5 flex flex-wrap items-end gap-3">
           {tab === 'monthly' && (
             <div>
-              <label className="form-label text-xs">Month</label>
-              <select className="form-input py-1.5 text-sm" value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+              <label className="form-label text-xs" htmlFor="casualty-month">Month</label>
+              <select id="casualty-month" className="form-input py-1.5 text-sm" value={month} onChange={(e) => setMonth(Number(e.target.value))}>
                 {MONTHS.map((name, i) => (
                   <option key={name} value={i + 1}>{name}</option>
                 ))}
@@ -121,8 +121,8 @@ export default function CasualtyBoard() {
             </div>
           )}
           <div>
-            <label className="form-label text-xs">Year</label>
-            <select
+            <label className="form-label text-xs" htmlFor="casualty-year">Year</label>
+            <select id="casualty-year"
               className="form-input py-1.5 text-sm"
               value={tab === 'monthly' ? monthYear : year}
               onChange={(e) => (tab === 'monthly' ? setMonthYear : setYear)(Number(e.target.value))}

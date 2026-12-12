@@ -75,7 +75,7 @@ export default function CaseChain({ reports, currentId, referenceNumber }) {
                     onKeyDown: (event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
-                        openLinked(latest.id);
+                        void openLinked(latest.id);
                       }
                     },
                   }

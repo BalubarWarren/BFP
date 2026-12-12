@@ -4,6 +4,7 @@ import { CheckCircle2, Download } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import Portal from '../common/Portal';
+import { focusOnMount } from '../../lib/focus';
 
 // `report` is the newly created report from POST /api/reports — it already carries its QR token
 // (issued the moment a report is passed), so the investigator gets the QR code right here.
@@ -54,7 +55,7 @@ export default function SubmitSuccessModal({ message, onConfirm, report }) {
           <button
             type="button"
             onClick={onConfirm}
-            autoFocus
+            ref={focusOnMount}
             className="btn btn-primary px-8"
           >
             OK

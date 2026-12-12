@@ -52,7 +52,7 @@ export default function ReviseReturnedReportPage() {
 
   useEffect(() => {
     if (!id) return;
-    (async () => {
+    void (async () => {
       try {
         const res = await axios.get(`/api/reports/${id}`, { headers: authHeaders() });
         const loaded = res.data.report;

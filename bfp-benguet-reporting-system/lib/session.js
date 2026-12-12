@@ -10,7 +10,8 @@ const CHANNEL_NAME = 'firetrack-session';
 
 // Messages carry the sending tab's id so a tab ignores its own broadcasts (a second
 // BroadcastChannel object in the same tab would otherwise receive them).
-const TAB_ID = Math.random().toString(36).slice(2);
+const TAB_ID =
+  typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${performance.now()}`;
 
 let channel = null;
 let redirecting = false;

@@ -48,15 +48,15 @@ export default function Header({ user, onToggleSidebar, isSidebarCollapsed }) {
 
   useEffect(() => {
     if (user) {
-      fetchNotifications();
+      void fetchNotifications();
       // Refresh notifications every 30 seconds, skipping ticks while the tab isn't visible —
       // unlike the page-level polls elsewhere, nothing else re-fetches notifications on focus,
       // so that's handled here too rather than waiting up to 30s after coming back.
       const interval = setInterval(() => {
-        if (document.visibilityState === 'visible') fetchNotifications();
+        if (document.visibilityState === 'visible') void fetchNotifications();
       }, 30000);
       const onVisibilityChange = () => {
-        if (document.visibilityState === 'visible') fetchNotifications();
+        if (document.visibilityState === 'visible') void fetchNotifications();
       };
       document.addEventListener('visibilitychange', onVisibilityChange);
       window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, fetchNotifications);
@@ -89,7 +89,7 @@ export default function Header({ user, onToggleSidebar, isSidebarCollapsed }) {
         { notificationId, isRead: true },
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      fetchNotifications();
+      void fetchNotifications();
     } catch (error) {
       console.error('Failed to mark notification as read:', error);
     }
@@ -98,7 +98,7 @@ export default function Header({ user, onToggleSidebar, isSidebarCollapsed }) {
   // Clicking a notification marks it read and takes the user to the exact thing it's about: the
   // report's review window, its revise page, the directives list, etc. (lib/notification-target.js).
   const handleNotificationClick = async (notif) => {
-    if (!notif.isRead) handleMarkAsRead(notif.id);
+    if (!notif.isRead) void handleMarkAsRead(notif.id);
     const target = getNotificationTarget(notif, user?.role);
     if (!target) return;
     setShowNotifications(false);
@@ -212,7 +212,7 @@ export default function Header({ user, onToggleSidebar, isSidebarCollapsed }) {
                         onKeyDown={(event) => {
                           if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
-                            handleNotificationClick(notif);
+                            void handleNotificationClick(notif);
                           }
                         }}
                       >

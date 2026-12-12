@@ -1,27 +1,21 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useRouter } from 'next/navigation';
-import { Search, ClipboardList, Send, HeartPulse } from 'lucide-react';
+import { Search, ClipboardList } from 'lucide-react';
 import { GENERAL_CATEGORIES, SUB_CATEGORIES } from '../../../../../lib/constants';
-import AttachmentInput, { hasInvalidAttachments } from '../../../../../components/reports/AttachmentInput';
-import RecipientSelect from '../../../../../components/reports/RecipientSelect';
+import ReportFormShell, { FormSection } from '../../../../../components/reports/ReportFormShell';
 import FieldIcon from '../../../../../components/reports/FieldIcon';
-import SubmitSuccessModal from '../../../../../components/reports/SubmitSuccessModal';
-import AttachmentWarningModal from '../../../../../components/reports/AttachmentWarningModal';
-import { useEffectiveUser } from '../../../../../hooks/useEffectiveUser';
-import BackButton from '../../../../../components/common/BackButton';
-import PageHeader from '../../../../../components/common/PageHeader';
-import { submitReport, isPdfFile } from '../../../../../lib/submit-report';
+import { useReportSubmission } from '../../../../../hooks/useReportSubmission';
 import { getBarangays } from '../../../../../lib/barangays';
-import SupportingDocsInput from '../../../../../components/reports/SupportingDocsInput';
-import LateExplanationField from '../../../../../components/reports/LateExplanationField';
 import { getSubmissionDeadline } from '../../../../../lib/report-timeliness';
 
+const Required = () => <span className="text-bfp-red">*</span>;
+const today = () => new Date().toISOString().split('T')[0];
+
 export default function SpotInvestigationForm() {
-  const router = useRouter();
-  const { user, getEffectiveUser } = useEffectiveUser();
+  const report = useReportSubmission();
+  const { user } = report;
   // The investigator's municipality's barangays, for the Barangay dropdown. Empty until loaded
   // (or if the municipality isn't on the list), in which case the field falls back to free text.
   const [barangayOptions, setBarangayOptions] = useState([]);
@@ -40,26 +34,10 @@ export default function SpotInvestigationForm() {
       cancelled = true;
     };
   }, [user?.municipalityId]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  const [submittedReport, setSubmittedReport] = useState(null);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [showAttachmentWarning, setShowAttachmentWarning] = useState(false);
-  const [attachmentWarningKind, setAttachmentWarningKind] = useState('missing');
-  const [attachmentHighlight, setAttachmentHighlight] = useState(false);
-  const [attachments, setAttachments] = useState([]);
-  // Optional EMS (Emergency Medical Services) report — left empty when there was no EMS response.
-  const [emsFiles, setEmsFiles] = useState([]);
-  const [emsHighlight, setEmsHighlight] = useState(false);
-  const emsInputRef = useRef(null);
-  const attachmentInputRef = useRef(null);
-  const [recipientRole, setRecipientRole] = useState('MUNICIPAL_CHIEF_IIS');
-  const [supportingDocs, setSupportingDocs] = useState([]);
 
   const [formData, setFormData] = useState({
-    reportDate: new Date().toISOString().split('T')[0],
-    dateOfIncident: new Date().toISOString().split('T')[0],
+    reportDate: today(),
+    dateOfIncident: today(),
     timeOfIncident: '',
     category: '',
     subCategory: '',
@@ -70,11 +48,6 @@ export default function SpotInvestigationForm() {
     rescueOperations: '0',
     description: '',
   });
-
-  // The signed Explanation Report (PDF), required when this report is past its deadline.
-  const [explanationFile, setExplanationFile] = useState(null);
-  const [explanationHighlight, setExplanationHighlight] = useState(false);
-  const explanationRef = useRef(null);
 
   // The Spot report is due within 24 hours of the fire (lib/report-timeliness.js); past that, an
   // explanation for the late submission is required.
@@ -92,281 +65,146 @@ export default function SpotInvestigationForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleAttachmentChange = (e) => {
-    setAttachments(Array.from(e.target.files || []));
-    setAttachmentHighlight(false);
-  };
-
-  const goToAttachments = () => {
-    setShowAttachmentWarning(false);
-    attachmentInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    attachmentInputRef.current?.focus();
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.category) { setError('Please select a fire category.'); return; }
-    if (!formData.subCategory) { setError('Please select a sub-category.'); return; }
-    if (!formData.barangay.trim()) { setError('Please enter the barangay where the fire happened.'); return; }
-    if (!formData.timeOfIncident) { setError('Please enter the time of the fire.'); return; }
-    if (hasInvalidAttachments(supportingDocs.map((doc) => doc.file))) {
-      setError('One or more supporting documents are too large or an unsupported type. Remove or replace them before submitting.');
-      return;
-    }
-    // Blank counts as 0 (Final report: keeps the Spot report's count).
+    if (!formData.category) { report.fail('Please select a fire category.'); return; }
+    if (!formData.subCategory) { report.fail('Please select a sub-category.'); return; }
+    if (!formData.barangay.trim()) { report.fail('Please enter the barangay where the fire happened.'); return; }
+    if (!formData.timeOfIncident) { report.fail('Please enter the time of the fire.'); return; }
     if (![formData.casualtiesInjured, formData.casualtiesFatalities].every((count) => Number.isInteger(Number(count)))) {
-      setError('Casualty counts must be whole numbers');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      report.fail('Casualty counts must be whole numbers', { scroll: true });
       return;
     }
-    if (!attachments.length) {
-      setAttachmentWarningKind('missing');
-      setShowAttachmentWarning(true);
-      setAttachmentHighlight(true);
-      return;
-    }
-    if (hasInvalidAttachments(attachments)) {
-      setAttachmentWarningKind('invalid');
-      setShowAttachmentWarning(true);
-      setAttachmentHighlight(true);
-      return;
-    }
+    if (!report.checkFiles({ isLate })) return;
 
-    if (hasInvalidAttachments(emsFiles)) {
-      setError('One or more EMS report files are too large or an unsupported type. Remove or replace them before submitting.');
-      setEmsHighlight(true);
-      emsInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    if (isLate && !isPdfFile(explanationFile)) {
-      setError('This report is late. Attach your Explanation Report as a PDF file (up to 10 MB) before submitting.');
-      setExplanationHighlight(true);
-      explanationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-    try {
-      const effectiveUser = await getEffectiveUser();
-      if (!effectiveUser) throw new Error('Not authenticated. Please sign in again.');
-      const response = await submitReport({
-        fields: {
-          reportType: 'SPOT_INVESTIGATION',
-          municipalityId: String(effectiveUser.municipalityId),
-          reportDate: formData.reportDate,
-          category: formData.category,
-          subCategory: formData.subCategory,
-          content: JSON.stringify({
-            dateOfIncident: formData.dateOfIncident,
-            timeOfIncident: formData.timeOfIncident,
-            description: formData.description,
-            barangay: formData.barangay.trim(),
-            address: formData.address.trim(),
-            casualtiesInjured: Number(formData.casualtiesInjured) || 0,
-            casualtiesFatalities: Number(formData.casualtiesFatalities) || 0,
-            rescueOperations: Number(formData.rescueOperations) || 0,
-          }),
-          passedToRole: recipientRole,
-        },
-        files: attachments,
-        emsFiles,
-        supportingDocs,
-        explanationFiles: isLate && explanationFile ? [explanationFile] : [],
-      });
-      setSubmittedReport(response.data.report);
-      setSuccess('Spot Investigation Report submitted successfully.');
-      setShowSuccessModal(true);
-    } catch (err) {
-      setError(err.response?.data?.error || 'Failed to submit report.');
-    } finally {
-      setLoading(false);
-    }
+    await report.submit({
+      fields: {
+        reportType: 'SPOT_INVESTIGATION',
+        reportDate: formData.reportDate,
+        category: formData.category,
+        subCategory: formData.subCategory,
+        content: JSON.stringify({
+          dateOfIncident: formData.dateOfIncident,
+          timeOfIncident: formData.timeOfIncident,
+          description: formData.description,
+          barangay: formData.barangay.trim(),
+          address: formData.address.trim(),
+          casualtiesInjured: Number(formData.casualtiesInjured) || 0,
+          casualtiesFatalities: Number(formData.casualtiesFatalities) || 0,
+          rescueOperations: Number(formData.rescueOperations) || 0,
+        }),
+      },
+      isLate,
+      successMessage: 'Spot Investigation Report submitted successfully.',
+    });
   };
 
+  const countField = (name, label, step, required) => (
+    <div>
+      <label className="form-label" htmlFor={`spot-${name}`}>{label} {required && <Required />}</label>
+      <input id={`spot-${name}`} type="number" name={name} value={formData[name]} onChange={handleChange} className="form-input" min="0" max="9999" step={step} inputMode="numeric" placeholder="0" required={required} />
+    </div>
+  );
+
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto">
-      <div className="mb-6">
-        <BackButton className="mb-3" />
-        <PageHeader icon={Search} eyebrow="Investigation Report" title="Spot Investigation Report" description="On-site preliminary investigation of a fire incident." border={false} />
-      </div>
-
-      {error && <div role="alert" className="alert alert-error mb-4">{error}</div>}
-      {success && <div className="alert alert-success mb-4">{success}</div>}
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Incident Details */}
-        <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
-          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 mb-4">
-            <ClipboardList className="w-5 h-5" /> Incident Details
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="form-label">Report Date</label>
-              <div className="form-field-icon-wrap">
-                <FieldIcon src="/icons/calendar.svg" />
-                <input type="date" name="reportDate" value={formData.reportDate} onChange={handleChange} className="form-input-icon" required />
-              </div>
+    <ReportFormShell
+      report={report}
+      icon={Search}
+      title="Spot Investigation Report"
+      description="On-site preliminary investigation of a fire incident."
+      submitLabel="Submit Spot Investigation Report"
+      onSubmit={handleSubmit}
+      recipientWithIcon
+      isLate={isLate}
+      deadline={deadline}
+      lateFieldFirst={false}
+    >
+      <FormSection icon={ClipboardList} title="Incident Details">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="form-label" htmlFor="spot-report-date">Report Date</label>
+            <div className="form-field-icon-wrap">
+              <FieldIcon src="/icons/calendar.svg" />
+              <input id="spot-report-date" type="date" name="reportDate" value={formData.reportDate} onChange={handleChange} className="form-input-icon" required />
             </div>
-            <div>
-              <label className="form-label">Date of Fire <span className="text-bfp-red">*</span></label>
-              <div className="form-field-icon-wrap">
-                <FieldIcon src="/icons/calendar.svg" />
-                <input type="date" name="dateOfIncident" value={formData.dateOfIncident} onChange={handleChange} className="form-input-icon" max={new Date().toISOString().split('T')[0]} required />
-              </div>
+          </div>
+          <div>
+            <label className="form-label" htmlFor="spot-fire-date">Date of Fire <Required /></label>
+            <div className="form-field-icon-wrap">
+              <FieldIcon src="/icons/calendar.svg" />
+              <input id="spot-fire-date" type="date" name="dateOfIncident" value={formData.dateOfIncident} onChange={handleChange} className="form-input-icon" max={today()} required />
             </div>
-            <div>
-              <label className="form-label">Time of Fire <span className="text-bfp-red">*</span></label>
-              <input type="time" name="timeOfIncident" value={formData.timeOfIncident} onChange={handleChange} className="form-input" required />
+          </div>
+          <div>
+            <label className="form-label" htmlFor="spot-fire-time">Time of Fire <Required /></label>
+            <input id="spot-fire-time" type="time" name="timeOfIncident" value={formData.timeOfIncident} onChange={handleChange} className="form-input" required />
+          </div>
+          <div>
+            <label className="form-label" htmlFor="spot-category">Category</label>
+            <div className="form-field-icon-wrap">
+              <FieldIcon src="/icons/category.svg" />
+              <select id="spot-category" name="category" value={formData.category} onChange={handleChange} className="form-select-icon" required>
+                <option value="" className="text-gray-400">— Select —</option>
+                {Object.keys(GENERAL_CATEGORIES).map((k) => (
+                  <option key={k} value={k}>{k.replace(/_/g, ' ')}</option>
+                ))}
+              </select>
             </div>
+          </div>
+          {formData.category && (
             <div>
-              <label className="form-label">Category</label>
+              <label className="form-label" htmlFor="spot-subcategory">Sub-Category</label>
               <div className="form-field-icon-wrap">
-                <FieldIcon src="/icons/category.svg" />
-                <select name="category" value={formData.category} onChange={handleChange} className="form-select-icon" required>
+                <FieldIcon src="/icons/subcategory.svg" />
+                <select id="spot-subcategory" name="subCategory" value={formData.subCategory} onChange={handleChange} className="form-select-icon" required>
                   <option value="" className="text-gray-400">— Select —</option>
-                  {Object.keys(GENERAL_CATEGORIES).map((k) => (
-                    <option key={k} value={k}>{k.replace(/_/g, ' ')}</option>
+                  {(SUB_CATEGORIES[formData.category] || []).map((sub) => (
+                    <option key={sub} value={sub}>{sub}</option>
                   ))}
                 </select>
               </div>
             </div>
-            {formData.category && (
-              <div>
-                <label className="form-label">Sub-Category</label>
-                <div className="form-field-icon-wrap">
-                  <FieldIcon src="/icons/subcategory.svg" />
-                  <select name="subCategory" value={formData.subCategory} onChange={handleChange} className="form-select-icon" required>
-                    <option value="" className="text-gray-400">— Select —</option>
-                    {(SUB_CATEGORIES[formData.category] || []).map((sub) => (
-                      <option key={sub} value={sub}>{sub}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="form-label">Barangay <span className="text-bfp-red">*</span></label>
-              <div className="form-field-icon-wrap">
-                <FieldIcon src="/icons/location.svg" />
-                {barangayOptions.length ? (
-                  <select name="barangay" value={formData.barangay} onChange={handleChange} className="form-select-icon" required>
-                    <option value="" className="text-gray-400">— Select barangay —</option>
-                    {barangayOptions.map((name) => (
-                      <option key={name} value={name}>{name}</option>
-                    ))}
-                  </select>
-                ) : (
-                  <input type="text" name="barangay" value={formData.barangay} onChange={handleChange} className="form-input-icon" placeholder="e.g. Poblacion" maxLength={100} required />
-                )}
-              </div>
-            </div>
-            <div>
-              <label className="form-label">Exact Location</label>
-              <div className="form-field-icon-wrap">
-                <FieldIcon src="/icons/location.svg" />
-                <input type="text" name="address" value={formData.address} onChange={handleChange} className="form-input-icon" placeholder="Street, sitio or landmark" maxLength={200} />
-              </div>
-            </div>
-          </div>
-          <p className="mt-1 text-xs text-gray-500">The place of the fire becomes the report&apos;s title, shared by its Progress and Final reports.</p>
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="form-label">Casualties: Injured <span className="text-bfp-red">*</span></label>
-              <input type="number" name="casualtiesInjured" value={formData.casualtiesInjured} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="0" required />
-            </div>
-            <div>
-              <label className="form-label">Casualties: Fatalities <span className="text-bfp-red">*</span></label>
-              <input type="number" name="casualtiesFatalities" value={formData.casualtiesFatalities} onChange={handleChange} className="form-input" min="0" max="9999" step="any" inputMode="numeric" placeholder="0" required />
-            </div>
-            <div>
-              <label className="form-label">Rescue Operations</label>
-              <input type="number" name="rescueOperations" value={formData.rescueOperations} onChange={handleChange} className="form-input" min="0" max="9999" step="1" inputMode="numeric" placeholder="0" />
-            </div>
-          </div>
-          <div className="mt-4">
-            <label className="form-label">Description of Incident</label>
-            <div className="form-field-icon-wrap">
-              <FieldIcon src="/icons/description.svg" />
-              <textarea name="description" value={formData.description} onChange={handleChange} rows={3} className="form-textarea-icon" placeholder="Brief description of what happened..." />
-            </div>
-          </div>
+          )}
         </div>
-
-        <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
-          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 mb-4">
-            <Send className="w-5 h-5" /> Submit To
-          </h2>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="form-label">Recipient</label>
-            <div className="form-field-icon-wrap max-w-xs">
-              <FieldIcon src="/icons/recipient.svg" />
-              <RecipientSelect value={recipientRole} onChange={setRecipientRole} className="form-select-icon" />
+            <label className="form-label" htmlFor="spot-barangay">Barangay <Required /></label>
+            <div className="form-field-icon-wrap">
+              <FieldIcon src="/icons/location.svg" />
+              {barangayOptions.length ? (
+                <select id="spot-barangay" name="barangay" value={formData.barangay} onChange={handleChange} className="form-select-icon" required>
+                  <option value="" className="text-gray-400">— Select barangay —</option>
+                  {barangayOptions.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+              ) : (
+                <input id="spot-barangay" type="text" name="barangay" value={formData.barangay} onChange={handleChange} className="form-input-icon" placeholder="e.g. Poblacion" maxLength={100} required />
+              )}
+            </div>
+          </div>
+          <div>
+            <label className="form-label" htmlFor="spot-address">Exact Location</label>
+            <div className="form-field-icon-wrap">
+              <FieldIcon src="/icons/location.svg" />
+              <input id="spot-address" type="text" name="address" value={formData.address} onChange={handleChange} className="form-input-icon" placeholder="Street, sitio or landmark" maxLength={200} />
             </div>
           </div>
         </div>
-
-        <AttachmentInput
-          ref={attachmentInputRef}
-          files={attachments}
-          onChange={handleAttachmentChange}
-          highlight={attachmentHighlight}
-        />
-
-        <AttachmentInput
-          ref={emsInputRef}
-          files={emsFiles}
-          onChange={(e) => {
-            setEmsFiles(Array.from(e.target.files || []));
-            setEmsHighlight(false);
-          }}
-          highlight={emsHighlight}
-          icon={HeartPulse}
-          title="EMS Report (optional)"
-          label="Attach EMS Report"
-          description="Attach the Emergency Medical Services report if EMS responded to this incident. Leave this blank if it isn't needed."
-        />
-
-        <SupportingDocsInput docs={supportingDocs} onChange={setSupportingDocs} />
-
-        {isLate && (
-          <LateExplanationField
-            ref={explanationRef}
-            deadline={deadline}
-            file={explanationFile}
-            highlight={explanationHighlight}
-            onChange={(file) => { setExplanationFile(file); setExplanationHighlight(false); }}
-          />
-        )}
-
-        <div className="flex gap-3 flex-wrap">
-          <button type="submit" disabled={loading} className="btn btn-primary px-8">
-            {loading ? 'Submitting…' : 'Submit Spot Investigation Report'}
-          </button>
-          <button type="button" onClick={() => router.back()} className="btn btn-secondary px-6">
-            Cancel
-          </button>
+        <p className="mt-1 text-xs text-gray-500">The place of the fire becomes the report&apos;s title, shared by its Progress and Final reports.</p>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {countField('casualtiesInjured', 'Casualties: Injured', 'any', true)}
+          {countField('casualtiesFatalities', 'Casualties: Fatalities', 'any', true)}
+          {countField('rescueOperations', 'Rescue Operations', '1', false)}
         </div>
-      </form>
-
-      {showSuccessModal && (
-        <SubmitSuccessModal
-          message={success}
-          onConfirm={() => router.push('/municipal')}
-          report={submittedReport}
-        />
-      )}
-
-      {showAttachmentWarning && (
-        <AttachmentWarningModal
-          onConfirm={goToAttachments}
-          title={attachmentWarningKind === 'invalid' ? 'Invalid Attachment' : undefined}
-          message={attachmentWarningKind === 'invalid' ? 'One or more attached files are too large or an unsupported type. Remove or replace them before submitting.' : undefined}
-        />
-      )}
-    </div>
+        <div className="mt-4">
+          <label className="form-label" htmlFor="spot-description">Description of Incident</label>
+          <div className="form-field-icon-wrap">
+            <FieldIcon src="/icons/description.svg" />
+            <textarea id="spot-description" name="description" value={formData.description} onChange={handleChange} rows={3} className="form-textarea-icon" placeholder="Brief description of what happened..." />
+          </div>
+        </div>
+      </FormSection>
+    </ReportFormShell>
   );
 }

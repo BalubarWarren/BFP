@@ -42,7 +42,7 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const targetId = parseInt(params.id);
+    const targetId = Number.parseInt(params.id);
     const existingUser = await prisma.user.findUnique({ where: { id: targetId } });
     if (!existingUser) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
@@ -85,7 +85,7 @@ export async function PATCH(request, { params }) {
 
     const effectiveRole = role || existingUser.role;
     const effectiveMunicipalityId = municipalityId !== undefined
-      ? (municipalityId ? parseInt(municipalityId) : null)
+      ? (municipalityId ? Number.parseInt(municipalityId) : null)
       : existingUser.municipalityId;
 
     if (MUNICIPAL_ROLES.includes(effectiveRole) && !effectiveMunicipalityId) {
@@ -143,7 +143,7 @@ export async function DELETE(request, { params }) {
     const passwordError = await requirePasswordConfirmation(user, password, 'delete-user');
     if (passwordError) return passwordError;
 
-    const targetId = parseInt(params.id);
+    const targetId = Number.parseInt(params.id);
 
     const existingUser = await prisma.user.findUnique({ where: { id: targetId } });
     if (!existingUser) {

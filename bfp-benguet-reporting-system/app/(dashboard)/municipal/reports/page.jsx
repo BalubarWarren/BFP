@@ -41,7 +41,7 @@ export default function MunicipalReportsPage() {
   const [forwardTarget, setForwardTarget] = useState(null);
 
   useEffect(() => {
-    fetchReports();
+    void fetchReports();
   }, [filterStatus]);
 
   const fetchReports = async () => {
@@ -101,11 +101,11 @@ export default function MunicipalReportsPage() {
   useOpenReportParam(async (id) => {
     const row = reports.find((r) => r.id === id);
     if (row) {
-      openReport(row);
+      void openReport(row);
       return;
     }
     try {
-      openReport(await fetchReportForModal(id));
+      void openReport(await fetchReportForModal(id));
     } catch (err) {
       toast.error(err.message);
     }
@@ -244,8 +244,8 @@ export default function MunicipalReportsPage() {
             )}
           </div>
           <div className="w-full md:w-72">
-            <label className="form-label">Status</label>
-            <select
+            <label className="form-label" htmlFor="reports-filter-status">Status</label>
+            <select id="reports-filter-status"
               className="form-select"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
@@ -333,7 +333,7 @@ export default function MunicipalReportsPage() {
           onForwarded={() => {
             setForwardTarget(null);
             closeReport();
-            fetchReports();
+            void fetchReports();
           }}
         />
       )}

@@ -37,7 +37,7 @@ export const BARANGAYS = {
 
 const normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const withoutParens = (value) => String(value || '').replace(/\([^)]*\)/g, '');
-const stripPrefix = (value) => String(value || '').replace(/^\s*(brgy\.?|barangay)\s+/i, '');
+const stripPrefix = (value) => String(value || '').trimStart().replace(/^(brgy\.?|barangay)\s+/i, '');
 
 export function getBarangays(municipalityName) {
   if (!municipalityName) return [];

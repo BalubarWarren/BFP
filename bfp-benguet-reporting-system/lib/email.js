@@ -13,6 +13,7 @@ const transporter =
   GMAIL_USER && GMAIL_APP_PASSWORD
     ? nodemailer.createTransport({
         service: 'gmail',
+        secure: true,
         pool: true,
         maxConnections: 3,
         auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },

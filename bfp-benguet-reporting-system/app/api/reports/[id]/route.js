@@ -208,7 +208,7 @@ export async function PATCH(request, { params }) {
       if (!revisedAttachments) {
         return NextResponse.json({ error: 'Invalid attachments' }, { status: 400 });
       }
-      if (!revisedAttachments.some(isMainAttachment)) {
+      if (!revisedAttachments.some((attachment) => isMainAttachment(attachment))) {
         return NextResponse.json({ error: 'At least one attachment is required.' }, { status: 400 });
       }
     }

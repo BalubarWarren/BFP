@@ -16,6 +16,7 @@ import DutyScheduleModal from '../../../../../components/duty/DutyScheduleModal'
 import UserAvatar from '../../../../../components/common/UserAvatar';
 import { DUTY, DUTY_LABELS, DUTY_SORT, describeSchedule, formatDutyDate } from '../../../../../lib/duty';
 import Portal from '../../../../../components/common/Portal';
+import ModalCloseArea from '../../../../../components/common/ModalCloseArea';
 
 const timeAgo = (date) => {
   if (!date) return 'Never signed in';
@@ -67,11 +68,11 @@ export default function MarshalTeamPage() {
   const pollRef = useRef(null);
 
   useEffect(() => {
-    fetchData();
+    void fetchData();
     // Same visible-tab polling as the review dashboards, so "online" dots and investigator replies
     // stay current without a manual refresh.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchData({ silent: true });
+      if (document.visibilityState === 'visible') void fetchData({ silent: true });
     }, 30000);
     const onFocus = () => fetchData({ silent: true });
     window.addEventListener('focus', onFocus);
@@ -122,6 +123,7 @@ export default function MarshalTeamPage() {
   useEscapeKey(() => setViewing(null), !!viewing);
 
   const handleSend = async () => {
+    if (!target) return;
     if (!form.message.trim()) {
       toast.error(form.kind === 'ASSIGNMENT' ? 'Please enter instructions for this assignment.' : 'Message is required');
       return;
@@ -147,13 +149,13 @@ export default function MarshalTeamPage() {
       );
       toast.success(form.kind === 'ASSIGNMENT' ? `Report assigned to ${target.name}.` : `Message sent to ${target.name}.`);
       closeCompose();
-      fetchData({ silent: true });
+      void fetchData({ silent: true });
     } catch (err) {
       // Their duty status changed since this page loaded — show the warning and ask again.
       if (err.response?.data?.code === 'RECIPIENT_NOT_ON_DUTY') {
         setDutyWarning({ duty: err.response.data.duty, nextDuty: err.response.data.nextDuty });
         setConfirmNotOnDuty(false);
-        fetchData({ silent: true });
+        void fetchData({ silent: true });
       } else {
         toast.error(err.response?.data?.error || 'Failed to send');
       }
@@ -173,7 +175,7 @@ export default function MarshalTeamPage() {
     } catch (err) {
       toast.error(err.response?.data?.error || 'Failed to cancel');
     } finally {
-      fetchData({ silent: true });
+      void fetchData({ silent: true });
     }
   };
 
@@ -301,8 +303,8 @@ export default function MarshalTeamPage() {
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
               <h2 className="text-xl font-semibold tracking-tight text-gray-900">Sent Messages &amp; Assignments</h2>
               <div className="w-60">
-                <label className="form-label">Investigator</label>
-                <select className="form-select w-full" value={filterRecipient} onChange={(e) => setFilterRecipient(e.target.value)}>
+                <label className="form-label" htmlFor="team-investigator">Investigator</label>
+                <select id="team-investigator" className="form-select w-full" value={filterRecipient} onChange={(e) => setFilterRecipient(e.target.value)}>
                   <option value="">All investigators</option>
                   {investigators.map((investigator) => (
                     <option key={investigator.id} value={investigator.id}>{investigator.name}</option>
@@ -362,8 +364,9 @@ export default function MarshalTeamPage() {
 
       {viewing && (
         <Portal>
-          <div className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4" onClick={() => setViewing(null)}>
-            <div className="modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4">
+            <ModalCloseArea onClose={() => setViewing(null)} />
+            <div className="relative modal-pop-in bg-white rounded-lg shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-center p-4 sm:p-6 border-b">
                 <h2 className="text-2xl font-semibold tracking-tight text-gray-900">{directiveTitle(viewing)}</h2>
                 <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
@@ -391,7 +394,7 @@ export default function MarshalTeamPage() {
               </div>
               <div className="flex justify-end gap-2 p-4 sm:p-6 border-t">
                 {['PENDING', 'ACKNOWLEDGED'].includes(viewing.status) && (
-                  <button onClick={() => { handleCancel(viewing); setViewing(null); }} className="btn btn-secondary text-bfp-red">Cancel {viewing.kind === 'ASSIGNMENT' ? 'Assignment' : 'Message'}</button>
+                  <button onClick={() => { void handleCancel(viewing); setViewing(null); }} className="btn btn-secondary text-bfp-red">Cancel {viewing.kind === 'ASSIGNMENT' ? 'Assignment' : 'Message'}</button>
                 )}
                 <button onClick={() => setViewing(null)} className="btn btn-primary">Close</button>
               </div>
@@ -452,23 +455,23 @@ export default function MarshalTeamPage() {
                 {form.kind === 'ASSIGNMENT' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="form-label">Report to prepare</label>
-                      <select className="form-select w-full" value={form.reportType} onChange={(e) => setForm({ ...form, reportType: e.target.value })}>
+                      <label className="form-label" htmlFor="team-report-to-prepare">Report to prepare</label>
+                      <select id="team-report-to-prepare" className="form-select w-full" value={form.reportType} onChange={(e) => setForm({ ...form, reportType: e.target.value })}>
                         {Object.entries(ASSIGNABLE_REPORT_TYPES).map(([value, { label }]) => (
                           <option key={value} value={value}>{label}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="form-label">Due <span className="text-gray-400 font-normal">(optional)</span></label>
-                      <input type="datetime-local" className="form-input w-full" value={form.dueAt} onChange={(e) => setForm({ ...form, dueAt: e.target.value })} />
+                      <label className="form-label" htmlFor="team-due-optional">Due <span className="text-gray-400 font-normal">(optional)</span></label>
+                      <input id="team-due-optional" type="datetime-local" className="form-input w-full" value={form.dueAt} onChange={(e) => setForm({ ...form, dueAt: e.target.value })} />
                     </div>
                   </div>
                 )}
   
                 <div>
-                  <label className="form-label">{form.kind === 'ASSIGNMENT' ? 'Instructions' : 'Message'}</label>
-                  <textarea
+                  <label className="form-label" htmlFor="team-message">{form.kind === 'ASSIGNMENT' ? 'Instructions' : 'Message'}</label>
+                  <textarea id="team-message"
                     className="form-textarea w-full"
                     rows={5}
                     maxLength={2000}
@@ -503,7 +506,7 @@ export default function MarshalTeamPage() {
           onSaved={() => {
             toast.success(`Duty schedule saved for ${scheduleTarget.name}.`);
             setScheduleTarget(null);
-            fetchData({ silent: true });
+            void fetchData({ silent: true });
           }}
         />
       )}

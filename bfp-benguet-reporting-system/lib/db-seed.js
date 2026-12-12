@@ -11,6 +11,19 @@ import {
   ROLE_PERMISSIONS,
 } from './constants.js';
 
+// Demo-account passwords come from the environment (.env, git-ignored), not from the code.
+try {
+  process.loadEnvFile?.('.env');
+} catch {
+  // no .env file: the variables may already be set in the shell
+}
+
+function seedPassword(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`Set ${name} in .env before seeding (see .env.example).`);
+  return value;
+}
+
 async function createUser({ name, email, password, role, rank, municipalityId }) {
   return prisma.user.create({
     data: {
@@ -52,7 +65,7 @@ async function main() {
   const superAdmin = await createUser({
     name: 'System Administrator',
     email: 'admin@bfp-benguet.gov.ph',
-    password: 'admin@123',
+    password: seedPassword('SEED_ADMIN_PASSWORD'),
     role: ROLES.SUPER_ADMIN,
     rank: 'Administrator',
     municipalityId: laTrinidad?.id,
@@ -61,7 +74,7 @@ async function main() {
   const provincialChiefIIS = await createUser({
     name: 'Provincial Chief IIS',
     email: 'provincial.chief.iis@bfp-benguet.gov.ph',
-    password: 'provchiefiis@123',
+    password: seedPassword('SEED_PROVINCIAL_CHIEF_PASSWORD'),
     role: ROLES.PROVINCIAL_CHIEF_IIS,
     rank: 'Chief Fire Officer',
     municipalityId: laTrinidad?.id,
@@ -79,7 +92,7 @@ async function main() {
       await createUser({
         name: `${mun.name} Municipal Investigator`,
         email: `investigator.${code}@bfp-benguet.gov.ph`,
-        password: 'investigator@123',
+        password: seedPassword('SEED_INVESTIGATOR_PASSWORD'),
         role: ROLES.INVESTIGATOR,
         rank: 'Fire Officer III',
         municipalityId: mun.id,
@@ -90,7 +103,7 @@ async function main() {
       await createUser({
         name: `${mun.name} Municipal Chief IIS`,
         email: `chief.iis.${code}@bfp-benguet.gov.ph`,
-        password: 'chiefiis@123',
+        password: seedPassword('SEED_MUNICIPAL_CHIEF_PASSWORD'),
         role: ROLES.MUNICIPAL_CHIEF_IIS,
         rank: 'Senior Fire Officer',
         municipalityId: mun.id,
@@ -101,7 +114,7 @@ async function main() {
       await createUser({
         name: `${mun.name} Municipal Chief Operation`,
         email: `chief.operation.${code}@bfp-benguet.gov.ph`,
-        password: 'chiefop@123',
+        password: seedPassword('SEED_CHIEF_OPERATIONS_PASSWORD'),
         role: ROLES.MUNICIPAL_CHIEF_OPERATION,
         rank: 'Senior Fire Officer',
         municipalityId: mun.id,
@@ -112,7 +125,7 @@ async function main() {
       await createUser({
         name: `${mun.name} Municipal Fire Marshal`,
         email: `marshal.${code}@bfp-benguet.gov.ph`,
-        password: 'marshal@123',
+        password: seedPassword('SEED_FIRE_MARSHAL_PASSWORD'),
         role: ROLES.MUNICIPAL_FIRE_MARSHAL,
         rank: 'Fire Marshal',
         municipalityId: mun.id,

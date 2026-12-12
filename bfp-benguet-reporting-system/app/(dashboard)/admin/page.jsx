@@ -31,12 +31,12 @@ export default function AdminDashboard() {
   const pollRef = useRef(null);
 
   useEffect(() => {
-    fetchAll();
+    void fetchAll();
 
     // Skip the tick while this tab isn't visible — the `focus` listener below already
     // re-fetches once the user comes back, so a background tab doesn't keep hitting the DB.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchAll({ silent: true });
+      if (document.visibilityState === 'visible') void fetchAll({ silent: true });
     }, 15000);
     const onFocus = () => fetchAll({ silent: true });
     window.addEventListener('focus', onFocus);
@@ -124,15 +124,15 @@ export default function AdminDashboard() {
         <ReportSearchFilters filters={searchFilters} onChange={setSearchFilters} showStatus={false} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label className="form-label text-xs">Municipality</label>
-            <select className="form-select" value={filterMunicipality} onChange={(e) => setFilterMunicipality(e.target.value)}>
+            <label className="form-label text-xs" htmlFor="admin-filter-municipality">Municipality</label>
+            <select id="admin-filter-municipality" className="form-select" value={filterMunicipality} onChange={(e) => setFilterMunicipality(e.target.value)}>
               <option value="">All Municipalities</option>
               {municipalities.map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
             </select>
           </div>
           <div>
-            <label className="form-label text-xs">Report Type</label>
-            <select className="form-select" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+            <label className="form-label text-xs" htmlFor="admin-filter-report-type">Report Type</label>
+            <select id="admin-filter-report-type" className="form-select" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
               <option value="">All Types</option>
               <option value="MDFIR">MDFIR</option>
               <option value="SPOT_INVESTIGATION">Spot Investigation</option>
@@ -141,8 +141,8 @@ export default function AdminDashboard() {
             </select>
           </div>
           <div>
-            <label className="form-label text-xs">Status</label>
-            <select className="form-select" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+            <label className="form-label text-xs" htmlFor="admin-filter-status">Status</label>
+            <select id="admin-filter-status" className="form-select" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
               <option value="">All Statuses</option>
               <option value="SUBMITTED">Submitted</option>
               <option value="APPROVED">Approved</option>
@@ -178,11 +178,15 @@ export default function AdminDashboard() {
                 className="row-fade-in hover:bg-gray-50 transition-colors"
                 style={{ animationDelay: `${Math.min(index, 10) * 30}ms` }}
               >
-                {/* Summary row */}
-                <div
-                  className="flex flex-col gap-2 px-5 py-4 cursor-pointer sm:flex-row sm:items-center sm:justify-between"
-                  onClick={() => setExpandedId(expandedId === report.id ? null : report.id)}
-                >
+                {/* Summary row: a real button covers the row and expands it; the action buttons sit above it */}
+                <div className="relative flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(expandedId === report.id ? null : report.id)}
+                    aria-expanded={expandedId === report.id}
+                    aria-label={`${expandedId === report.id ? 'Hide' : 'Show'} workflow for ${fmtType(report.reportType)} report`}
+                    className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-500"
+                  />
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-gray-900">{fmtType(report.reportType)}</span>
@@ -204,16 +208,12 @@ export default function AdminDashboard() {
                   <div className="flex items-center justify-between gap-3 flex-shrink-0 sm:justify-end">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setViewTarget(report);
-                      }}
-                      className="btn btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs order-last sm:order-none"
+                      onClick={() => setViewTarget(report)}
+                      className="btn btn-secondary relative flex items-center gap-1.5 px-3 py-1.5 text-xs order-last sm:order-none"
                     >
                       <Eye className="w-3.5 h-3.5" /> View Details
                     </button>
-                    {/* Stops clicks (and the QR modal's own clicks) from also expanding/collapsing the row */}
-                    <span onClick={(e) => e.stopPropagation()}>
+                    <span className="relative">
                       <ReportQrButton report={report} className="btn btn-secondary px-3 py-1.5 text-xs" />
                     </span>
                     <div className="text-left text-xs text-gray-400 sm:text-right">

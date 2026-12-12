@@ -7,6 +7,7 @@ import { Lock, AlertTriangle, Eye, EyeOff, X } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { isAuthError } from '../../lib/utils';
 import { usePrivateField } from '../../hooks/usePrivateField';
+import { focusOnMount } from '../../lib/focus';
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -154,9 +155,9 @@ export default function DeleteAccountModal({ target, onClose, onDeleted, onSessi
                 <>
                   <p className="mt-1.5">Deleting this account will also permanently delete:</p>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                    {impact.reportCount > 0 && <li><strong>{plural(impact.reportCount, 'report')}</strong> they submitted</li>}
-                    {impact.incidentCount > 0 && <li>{plural(impact.incidentCount, 'incident')} they created</li>}
-                    {impact.annotationCount > 0 && <li>{plural(impact.annotationCount, 'comment')} they left on reports</li>}
+                    {impact?.reportCount > 0 && <li><strong>{plural(impact.reportCount, 'report')}</strong> they submitted</li>}
+                    {impact?.incidentCount > 0 && <li>{plural(impact.incidentCount, 'incident')} they created</li>}
+                    {impact?.annotationCount > 0 && <li>{plural(impact.annotationCount, 'comment')} they left on reports</li>}
                   </ul>
                 </>
               )}
@@ -176,7 +177,7 @@ export default function DeleteAccountModal({ target, onClose, onDeleted, onSessi
                 value={confirmText}
                 onChange={(e) => setConfirmText(e.target.value)}
                 autoComplete="off"
-                autoFocus
+                ref={focusOnMount}
               />
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}

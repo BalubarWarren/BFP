@@ -22,7 +22,7 @@ export async function PATCH(request, { params }) {
 
   let req;
   try {
-    req = await getRequest(parseInt(params.id, 10));
+    req = await getRequest(Number.parseInt(params.id, 10));
   } catch (error) {
     if (error?.code === 'P2021') return NextResponse.json({ error: 'Requests are not set up on this database yet.' }, { status: 503 });
     throw error;

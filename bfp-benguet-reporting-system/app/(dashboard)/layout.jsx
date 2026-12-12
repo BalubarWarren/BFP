@@ -93,7 +93,7 @@ export default function DashboardLayout({ children }) {
       setLoading(false);
     };
 
-    checkAuth();
+    void checkAuth();
     return () => {
       cancelled = true;
     };

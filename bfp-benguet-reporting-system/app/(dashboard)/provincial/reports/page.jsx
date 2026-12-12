@@ -38,12 +38,12 @@ export default function ProvincialReportsPage() {
   const [detailsReport, setDetailsReport] = useState(null);
 
   useEffect(() => {
-    fetchReports();
+    void fetchReports();
 
     // Skip the tick while this tab isn't visible — the `focus` listener below already
     // re-fetches once the user comes back, so a background tab doesn't keep hitting the DB.
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchReports({ silent: true });
+      if (document.visibilityState === 'visible') void fetchReports({ silent: true });
     }, 15000);
     const onFocus = () => fetchReports({ silent: true });
     window.addEventListener('focus', onFocus);
@@ -95,7 +95,7 @@ export default function ProvincialReportsPage() {
   useOpenReportParam(async (id) => {
     const queued = incomingReports.find((r) => r.id === id);
     if (queued) {
-      openReview(queued);
+      void openReview(queued);
       return;
     }
     try {
@@ -115,6 +115,7 @@ export default function ProvincialReportsPage() {
   useEscapeKey(closeReview, !!selectedReport && !actionLoading);
 
   const handleApprove = async () => {
+    if (!selectedReport) return;
     setActionLoading(true);
     try {
       const token = sessionStorage.getItem('token');
@@ -124,7 +125,7 @@ export default function ProvincialReportsPage() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       closeReview();
-      fetchReports();
+      void fetchReports();
     } catch (err) {
       toast.error(err.response?.data?.error || 'Failed to approve report');
       // A 409 means another reviewer already acted on this report while the modal was open —
@@ -132,7 +133,7 @@ export default function ProvincialReportsPage() {
       // enabled against a report that's already moved on.
       if (err.response?.status === 409) {
         closeReview();
-        fetchReports();
+        void fetchReports();
       }
     } finally {
       setActionLoading(false);
@@ -153,12 +154,12 @@ export default function ProvincialReportsPage() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       closeReview();
-      fetchReports();
+      void fetchReports();
     } catch (err) {
       toast.error(err.response?.data?.error || 'Failed to return report');
       if (err.response?.status === 409) {
         closeReview();
-        fetchReports();
+        void fetchReports();
       }
     } finally {
       setActionLoading(false);
@@ -333,7 +334,7 @@ export default function ProvincialReportsPage() {
                       <AttachmentList
                         attachments={
                           parseAttachments(reportDetail?.attachments).length
-                            ? reportDetail.attachments
+                            ? reportDetail?.attachments
                             : selectedReport?.attachments
                         }
                         reportId={selectedReport.id}
@@ -375,8 +376,8 @@ export default function ProvincialReportsPage() {
   
                 {/* Comments box — always visible so reviewer can comment at any time */}
                 <div>
-                  <label className="form-label">Correction Comments <span className="text-gray-400 font-normal">(required when returning)</span></label>
-                  <textarea
+                  <label className="form-label" htmlFor="provincial-review-correction-comments-required">Correction Comments <span className="text-gray-400 font-normal">(required when returning)</span></label>
+                  <textarea id="provincial-review-correction-comments-required"
                     className="form-textarea w-full"
                     rows={6}
                     placeholder="Enter corrections or notes here..."

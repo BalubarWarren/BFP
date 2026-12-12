@@ -34,12 +34,12 @@ export default function DirectivesMenu() {
   useEscapeKey(() => setShow(false), show);
 
   useEffect(() => {
-    fetchDirectives();
+    void fetchDirectives();
     pollRef.current = setInterval(() => {
-      if (document.visibilityState === 'visible') fetchDirectives();
+      if (document.visibilityState === 'visible') void fetchDirectives();
     }, 30000);
     const openMenu = () => {
-      fetchDirectives();
+      void fetchDirectives();
       setShow(true);
     };
     window.addEventListener('focus', fetchDirectives);
@@ -82,7 +82,7 @@ export default function DirectivesMenu() {
       toast.error(err.response?.data?.error || 'Failed to send the reply');
     } finally {
       setBusyId(null);
-      fetchDirectives();
+      void fetchDirectives();
     }
   };
 
@@ -97,7 +97,7 @@ export default function DirectivesMenu() {
       setBusyId(null);
       setShow(false);
       router.push(form.path);
-      fetchDirectives();
+      void fetchDirectives();
     }
   };
 
@@ -197,7 +197,7 @@ export default function DirectivesMenu() {
                         className="mt-3 flex gap-2"
                         onSubmit={(event) => {
                           event.preventDefault();
-                          sendReply(directive);
+                          void sendReply(directive);
                         }}
                       >
                         <input

@@ -82,7 +82,7 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 });
     }
 
-    const parsedMunicipalityId = municipalityId ? parseInt(municipalityId) : null;
+    const parsedMunicipalityId = municipalityId ? Number.parseInt(municipalityId) : null;
 
     if (MUNICIPAL_ROLES.includes(role) && !parsedMunicipalityId) {
       return NextResponse.json(

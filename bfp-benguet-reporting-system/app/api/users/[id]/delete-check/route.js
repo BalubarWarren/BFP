@@ -19,7 +19,7 @@ export async function POST(request, { params }) {
     const passwordError = await requirePasswordConfirmation(user, password, 'delete-user');
     if (passwordError) return passwordError;
 
-    const targetId = parseInt(params.id);
+    const targetId = Number.parseInt(params.id);
     const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true, role: true } });
     if (!target) return NextResponse.json({ error: 'User not found' }, { status: 404 });
     if (target.role === ROLES.SUPER_ADMIN) {
