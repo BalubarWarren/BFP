@@ -24,3 +24,7 @@ tests/regression/.env
 
 # k6 per-request output (--out json): 28-112 MB each, rebuilt into tables by analyze-steps.js
 performance-tests/reports/*-results.json
+
+# SonarQube: token file and scanner work folder
+sonar.env
+.scannerwork/
